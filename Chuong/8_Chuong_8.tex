@@ -50,7 +50,7 @@ Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.4cm, xlabel={Thời gian (giờ)}, ylabel={Nhiệt độ ($^\circ$C)}, xmin=0, xmax=10, ymin=0, ymax=900, legend style={at={(0.5,1.03)},anchor=south,legend columns=3}]
+\begin{axis}[bdo, height=5.0cm, xlabel={Thời gian (giờ)}, ylabel={Nhiệt độ ($^\circ$C)}, xmin=0, xmax=10, ymin=0, ymax=900, legend style={at={(0.5,1.03)},anchor=south,legend columns=3}]
 \addplot[mcam] coordinates {(0,30) (0.5,30) (1,200) (6.5,750) (7.5,800) (8.5,850) (10,850)};
 \addplot[mdo] coordinates {(0,30) (0.7,30) (1.5,90) (6.5,490) (7,500) (10,500)};
 \addplot[mla] coordinates {(0,30) (0.5,30) (2.5,95) (10,95)};
@@ -137,7 +137,7 @@ Với gian đặt máy 400\mkhoi{}, báo cáo chọn 8 lần trao đổi khí m�
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.0cm, xlabel={Tỷ lệ khí rò rỉ (\%)}, ylabel={Nồng độ \ce{CO} (mg/m$^3$)}, xmin=0, xmax=30, ymin=0, ymax=140, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\begin{axis}[bdo, height=4.2cm, xlabel={Tỷ lệ khí rò rỉ (\%)}, ylabel={\ce{CO} (mg/m$^3$)}, xmin=0, xmax=30, ymin=0, ymax=140, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
 \addplot[mdo, domain=0:30, samples=2] {x/100*687000/1600}; \addplot[mxanh, domain=0:30, samples=2] {x/100*687000/3200};
 \addplot[black, dashed, thin] coordinates {(0,20) (30,20)}; \addplot[black, dotted, thick] coordinates {(0,40) (30,40)};
 \legend{4 lần/giờ, 8 lần/giờ, Giới hạn ca 20, Giới hạn ngắn hạn 40}
@@ -201,16 +201,16 @@ Các bước chạy thử được sắp xếp từ nguội tới nóng và từ
 \caption{Kế hoạch chạy thử và tiêu chí đạt}
 \label{tab:chay-thu}
 \small
-\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Bước} & \textbf{Nội dung} & \textbf{Tiêu chí} \\
 \midrule
 1 & Thử kín nguội ở 2\,kPa & Giảm dưới 10\% trong 30 phút \\
 2 & Chạy vít với mùn cưa, lò nguội & Lưu lượng sai lệch dưới 5\%; xác định $\eta_v$ thực \\
-3 & Chạy nóng không liệu & Vách lò dưới 750\doC{}, vỏ ngoài dưới 60\doC{} \\
+3 & Chạy nóng không liệu & Vách lò dưới 750\doC{}, vỏ dưới 60\doC{} \\
 4 & Cấp liệu 25, 50, 75, 100\% tải & Áp suất lò 0--50\,Pa; oxy dưới 2\% \\
 5 & Cân bằng vật chất 24 giờ & Độ khép kín 95--105\% \\
-6 & Thay đổi nhiệt độ ra E-101: 100, 110, 120, 130\doC{} & Nước trong dầu nặng dưới 10\% \\
+6 & Đổi nhiệt độ ra E-101: 100, 110, 120, 130\doC{} & Nước trong dầu nặng dưới 10\% \\
 \bottomrule
 \end{tabularx}
 \end{table}

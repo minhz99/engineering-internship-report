@@ -25,7 +25,7 @@ Thay số vào \eqref{eq:co-cau-nhiet}, bốn thành phần lần lượt bằng
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, ybar, height=4.9cm, bar width=30pt, ymin=0, ymax=4.2, minor tick num=0, xmajorgrids=false, ylabel={Công suất nhiệt (kW)}, xmin=0.4, xmax=4.6, xtick={1,2,3,4}, xticklabels={Ẩm,Nung chất khô,{Phản ứng, hóa hơi},Nung than}, xticklabel style={text height=1.7ex, text depth=0.5ex, font=\footnotesize}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\footnotesize}]
+\begin{axis}[bdo, ybar, height=4.9cm, bar width=30pt, ymin=0, ymax=4.2, minor tick num=0, xmajorgrids=false, ylabel={Công suất (kW)}, xmin=0.4, xmax=4.6, xtick={1,2,3,4}, xticklabels={Ẩm,Nung chất khô,{Phản ứng, hóa hơi},Nung than}, xticklabel style={text height=1.7ex, text depth=0.5ex, font=\footnotesize}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\footnotesize}]
 \addplot[fill=mcam!65, draw=mcam!80!black] coordinates {(1,\giatriQam)[\zQam] (2,\giatriQnung)[\zQnung] (3,\giatriQpu)[\zQpu] (4,\giatriQnthan)[\zQnthan]};
 \end{axis}
 \end{tikzpicture}
@@ -51,14 +51,14 @@ trong đó $\dot Q_{kr}$ là nhiệt vật lý của khói ra khỏi áo lò, $\
 \toprule
 \textbf{Thành phần} & \textbf{Công suất (kW)} & \textbf{Tỷ lệ (\%)} \\
 \midrule
-Khí không ngưng & \zPkkn{} & \ztykkn{} \\
-Nhiên liệu bù & \zPlpg{} & \ztylpg{} \\
-\textit{Tổng vào} & \zPnl{} & 100 \\
+Khí không ngưng & \zPkkn{} & \ztykknb{} \\
+Nhiên liệu bù & \zPlpg{} & \ztylpgb{} \\
+\textit{Tổng vào} & \zPnl{} & 100,0 \\
 \midrule
-Nhiệt hữu ích $\dot Q_{hi}$ & \zQhd{} & \zetalo{} \\
-Nhiệt theo khói ra $\dot Q_{kr}$ & \zQkra{} & \zqkhoi{} \\
-Tổn thất qua cách nhiệt $\dot Q_{vo}$ & \zQmat{} & \zqvo{} \\
-Tổn thất của buồng đốt $\dot Q_{bd}$ & \zQbdmat{} & \zqbd{} \\
+Nhiệt hữu ích $\dot Q_{hi}$ & \zQhd{} & \zetalob{} \\
+Nhiệt theo khói ra $\dot Q_{kr}$ & \zQkra{} & \zqkhoib{} \\
+Tổn thất qua cách nhiệt $\dot Q_{vo}$ & \zQmat{} & \zqvob{} \\
+Tổn thất của buồng đốt $\dot Q_{bd}$ & \zQbdmat{} & \zqbdb{} \\
 Sai số khép kín & -- & \zqdu{} \\
 \bottomrule
 \end{tabular}
@@ -125,10 +125,10 @@ Nguyên liệu thu gom có độ ẩm $W_1=33{,}9$\% và cần được sấy xu
 \end{equation}
 Nhiệt cần cho khâu sấy gồm nhiệt nung nóng và hóa hơi lượng nước này cùng nhiệt nung phần liệu còn lại từ 25 tới 85\doC{}:
 \begin{equation}
-\dot Q_{say} = 1{,}1\times\frac{\dot m_{bh}\left(c_n\,\Delta T + r\right) + \left(\dot m_{kho}\,c_{go} + \dot m_{am}\,c_n\right)\Delta T}{3600} = \zQsay{}\ \text{kW}
+\dot Q_{say} = 1{,}1\times\frac{\dot m_{bh}\left(c_n\,\Delta T + r\right) + \left(\dot m_{kho}\,c_{go} + \dot m_{am}\,c_n\right)\Delta T}{3.600} = \zQsay{}\ \text{kW}
 \label{eq:Qsay}
 \end{equation}
-với $\Delta T=60$\,K, $c_n=4{,}19$\,kJ/(kg\,K), $c_{go}=1{,}5$\,kJ/(kg\,K) và ẩn nhiệt $r=2.296$\,kJ/kg. Hệ số 1,1 kể đến tổn thất nhiệt của máy sấy. Giá trị này bằng hơn một nửa nhiệt hữu ích của lò, nên khâu sấy phải được xét cùng với lò khi đánh giá năng lượng.
+với $\Delta T=60$\,K, $c_n=4{,}19$\,kJ/(kg\,K), $c_{go}=1{,}5$\,kJ/(kg\,K) và ẩn nhiệt $r=2.296$\,kJ/kg. Hệ số 1,1 kể đến tổn thất nhiệt của máy sấy. Nhu cầu \zQsay{}\,kW này bằng hơn một nửa nhiệt hữu ích của lò, nên khâu sấy phải được xét cùng với lò khi đánh giá năng lượng.
 
 \subsection{Các nguồn nhiệt có thể thu hồi}
 
@@ -155,7 +155,7 @@ Hình~\ref{fig:thu-hoi-nhiet} cho kết quả tính $P_{ng}$ theo nhiệt độ 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ không khí cấp cho buồng đốt ($^\circ$C)}, ylabel={Nhiên liệu mua ngoài $P_{ng}$ (kW)}, xmin=25, xmax=250, ymin=4, ymax=10, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ không khí cấp cho buồng đốt ($^\circ$C)}, ylabel={Nhiên liệu $P_{ng}$ (kW)}, xmin=25, xmax=250, ymin=4, ymax=10, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
 \addplot[mdo] table[x=T,y=PA]{Du_lieu/nl_kk.dat};
 \addplot[mxanh] table[x=T,y=PB]{Du_lieu/nl_kk.dat};
 \addplot[black!60, dashed, thin] coordinates {(\giatriTkkopt,4) (\giatriTkkopt,10)};
@@ -189,10 +189,10 @@ Như trên, thêm bộ sấy không khí \zTkkopt{}\doC{} & \zPLopt{} & 0 & \zPA
 
 Ở điểm tối ưu, bộ sấy không khí truyền \zqkk{}\,kW và hạ khói từ \zTra{} xuống \zTksau{}\doC{}. Diện tích của nó, với hệ số truyền nhiệt khí -- khí chọn $U=15$\wmk{} và dòng ngược chiều, được tính theo
 \begin{equation}
-A_{kk} = \frac{\dot Q_{kk}}{U\,\Delta T_{lm}} = \zAskk{}\ \text{m}^2, \qquad \Delta T_{lm} = \frac{(\zTra{}-\zTkkopt{})-(\zTksau{}-25)}{\ln\dfrac{\zTra{}-\zTkkopt{}}{\zTksau{}-25}}
+A_{kk} = \frac{\dot Q_{kk}}{U\,\Delta T_{lm}} = \zAskk{}\ \text{m}^2, \qquad \Delta T_{lm} = \frac{(\zTra{}-\zTkkopt{})-(\zTksau{}-25)}{\ln\dfrac{\rule{0pt}{2.4ex}\zTra{}-\zTkkopt{}}{\zTksau{}-25}}
 \label{eq:Akk}
 \end{equation}
-Áo dầu của máy sấy phải truyền \zthAopt{}\,kW từ dầu 95\doC{} vào lớp liệu ẩm ở khoảng 70\doC{}. Với $U=40$\wmk{}, diện tích áo cần có là
+Áo dầu của máy sấy phải truyền \zthAopt{}\,kW từ dầu 95\doC{} vào lớp liệu ẩm có nhiệt độ trung bình chọn bằng 70\doC{}. Với $U=40$\wmk{}, diện tích áo cần có là
 \begin{equation}
 A_{ao} = \frac{\zthAopt{}\times10^3}{40\times(95-70)} \approx \zAao{}\ \text{m}^2
 \label{eq:Aao}

@@ -47,7 +47,7 @@ v_i = \frac{\dot V_G}{a\,b} = \frac{\sVxy{}\times10^{-3}}{0{,}0325\times0{,}0130
 \end{equation}
 Theo mô hình Lapple, cỡ hạt tách được 50\% và hiệu suất tách theo cỡ hạt được tính như sau~\cite{Perry2019}:
 \begin{align}
-d_{50} &= \sqrt{\frac{9\,\mu_G\,b}{2\pi N_e v_i(\rho_p-\rho_G)}} = \sdnam{}\ \mu\text{m} \label{eq:d50}\\
+d_{50} &= \sqrt{\frac{9\,\mu_G\,b}{2\pi N_e v_i(\rho_p-\rho_G)}} = \sdnam{}\ \text{µm} \label{eq:d50}\\
 \eta_j &= \frac{1}{1+(d_{50}/d_j)^2} \label{eq:eta-xy}
 \end{align}
 với số vòng xoáy hữu hiệu $N_e=6$ và $\rho_p=1.200$\,kg/m\textsuperscript{3}. Với hệ số trở lực $\xi=6{,}4$ của kiểu Stairmand, tổn thất áp suất qua xyclon là
@@ -79,10 +79,10 @@ với số vòng xoáy hữu hiệu $N_e=6$ và $\rho_p=1.200$\,kg/m\textsupersc
 \end{subfigure}\hfill
 \begin{subfigure}{0.52\textwidth}\centering
 \begin{tikzpicture}
-\begin{axis}[bdonho, height=6.6cm, xlabel={Cỡ hạt ($\mu$m)}, ylabel={Hiệu suất tách (\%)}, xmin=0, xmax=15, ymin=0, ymax=100]
+\begin{axis}[bdonho, height=6.6cm, xlabel={Cỡ hạt (µm)}, ylabel={Hiệu suất tách (\%)}, xmin=0, xmax=15, ymin=0, ymax=100]
 \addplot[mxanh] table[x=d,y=eta]{Du_lieu/xyclon.dat};
 \addplot[black!60, dashed, thin] coordinates {(\giatridnam,0) (\giatridnam,50) (0,50)};
-\node[font=\scriptsize, anchor=west] at (axis cs:2.7,20) {$d_{50}=$ \sdnam{}\,$\mu$m};
+\node[font=\scriptsize, anchor=west] at (axis cs:2.7,20) {$d_{50}=$ \sdnam{}\,µm};
 \end{axis}
 \end{tikzpicture}
 \caption{Hiệu suất theo cỡ hạt}
@@ -180,7 +180,7 @@ Công thức \eqref{eq:hausen} cho $h_G=\shgmot{}$\wmk{}. Giá trị rất thấ
 
 Để nhiệt độ dầu tải nhiệt chỉ tăng 5\,K khi đi qua E-101, lưu lượng dầu cần bằng
 \begin{equation}
-\dot m_{d} = \frac{\dot Q_1}{c_{d}\,\Delta T_d} = \frac{\sQmot{}\times3600}{2{,}1\times5} = \smdau{}\ \text{kg/h}
+\dot m_{d} = \frac{\dot Q_1}{c_{d}\,\Delta T_d} = \frac{\sQmot{}\times3.600}{2{,}1\times5} = \smdau{}\ \text{kg/h}
 \label{eq:m-dau}
 \end{equation}
 Hệ số tỏa nhiệt phía vỏ được tính theo phương pháp Kern~\cite{Kern1950}:
@@ -249,7 +249,7 @@ Chiều dày 4\,mm được chọn theo điều kiện gia công, hàn mặt sà
 
 E-102 có cùng kiểu ống chùm đứng và dùng nước tháp giải nhiệt 32/37\doC{} đi ngược chiều với hơi. Lưu lượng nước cần thiết là
 \begin{equation}
-\dot m_{n} = \frac{\dot Q_2}{c_{n}\,\Delta T_{n}} = \frac{\sQhai{}\times3600}{4{,}18\times5} = \smw{}\ \text{kg/h}
+\dot m_{n} = \frac{\dot Q_2}{c_{n}\,\Delta T_{n}} = \frac{\sQhai{}\times3.600}{4{,}18\times5} = \smw{}\ \text{kg/h}
 \label{eq:m-nuoc}
 \end{equation}
 Dòng khí trong ống có $Re=\sRehai{}$ và $h_G=\shghai{}$\wmk{}, còn dòng nước phía vỏ có $Re=\sRenuoc{}$ và $h_o=\shnuoc{}$\wmk{}. Khác với cấp 1, phần lớn tải nhiệt là ẩn nhiệt nên $Z$ nhỏ và $U$ tăng nhanh khi nước bắt đầu ngưng (Hình~\ref{fig:UZ}). Giá trị $U$ lớn nhất đạt \sUhaimax{}\wmk{}, trung bình \sUhai{}\wmk{}.
@@ -387,7 +387,7 @@ Theo vận tốc này, đường kính tối thiểu của bình chỉ là \sDko
 \draw[dkhi] (-1.6,2.4)--(0,2.4) node[pos=0, left]{từ E-102}; \draw[thick] (0,2.55)--(0.7,2.35)--(0.7,1.9);
 \draw[dkhi] (0.9,4.34)--(0.9,5.3) node[above]{tới K-101}; \draw[dlong] (0.9,-0.34)--(0.9,-1.2) node[below]{pha nước tới T-102};
 \draw[pattern=crosshatch, pattern color=black!50] (0.05,3.3) rectangle (1.75,3.6); \draw[chi] (1.75,3.45)--(2.3,3.45) node[right]{lưới tách};
-\draw[chi] (1.8,0.9)--(2.3,0.9) node[right]{phao mức}; \node at (0.9,-2.2) {(a) V-101, Ø200$\times$700};
+\draw[chi] (1.8,0.9)--(2.3,0.9) node[right]{phao mức}; \node at (0.9,-2.2) {\textbf{(a)} V-101, Ø200$\times$700};
 % V-102
 \begin{scope}[shift={(7.2,0)}]
 \draw[very thick, fill=mxanh!4] (0,0) rectangle (2.6,3.6); \fill[cyan!35] (0.03,0.03) rectangle (2.57,1.9); \draw (0,1.9)--(2.6,1.9);
@@ -396,7 +396,7 @@ Theo vận tốc này, đường kính tối thiểu của bình chỉ là \sDko
 \draw[dkhi] (2.0,3.6)--(2.0,5.3) node[above, xshift=5mm]{tới H-101};
 \draw[kt] (1.55,1.4)--(1.55,1.9); \node[right] at (1.55,1.65) {50}; \draw[chi] (1.05,1.4)--(1.6,1.4);
 \draw[thick] (2.6,1.9)--(3.1,1.9)--(3.1,0.9); \draw[dnuoc] (3.1,1.2)--(3.1,0.4) node[right, align=left, black]{chảy\\tràn}; \draw[dnuoc] (-0.9,2.6)--(0.1,2.6) node[pos=0, left, black]{nước bù};
-\node at (1.3,-2.2) {(b) V-102, ống ngập 50\,mm};
+\node at (1.3,-2.2) {\textbf{(b)} V-102, ống ngập 50\,mm};
 \end{scope}
 \end{tikzpicture}
 \caption{Bình tách giọt và bít thủy lực}
@@ -423,7 +423,7 @@ Trở lực của từng đoạn gồm trở lực ma sát và trở lực cục
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, ybar, height=5.6cm, bar width=17pt, ymode=log, ymin=0.1, ymax=10000, minor tick num=0, log origin=infty, xticklabel style={text height=1.7ex, text depth=0.5ex}, ylabel={Trở lực (Pa)}, symbolic x coords={Ống,X-101,E-101,B-101,E-102,V-101,V-102,Vòi đốt}, xtick=data, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize}, log ticks with fixed point]
+\begin{axis}[bdo, ybar, height=5.2cm, bar width=17pt, ymode=log, ymin=0.1, ymax=10000, minor tick num=0, log origin=infty, xticklabel style={text height=1.7ex, text depth=0.5ex}, ylabel={Trở lực (Pa)}, symbolic x coords={Ống,X-101,E-101,B-101,E-102,V-101,V-102,Vòi đốt}, xtick=data, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize}, log ticks with fixed point]
 \addplot[fill=mxanh!65, draw=mxanh] coordinates {(Ống,19)[\sdpong{}] (X-101,260)[\sdpxy{}] (E-101,0.3)[\sdpmot{}] (B-101,20)[20] (E-102,0.7)[\sdphai{}] (V-101,30)[30] (V-102,500)[500] (Vòi đốt,1000)[1.000]};
 \end{axis}
 \end{tikzpicture}
@@ -436,7 +436,7 @@ Tổng trở lực khi sạch là \sdpsach{}\,Pa. Khi thiết kế, trở lực 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.6cm, ylabel={Áp suất dư (Pa)}, xmin=0.5, xmax=10.5, ymin=-500, ymax=1700, minor tick num=0, xtick={1,...,10}, xticklabels={Lò,Sau ống,X-101,E-101,B-101,E-102,V-101,K-101,V-102,H-101}, xticklabel style={rotate=30, anchor=east, font=\scriptsize}]
+\begin{axis}[bdo, height=5.2cm, ylabel={Áp suất dư (Pa)}, xmin=0.5, xmax=10.5, ymin=-500, ymax=1700, minor tick num=0, xtick={1,...,10}, xticklabels={Lò,Sau ống,X-101,E-101,B-101,E-102,V-101,K-101,V-102,H-101}, xticklabel style={rotate=30, anchor=east, font=\scriptsize}]
 \addplot[mdo, mark=*, mark size=1.5pt] coordinates {(1,20) (2,1) (3,-259) (4,-259.3) (5,-279.3) (6,-280) (7,-310) (8,1500) (9,1000) (10,0)};
 \addplot[black!60, dashed, thin] coordinates {(0.5,0) (10.5,0)};
 \end{axis}
@@ -479,7 +479,7 @@ Tháp giải nhiệt CT-101 nhận nhiệt từ E-102, E-103 và vít làm ngu�
 \dot Q_{CT} = \dot Q_2+\dot Q_1+\dot Q_{ng} = \sQhai{}+\sQmot{}+\zQng{} \approx \zQct{}\ \text{kW}
 \label{eq:CT}
 \end{equation}
-Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3600/(4{,}18\times5)\approx 910$\,kg/h, tức \zmct{}\mkhoi{}/h. Lượng nước bay hơi xấp xỉ $\zQct{}\times3600/2430\approx\zmbh{}$\,kg/h. Khi tính thêm lượng xả đáy và lượng cuốn theo gió, tháp cần khoảng 12\,kg/h nước bù. Tháp được chọn có cỡ nhỏ nhất trong dãy sản phẩm thương mại, khoảng 5 tấn lạnh, và đi kèm bơm P-102 lưu lượng 1,5\mkhoi{}/h.
+Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3.600/(4{,}18\times5)\approx 910$\,kg/h, tức \zmct{}\mkhoi{}/h. Lượng nước bay hơi xấp xỉ $\zQct{}\times3.600/2.430\approx\zmbh{}$\,kg/h. Khi tính thêm lượng xả đáy và lượng cuốn theo gió, tháp cần khoảng 12\,kg/h nước bù. Tháp được chọn có cỡ nhỏ nhất trong dãy sản phẩm thương mại, khoảng 5 tấn lạnh, và đi kèm bơm P-102 lưu lượng 1,5\mkhoi{}/h.
 
 \section{Làm việc ở điều kiện khác thiết kế}
 
@@ -516,7 +516,7 @@ Trường hợp D & \sKDxTmot{} & \sKDxThai{} & \sKDxmmot{} & \sKDxwmot{} & \sKD
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.8cm, xlabel={Tải (\%)}, ylabel={Nhiệt độ khí ra ($^\circ$C)}, xmin=45, xmax=130, ymin=20, ymax=140, ytick={20,40,...,140}, legend columns=3, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\begin{axis}[bdo, height=4.9cm, xlabel={Tải (\%)}, ylabel={Nhiệt độ khí ra ($^\circ$C)}, xmin=45, xmax=130, ymin=20, ymax=140, ytick={20,40,...,140}, legend columns=3, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
 \addplot[mdo, mark=*, mark size=1.5pt] coordinates {(50,96) (75,103) (100,114) (125,126)};
 \addplot[mxanh, mark=square*, mark size=1.4pt] coordinates {(50,32) (75,32) (100,32) (125,35)};
 \addplot[black!60, dashed, thin] coordinates {(45,88) (130,88)};
@@ -542,16 +542,16 @@ Bảng~\ref{tab:tb-tach} tổng hợp các thiết bị của cụm tách lỏng
 \caption{Danh mục và thông số các thiết bị tách chất lỏng}
 \label{tab:tb-tach}
 \small
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xlc@{}}
+\setlength{\tabcolsep}{4pt}\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xlc@{}}
 \toprule
 \textbf{Ký hiệu} & \textbf{Thông số chính} & \textbf{Vật liệu} & \textbf{SL} \\
 \midrule
 X-101 & Stairmand $D_x=\sDxy{}$\,mm, $H=\sHxy{}$\,mm, gia nhiệt điện & 310S & 1 \\
-E-101 & Ống chùm đứng \sAmotc{}\mvuong{}, dầu 95\doC{} & 316L / thép cacbon (vỏ) & 1 \\
+E-101 & Ống chùm đứng \sAmotc{}\mvuong{} & 316L / thép cacbon (vỏ) & 1 \\
 B-101 & ESP dây -- ống Ø108, dài 1\,m, 0--20\,kV & 316L & 1 \\
-E-102 & Ống chùm đứng \sAhaic{}\mvuong{}, nước 32/37\doC{} & 316L / 304 (vỏ) & 1 \\
+E-102 & Ống chùm đứng \sAhaic{}\mvuong{} & 316L / 304 (vỏ) & 1 \\
 V-101 & Ø200$\times$700, có lưới tách & 316L & 1 \\
-K-101 & Quạt kênh bên 0,25\,kW, phòng nổ & Inox & 1 \\
+K-101 & Quạt phòng nổ 0,25\,kW & Inox & 1 \\
 V-102 & Bít thủy lực, ngập 50\,mm & 304 & 1 \\
 T-101 & 500\,L, áo nước nóng 60\doC{} & 316L & 1 \\
 T-102 & 1.200\,L, đáy côn & 316L & 1 \\

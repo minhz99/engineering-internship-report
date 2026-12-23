@@ -547,6 +547,8 @@ for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 100
                 ('ptthan', 100 * P_than / P_sk, 0), ('ptlong', 100 * P_long / P_sk, 0), ('ptkhi', 100 * tt.P_khi / P_sk, 0)]:
     put(a, b, c)
 put('tylpg', 100 * P_lpg / P_nl, 0); put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)
+for a, b in [('etalob', eta_lo), ('qkhoib', q_khoi), ('qvob', q_vo), ('qbdb', q_bd), ('tykknb', 100 * P_kkn / P_nl), ('tylpgb', 100 * P_lpg / P_nl)]:
+    put(a, b, 1)
 put('gtQh', (tt.Q1h + tt.Q2h) / 1000, 2); put('gtQa', (tt.Q1 + tt.Q2 - tt.Q1h - tt.Q2h) / 1000, 2); put('gtQtt', P_nl / 1000 - Q_hd / 1000 - Q_khoira, 1)
 SO = {'ptthan': 100 * tt.m_than / tt.m_bm, 'ptkhi': 100 * tt.m_khi / tt.m_bm, 'ptnuoc': 100 * tt.m_nuoc / tt.m_bm, 'pthc': 100 * tt.m_hc / tt.m_bm, 'Pkkn': P_kkn / 1000, 'Plpg': P_lpg / 1000,
       'Qhd': Q_hd / 1000, 'Qkra': Q_khoira, 'zLA': L_A, 'n': n_vit, 'zL': L_gn, 'Qam': Q_am, 'Qnung': Q_nung, 'Qpu': Q_pu, 'Qnthan': Q_nthan, 'Tkkopt': Topt[0],

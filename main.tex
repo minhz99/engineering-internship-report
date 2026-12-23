@@ -217,7 +217,8 @@
 \DefineBibliographyExtras{english}{\protected\def\mkbibdateshort#1#2#3{\mkdayzeros{\thefield{#3}}/\mkmonthzeros{\thefield{#2}}/\thefield{#1}}}
 \urlstyle{same} % DOI và địa chỉ web dùng cùng phông chữ với phần còn lại
 
-\AtBeginBibliography{\emergencystretch=3em}
+\AtBeginBibliography{\emergencystretch=3em\Urlmuskip=0mu plus 0.1mu\relax}
+\DeclareFieldFormat{pages}{\mkpageprefix[bookpagination]{#1}}
 
 \renewcommand\appendixname{PHỤ LỤC}
 \renewcommand\appendixpagename{PHỤ LỤC}
@@ -243,7 +244,7 @@
 % ===================================================
 \titleformat 
     {\chapter} % command
-    [hang] % shape
+    [block] % shape
     {\centering\bfseries} % format
     {CHƯƠNG \thechapter.\ } % label
     {0pt} %sep
@@ -330,10 +331,9 @@
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
 
 % Khoảng cách phương trình
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\setlength{\abovedisplayshortskip}{4pt}
-\setlength{\belowdisplayshortskip}{4pt}
+\makeatletter
+\g@addto@macro\normalsize{\abovedisplayskip=8pt plus 2pt minus 2pt \belowdisplayskip=8pt plus 2pt minus 2pt \abovedisplayshortskip=6pt plus 2pt \belowdisplayshortskip=6pt plus 2pt \jot=5pt}
+\makeatother
 
 % Khoảng cách danh sách
 \setlist{
