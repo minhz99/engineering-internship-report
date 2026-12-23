@@ -3,57 +3,227 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
 
-\chapter{KẾT LUẬN VÀ KIẾN NGHỊ}
+\chapter{VẬT LIỆU, VẬN HÀNH VÀ AN TOÀN}
 \label{chuong8}
 
-\section{Kết quả đạt được}
+\section{Lựa chọn vật liệu}
 
-Báo cáo đã tính toán, thiết kế ở mức kỹ thuật cơ sở một hệ thống nhiệt phân 300\,kg sinh khối/ngày đêm, trọng tâm là cụm tách chất lỏng. Các kết quả chính như sau, đối chiếu với yêu cầu ban đầu ở Bảng~\ref{tab:dap-ung}:
-
-\begin{enumerate}
-  \item \textbf{Phương án công nghệ.} Lò vít tải gia nhiệt gián tiếp kết hợp ngưng tụ hai cấp gián tiếp và lọc tĩnh điện đạt điểm cao nhất khi so sánh theo sáu tiêu chí.
-  \item \textbf{Cân bằng vật chất.} Từ \smbm{}\,kg/h mùn cưa 10\% ẩm, lò cho \smthan{}\,kg/h than, \smkhi{}\,kg/h khí không ngưng và \smlong{}\,kg/h chất lỏng.
-  \item \textbf{Lò nhiệt phân.} Ống 310S Ø219,1$\times$8, gia nhiệt \zLgn{}\,m, thời gian lưu \ztau{}\,phút, nhiệt hữu ích \zQhd{}\,kW, vách cao nhất \zTw{}\doC{}. Mô hình dọc trục cho độ chuyển hóa chất bốc trên 99\%.
-  \item \textbf{Cụm tách lỏng.} E-101 \sAmotc{}\mvuong{}, E-102 \sAhaic{}\mvuong{}, tổng tải nhiệt \sQtong{}\,kW, thu hồi \setathu{}\% chất lỏng theo cân bằng. Dầu nặng \smmot{}\,kg/h chứa \swmot{}\% nước được tách khỏi pha nước \smhai{}\,kg/h.
-  \item \textbf{Năng lượng.} Khí không ngưng đáp ứng \ztykkn{}\% nhiên liệu của buồng đốt; phần còn lại cần \zLPG{}\,kg/h LPG hoặc \zbutyle{}\% lượng than sản phẩm.
-\end{enumerate}
+Chất lỏng nhiệt phân có tính axit và ăn mòn thép cacbon. Jun và cộng sự đã khảo sát tác động của các hợp chất hữu cơ trong dầu sinh học mô phỏng lên hợp kim sắt và nhận thấy thép 2,25Cr-1Mo bị ăn mòn chủ động, trong khi các thép không gỉ 410, 201 và 316L ở trạng thái thụ động~\cite{Jun2019}. Ở vùng nóng, yếu tố quyết định lại là độ bền rão và khả năng chịu oxy hóa của thép. Vì vậy, vật liệu được chọn riêng cho từng vùng nhiệt độ và môi trường như ở Bảng~\ref{tab:vat-lieu}.
 
 \begin{table}[!htb]
 \centering
-\caption{Đối chiếu kết quả với yêu cầu thiết kế ở Chương 3}
-\label{tab:dap-ung}
+\caption{Lựa chọn vật liệu theo vùng làm việc}
+\label{tab:vat-lieu}
 \small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Yêu cầu} & \textbf{Kết quả tính} & \textbf{Đánh giá} \\
+\textbf{Vùng} & \textbf{Môi trường} & \textbf{Vật liệu} \\
 \midrule
-Công suất 300\,kg/ngày đêm & \smbm{}\,kg/h & Đạt \\
-Tải 50--125\% & Vách lò tới \zTmuoiTw{}\doC{}, thu hồi trên 98\% & Đạt \\
-Phân hủy trên 99\% chất bốc & 99\% tại \zznn{}\,m trên \zLgn{}\,m & Đạt, còn dự trữ \\
-Thu hồi lỏng từ 95\% & \setathu{}\% & Đạt theo cân bằng; trường hợp nhiều khí (C) là \sKCxeta{}\% \\
-Khí ra không quá 40\doC{} & Dưới 35\doC{} với diện tích đã chọn & Đạt \\
-Dầu nặng dưới 10\% nước & \swmot{}\% khi khí ra 120\doC{} & Đạt ở định mức; tải thấp phải nâng nhiệt độ dầu tải nhiệt \\
-Áp suất lò 0--50\,Pa & Quạt có biến tần, đặt +20\,Pa & Kiểm chứng khi chạy thử \\
+Ống lò, vít, vỏ áo & Khói tới 850\doC{}, hơi nhiệt phân 500\doC{} & Thép 310S \\
+Ống nóng, xyclon & Hơi 450--500\doC{}, bụi than & Thép 310S hoặc 321 \\
+Phần hơi và lỏng của E-101, B-101, E-102 & Lỏng axit, 40--160\doC{} & Thép 316L \\
+Bồn T-101, T-102, ống lỏng & Lỏng axit dưới 80\doC{} & Thép 316L; đệm kín PTFE \\
+Vỏ E-101, vòng dầu & Dầu khoáng sạch, 95\doC{} & Thép cacbon \\
+Gioăng vùng nóng & Trên 260\doC{} & Graphit mềm có lõi inox \\
+Lót buồng đốt & Lửa trên 1.200\doC{} & Bê tông chịu lửa cao nhôm, bọc bông gốm \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Hạn chế}
+Đồng, nhôm và cao su thông thường không được dùng ở những phần tiếp xúc với chất lỏng nhiệt phân, vì chúng bị axit hữu cơ ăn mòn hoặc bị dung môi trong dầu làm trương nở.
 
-\begin{itemize}
-  \item Hiệu suất sản phẩm lấy từ thí nghiệm trên gỗ bulô, chưa phải mùn cưa tại khu vực Từ Sơn. Số liệu viên nén mùn cưa thông trong lò vít mới được dùng để kiểm tra lại cụm tách lỏng (trường hợp D, Bảng~\ref{tab:off}). Cơ cấu sản phẩm thực có thể khác.
-  \item Hỗn hợp đại diện chín cấu tử và định luật Raoult không mô tả được sự tách pha trong bồn và tương tác giữa nước với chất hữu cơ. Hàm lượng nước của dầu nặng tính theo nhiệt độ khí, trong khi màng dầu trên vách nguội hơn, nên trị số thực có thể cao hơn.
-  \item Hệ số truyền nhiệt vách -- liệu và mức bám bẩn hắc ín có sai số lớn. Ảnh hưởng đã được đánh giá bằng tính độ nhạy nhưng cần số liệu chạy thử.
-  \item Báo cáo chưa có bản vẽ chế tạo chi tiết, chưa tính bền theo tiêu chuẩn thiết bị áp lực đầy đủ và chưa đánh giá kinh tế.
-\end{itemize}
+\section{Vận hành thiết bị}
 
-\section{Kiến nghị}
+\subsection{Thổi sạch trước khi gia nhiệt}
 
-\begin{enumerate}
-  \item Phân tích mẫu mùn cưa thực tế (ẩm, tro, nhiệt trị, thành phần nguyên tố) và nhiệt phân thử ở quy mô nhỏ để hiệu chỉnh cơ cấu sản phẩm.
-  \item Chế tạo và chạy thử E-101 trước vì đây là thiết bị có rủi ro tắc cao nhất; đo $U$ và tốc độ bám bẩn.
-  \item Đánh giá phương án đốt một phần than thay LPG để hệ thống tự cấp nhiệt.
-  \item Xác định hướng xử lý pha nước trước khi vận hành dài ngày.
-  \item Lập bản vẽ chế tạo, dự toán và đánh giá hiệu quả kinh tế khi đã có số liệu chạy thử.
-\end{enumerate}
+Trước khi gia nhiệt, không khí trong hệ thống phải được thay bằng khí nitơ để hơi nhiệt phân không tạo thành hỗn hợp cháy. Khi khí nitơ trộn đều trong thiết bị, nồng độ oxy giảm theo số lần thay thể tích $N_t$:
+\begin{equation}
+C = C_0\,e^{-N_t} \quad\Rightarrow\quad N_t = \ln\frac{20{,}9}{1} = 3{,}04
+\label{eq:thoi}
+\end{equation}
+Theo \eqref{eq:thoi}, nồng độ oxy xuống tới 1\% sau hơn ba lần thay thể tích. Báo cáo chọn năm lần để bù cho các vùng khí khó thay thế. Thể tích trống của lò, đường ống, hai bộ ngưng và ESP vào khoảng 0,25\mkhoi{}, nên mỗi lần khởi động cần 1,25\mkhoi{} khí nitơ, tương đương một phần tư chai 40\,L nạp ở 150\,bar.
+
+\subsection{Khởi động và dừng máy}
+
+Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn thời gian dành cho nâng nhiệt (Hình~\ref{fig:khoi-dong}). Trước hết, hệ thống được thử kín ở áp suất 2\,kPa và thổi khí nitơ đủ năm lần thể tích. Sau đó buồng đốt được mồi bằng LPG và lò được nâng nhiệt với tốc độ dưới 100\doC{}/giờ để hạn chế ứng suất nhiệt, trong khi vít quay chậm ở 0,6\,vòng/phút để trục không bị cong do nóng lệch. Cùng lúc đó, vòng dầu được sấy tới 95\doC{} và đoạn ống nóng cùng xyclon được gia nhiệt tới 450\doC{}, nhờ vậy hắc ín không đông trên vách lạnh khi hơi đầu tiên đi qua.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, height=6.4cm, xlabel={Thời gian (giờ)}, ylabel={Nhiệt độ (\,$^\circ$C)}, xmin=0, xmax=10, ymin=0, ymax=900, legend style={at={(0.5,-0.24)},anchor=north,legend columns=3}]
+\addplot[mcam] coordinates {(0,30) (0.5,30) (1,200) (6.5,750) (7.5,800) (8.5,850) (10,850)};
+\addplot[mdo] coordinates {(0,30) (0.7,30) (1.5,90) (6.5,490) (7,500) (10,500)};
+\addplot[mla] coordinates {(0,30) (0.5,30) (2.5,95) (10,95)};
+\fill[mxanh, opacity=0.10] (axis cs:0,0) rectangle (axis cs:0.5,900); \fill[mla, opacity=0.10] (axis cs:7,0) rectangle (axis cs:8.5,900);
+\node[font=\scriptsize, rotate=90] at (axis cs:0.25,600) {thổi \ce{N2}}; \node[font=\scriptsize, align=center] at (axis cs:7.75,230) {cấp liệu\\25\,$\to$\,100\%}; \node[font=\scriptsize, align=center] at (axis cs:4.2,150) {nâng nhiệt bằng LPG}; \node[font=\scriptsize, align=center] at (axis cs:9.25,230) {ổn định};
+\legend{Khói vào, Lòng lò, Dầu tải nhiệt}
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ khởi động nguội}
+\label{fig:khoi-dong}
+\end{figure}
+
+Khi lòng lò đạt 500\doC{}, liệu được cấp ở mức 25\% tải và khí của giai đoạn đầu được dẫn ra đuốc. Sau khi nồng độ oxy trong khí ổn định dưới 2\%, thiết bị lọc tĩnh điện được đóng điện và khí không ngưng được đưa về buồng đốt. Tải tăng dần tới 100\% trong khoảng 1,5 giờ, đồng thời lượng LPG được giảm tương ứng với lượng khí không ngưng sinh ra.
+
+Khi dừng máy, việc cấp liệu được ngừng trước, còn lò vẫn giữ nhiệt và vít tiếp tục quay thêm 30 phút, dài gần gấp đôi thời gian lưu \ztau{}\,phút, để đẩy hết liệu ra ngoài. Tiếp đó, nguồn cao áp được ngắt, khí nitơ được thổi vào để thay khí cháy và buồng đốt được tắt để lò nguội tự nhiên. Vít chỉ dừng khi nhiệt độ lò xuống dưới 200\doC{}, và lò chỉ được mở khi nhiệt độ đã dưới 60\doC{}.
+
+\subsection{Bảo dưỡng}
+
+Hai cơ chế xuống cấp chính của hệ thống là bám hắc ín ở vùng ngưng tụ và mài mòn, ăn mòn ở vùng nóng. Chu kỳ bảo dưỡng ở Bảng~\ref{tab:bao-duong} được lập theo hai cơ chế này. Riêng E-101 được thông ống sớm hơn chu kỳ khi trở lực tăng gấp ba so với lúc sạch hoặc khi nhiệt độ khí ra vượt 135\doC{} ở tải định mức, vì đó là dấu hiệu bề mặt truyền nhiệt đã bị phủ dày.
+
+\begin{table}[!htb]
+\centering
+\caption{Kế hoạch bảo dưỡng định kỳ}
+\label{tab:bao-duong}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Chu kỳ} & \textbf{Công việc} \\
+\midrule
+Mỗi ca & Ghi độ chênh áp suất X-101, E-101, dòng ESP; xả bụi xyclon; kiểm tra mức V-102 \\
+Mỗi tuần & Vệ sinh sứ ESP; thông ống nóng khi dừng; kiểm tra bộ chèn trục vít \\
+Mỗi 500 giờ & Mở nắp E-101, thông ống bằng chổi; rửa E-102, V-101 bằng dung dịch kiềm loãng \\
+Mỗi 2.000 giờ & Đo mòn cánh vít, chiều dày ống lò; kiểm định thiết bị đo \ce{O2}, \ce{CO} \\
+Mỗi năm & Thử kín toàn hệ thống; kiểm tra lót buồng đốt và cách nhiệt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{An toàn}
+
+\subsection{Phân tích mối nguy}
+
+Hơi nhiệt phân vừa cháy được vừa độc, nên các sai lệch nguy hiểm nhất đều liên quan tới việc không khí lọt vào hoặc khí rò ra ngoài. Bảng~\ref{tab:hazop} tổng hợp các sai lệch này cùng nguyên nhân, hậu quả và biện pháp phòng ngừa.
+
+\begin{table}[!htb]
+\centering
+\caption{Các sai lệch chính và biện pháp (phân tích theo kiểu HAZOP)}
+\label{tab:hazop}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sai lệch} & \textbf{Nguyên nhân} & \textbf{Hậu quả} & \textbf{Biện pháp} \\
+\midrule
+Oxy cao & Van kép hở, áp suất âm, hở mặt bích & Hỗn hợp nổ trong ESP & Đo \ce{O2}, ngắt cao áp, thổi \ce{N2} \\
+Áp suất lò cao & Tắc ống nóng, quạt dừng & Rò khí \ce{CO} & Van an toàn dạng nước, đuốc, dừng cấp liệu \\
+Nhiệt độ hơi thấp & Hỏng dây gia nhiệt & Hắc ín đóng trong ống & Theo dõi nhiệt độ ống, cửa thông ống \\
+Mất làm mát & Bơm hoặc tháp hỏng & Khí nóng tới quạt, mất sản phẩm & Dừng cấp liệu, bơm dự phòng \\
+Kẹt vít lò & Dị vật, cốc hóa & Hỏng trục, tắc lò & Giới hạn mô men, sàng liệu, đảo chiều ngắn \\
+Than nóng ra ngoài & Vít làm nguội hỏng & Cháy than & Đo nhiệt độ than, thùng kín có \ce{N2} \\
+Cháy ngược & Mất dòng khí, tốc độ thấp & Nổ đường ống & Bít thủy lực, bộ chặn lửa \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trong các mối nguy trên, oxy lọt vào ESP có hậu quả nặng nhất vì tại đó luôn có khả năng phóng tia lửa. Vì vậy ESP chỉ được đóng điện khi nồng độ oxy dưới 2\% thể tích, còn khi oxy vượt 4\% thì việc cấp liệu phải dừng, khí nitơ được thổi vào và khí được xả ra đuốc. Van khí nitơ và van xả đuốc là loại tự mở, còn van LPG là loại tự đóng khi mất điện, nhờ vậy hệ thống luôn trở về trạng thái an toàn.
+
+\subsection{Giới hạn cháy và thông gió}
+
+Giới hạn cháy dưới của khí không ngưng khô được tính theo quy tắc Le Chatelier, với giới hạn của từng khí lấy theo Zabetakis~\cite{Zabetakis1965}:
+\begin{equation}
+LFL = \frac{1}{\sum_i x_i/LFL_i} = \sLFL{}\%\ \text{thể tích}
+\label{eq:lfl}
+\end{equation}
+trong đó tổng lấy trên các cấu tử cháy được và $x_i$ là phần mol trong khí có cả \ce{CO2}. Tuy vậy, ngưỡng độc của \ce{CO} thấp hơn ngưỡng cháy rất nhiều, nên lưu lượng thông gió phải được tính theo \ce{CO}.
+
+Dòng khí không ngưng chứa 0,687\,kg/h \ce{CO}. Khi 5\% lượng khí bị rò ra ngoài, tương ứng $G_{CO}=34$\,g/h, lưu lượng thông gió cần thiết để nồng độ không vượt giới hạn ca làm việc 20\,mg/m\textsuperscript{3}~\cite{QCVN03} là
+\begin{equation}
+L_{tg} = \frac{G_{CO}}{C_{cp}} = \frac{34\times10^3}{20} \approx 1.700\ \text{m}^3/\text{h}
+\label{eq:thong-gio}
+\end{equation}
+Với gian đặt máy 400\mkhoi{}, báo cáo chọn 8 lần trao đổi khí mỗi giờ, tức 3.200\mkhoi{}/h, và nồng độ \ce{CO} khi đó vào khoảng 11\,mg/m\textsuperscript{3}. Hình~\ref{fig:CO} biểu diễn nồng độ \ce{CO} ổn định theo tỷ lệ khí rò rỉ ở hai mức thông gió. Nếu toàn bộ khí thoát ra ngoài, nồng độ có thể lên tới khoảng 215\,mg/m\textsuperscript{3}, vì vậy gian máy phải có thiết bị đo \ce{CO} cố định và người vận hành phải mang máy đo cá nhân.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, height=5.8cm, xlabel={Tỷ lệ khí rò rỉ (\%)}, ylabel={Nồng độ \ce{CO} (mg/m$^3$)}, xmin=0, xmax=30, ymin=0, ymax=140, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\addplot[mdo, domain=0:30, samples=2] {x/100*687000/1600}; \addplot[mxanh, domain=0:30, samples=2] {x/100*687000/3200};
+\addplot[black, dashed, thin] coordinates {(0,20) (30,20)}; \addplot[black, dotted, thick] coordinates {(0,40) (30,40)};
+\legend{4 lần/giờ, 8 lần/giờ, Giới hạn ca 20, Giới hạn ngắn hạn 40}
+\end{axis}
+\end{tikzpicture}
+\caption{Nồng độ \ce{CO} ổn định trong gian máy theo tỷ lệ rò rỉ}
+\label{fig:CO}
+\end{figure}
+
+\section{Môi trường}
+
+\subsection{Khí thải}
+
+Lưu lượng khói thải bằng \zVkhoi{}\,Nm\textsuperscript{3}/h ở điều kiện 25\doC{} và 101,3\,kPa của quy chuẩn, với \zOkho{}\% oxy tính theo khói khô. Nồng độ chất ô nhiễm đo được phải quy về hàm lượng oxy tham chiếu trước khi so với quy chuẩn:
+\begin{equation}
+C_{tc} = C_{do}\,\frac{20{,}9-O_{2,tc}}{20{,}9-O_{2,do}}
+\label{eq:O2-tc}
+\end{equation}
+Buồng đốt H-101 đốt khí không ngưng và LPG nên được đối chiếu với nhóm thiết bị sử dụng nhiên liệu khí của QCVN 19:2024/BTNMT, có $O_{2,tc}=4$\%~\cite{QCVN19}. Hệ số quy đổi khi đó bằng $(20{,}9-4)/(20{,}9-\zOkho{})=\zkquydoi{}$. Các giới hạn cột B được cho ở Bảng~\ref{tab:qcvn19}, trong đó nhóm nhiên liệu sinh khối rắn áp dụng cho trường hợp bù nhiệt bằng than sản phẩm.
+
+\begin{table}[!htb]
+\centering
+\caption{Giới hạn khí thải cột B theo QCVN 19:2024/BTNMT \cite{QCVN19}}
+\label{tab:qcvn19}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Nhóm thiết bị} & \textbf{Oxy tham} & \textbf{CO} & \textbf{SO\textsubscript{2}} & \textbf{NO\textsubscript{x}} & \textbf{Bụi} \\
+& \textbf{chiếu (\%)} & \multicolumn{4}{c}{(mg/Nm\textsuperscript{3})} \\
+\midrule
+Nhiên liệu khí & 4 & 100 & 120 & 120 & 20 \\
+Nhiên liệu sinh khối rắn & 6 & 300 & 200 & 250 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mức \ce{CO} 100\,mg/Nm\textsuperscript{3} ở 4\% oxy tương đương khoảng 42\,mg/Nm\textsuperscript{3} đo trực tiếp trong khói đã pha loãng. Để đạt mức này, khí nghèo cần được đốt hết ở vùng sơ cấp có nhiệt độ trên 850\doC{} trước khi trộn với không khí thứ cấp, đúng như cách bố trí của H-101.
+
+\subsection{Pha nước}
+
+Mỗi ngày hệ thống tạo ra \snghai{}\,kg pha nước chứa khoảng \swhai{}\% nước và \saxhai{}\% axit axetic. Khi COD được lấy bằng \sCODkl{}\,g/L, nội suy từ số liệu của van der Wijst và cộng sự~\cite{Wijst2021}, tải lượng COD bằng
+\begin{equation}
+G_{COD} = \frac{24\,\dot m_{L2}}{\rho_{L2}}\,C_{COD} \approx \sCODng{}\ \text{kg/ngày}
+\label{eq:COD}
+\end{equation}
+QCVN 40:2025/BTNMT giới hạn COD ở mức 90\,mg/L đối với cột B và lưu lượng xả không quá 2.000\,m\textsuperscript{3}/ngày~\cite{QCVN40}. Pha nước đậm đặc gấp hàng nghìn lần giới hạn này nên không được xả thẳng hoặc pha loãng để xả.
+
+Hướng xử lý được ưu tiên là thu hồi axit axetic và phân hủy kỵ khí phần còn lại. Van der Wijst và cộng sự đã khảo sát việc kết hợp nhiệt phân với phân hủy kỵ khí theo hướng này~\cite{Wijst2021}, và nó phù hợp với nhận định ở Chương~\ref{chuong7} rằng pha nước còn chứa nhiều năng lượng. Hướng thứ hai là phun đốt pha nước trong buồng đốt nhiệt độ cao. Nhiệt để bay hơi và nung nước tới 850\doC{} được ước tính theo
+\begin{equation}
+\dot Q_{dot} \approx \dot m_{L2}\,w_{n}\,(r + c_p\Delta T) = \frac{\smhai{}\times0{,}624\times(2{,}44+2{,}15\times0{,}825)}{3{,}6} \approx 3{,}9\ \text{kW}
+\label{eq:dot-nuoc}
+\end{equation}
+Khoảng 2,0\,kg/h chất hữu cơ trong pha nước cũng tỏa nhiệt khi cháy và đủ bù phần nhiệt này về mặt cân bằng. Phương án phun đốt vì vậy khả thi về năng lượng, song đòi hỏi vòi phun và vật liệu lót chịu axit. Trong giai đoạn chạy thử, khi lượng pha nước còn ít, giải pháp phù hợp nhất là giao cho đơn vị có giấy phép xử lý chất thải nguy hại.
+
+\section{Kế hoạch chạy thử}
+
+Các bước chạy thử được sắp xếp từ nguội tới nóng và từ không tải tới đầy tải như ở Bảng~\ref{tab:chay-thu}. Mỗi chế độ được giữ ổn định ít nhất 4 giờ trước khi lấy mẫu.
+
+\begin{table}[!htb]
+\centering
+\caption{Kế hoạch chạy thử và tiêu chí đạt}
+\label{tab:chay-thu}
+\small
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Bước} & \textbf{Nội dung} & \textbf{Tiêu chí} \\
+\midrule
+1 & Thử kín nguội ở 2\,kPa & Giảm dưới 10\% trong 30 phút \\
+2 & Chạy vít với mùn cưa, lò nguội & Lưu lượng sai lệch dưới 5\%; xác định $\eta_v$ thực \\
+3 & Chạy nóng không liệu & Vách lò dưới 750\doC{}, vỏ ngoài dưới 60\doC{} \\
+4 & Cấp liệu 25, 50, 75, 100\% tải & Áp suất lò 0--50\,Pa; oxy dưới 2\% \\
+5 & Cân bằng vật chất 24 giờ & Độ khép kín 95--105\% \\
+6 & Thay đổi nhiệt độ ra E-101: 100, 110, 120, 130\doC{} & Nước trong dầu nặng dưới 10\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Chất lượng của một lần thử được đánh giá qua độ khép kín của cân bằng vật chất và sai số tương đối của hiệu suất lỏng:
+\begin{align}
+\kappa &= \frac{m_{than}+m_{L1}+m_{L2}+m_{khi}}{m_{bm}} \label{eq:khep-kin}\\
+\frac{\delta Y_L}{Y_L} &= \sqrt{\left(\frac{\delta m_{L1}}{m_{L1}+m_{L2}}\right)^2+\left(\frac{\delta m_{L2}}{m_{L1}+m_{L2}}\right)^2+\left(\frac{\delta m_{bm}}{m_{bm}}\right)^2}
+\label{eq:sai-so}
+\end{align}
+Với cân có sai số 0,5\,kg cho hai bồn lỏng và 1\,kg cho phễu nguyên liệu, một lần thử 24 giờ dùng 300\,kg nguyên liệu và thu khoảng \snglong{}\,kg chất lỏng cho sai số tương đối khoảng 0,5\%.
+
+\FloatBarrier
+\section{Kết luận chương 8}
+
+Thép 310S được dùng cho vùng nóng và thép 316L được dùng cho phần tiếp xúc với chất lỏng axit. Hai rủi ro chính của hệ thống là oxy lọt vào ESP và rò khí \ce{CO}, được phòng ngừa bằng khí nitơ thổi chèn, áp suất dương nhẹ trong lò và thông gió 8 lần/giờ. Pha nước có COD rất cao nên hướng xử lý phải được xác định trước khi hệ thống chạy dài ngày.
 \end{document}

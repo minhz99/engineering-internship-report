@@ -5,7 +5,7 @@
 
 \chapter{CHƯƠNG TRÌNH TÍNH TOÁN}
 
-Các phép tính được lập trình bằng Python, gồm hai tệp (thư mục \texttt{Tinh\_toan}): \texttt{tinh\_toan.py} (cân bằng vật chất, ngưng tụ, thiết bị tách) và \texttt{tinh\_lo.py} (lò, buồng đốt, cơ khí). Kết quả được ghi ra tệp số liệu và tệp đồ thị mà báo cáo đọc trực tiếp, nên số trong bảng, trong hình và trong lời văn luôn khớp với chương trình.
+Các phép tính trong báo cáo được lập trình bằng Python và chia thành hai phần. Phần thứ nhất tính cân bằng vật chất, quá trình ngưng tụ và các thiết bị tách chất lỏng. Phần thứ hai tính lò nhiệt phân, buồng đốt, độ bền cơ khí và năng lượng của hệ thống. Phụ lục này trình bày thuật toán của ba bài toán chính dưới dạng giả mã.
 
 \section{Cân bằng lỏng -- hơi}
 
@@ -50,7 +50,7 @@ def vung(z0, z1, Ts, Tg, m_g, chieu):
 # vùng B: dò m_B sao cho T_s(L) = 500
 \end{Verbatim}
 
-\section{Kiểm tra trong chương trình}
+\section{Các điều kiện kiểm tra}
 
-Chương trình tự dừng khi vi phạm một trong các điều kiện: tổng khối lượng ra khác tổng vào quá $10^{-9}$\,kg/h; nhiệt tích phân theo đoạn khác nhiệt tính từ entanpi quá $10^{-6}$; nhiệt hữu ích của lò lệch quá 5\% so với \eqref{eq:Qnp}; diện tích chọn nhỏ hơn diện tích cần; độ chuyển hóa dưới 98\%.
+Mỗi lần chạy, chương trình kiểm tra bốn điều kiện và dừng lại nếu có điều kiện không thỏa mãn. Tổng khối lượng ra không được khác tổng khối lượng vào quá $10^{-9}$\,kg/h, và nhiệt tích phân theo đoạn không được khác nhiệt tính từ entanpi quá $10^{-6}$. Nhiệt hữu ích của lò không được lệch quá 5\% so với \eqref{eq:Qnp}. Ngoài ra, diện tích được chọn phải lớn hơn diện tích cần thiết và độ chuyển hóa phải đạt trên 98\%.
 \end{document}

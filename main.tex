@@ -65,9 +65,6 @@
 \usepackage{subcaption}
 \usepackage{xurl}
 
-\usepackage[nonumberlist, nopostdot, nogroupskip, acronym]{glossaries}
-\usepackage{glossary-superragged}
-\setglossarystyle{superraggedheaderborder}
 \usepackage{setspace}
 % \usepackage{parskip}
 
@@ -218,6 +215,8 @@
     url = {Địa chỉ},
 }
 \DefineBibliographyExtras{english}{\protected\def\mkbibdateshort#1#2#3{\mkdayzeros{\thefield{#3}}/\mkmonthzeros{\thefield{#2}}/\thefield{#1}}}
+\urlstyle{same} % DOI và địa chỉ web dùng cùng phông chữ với phần còn lại
+\DeclareFieldFormat{pages}{\mkcomprange[{\mkpageprefix[bookpagination]}]{#1}}
 \AtBeginBibliography{\emergencystretch=3em}
 
 \renewcommand\appendixname{PHỤ LỤC}
@@ -225,8 +224,6 @@
 \renewcommand\appendixtocname{PHỤ LỤC}
 
 \addbibresource{Danh_sach_tai_lieu_tham_khao.bib} % chèn file chứa danh mục tài liệu tham khảo vào
-
-\input{Tu_viet_tat}
 
 % ===================================================
 
@@ -387,6 +384,7 @@
 }
 
 % =========================== BODY ===============
+\emergencystretch=1.5em
 \begin{document}
 
 \pagenumbering{gobble}
@@ -464,23 +462,7 @@
 % \phantomsection\addcontentsline{toc}{section}{\numberline {} DANH MỤC BẢNG BIỂU}
 \newpage
 
-\glsaddall
-\renewcommand*{\acronymname}{}
-\renewcommand*{\descriptionname}{Ý nghĩa}
-
-\renewcommand*{\entryname}{Thuật ngữ/từ viết tắt}
-
-\setglossarystyle{long} % dùng longtable 2 cột, tự xuống dòng (long là style tích hợp của glossaries)
-\renewcommand{\arraystretch}{1.5} % (tuỳ chọn) giãn dòng một chút cho dễ đọc
-
-\printnoidxglossary[type=acronym,
-                    title={DANH MỤC TỪ VIẾT TẮT},
-                    toctitle={Danh sách thuật ngữ/viết tắt}]
-
-\renewcommand*{\entryname}{Ký hiệu}
-\printnoidxglossary[type=symbols,
-                    title={DANH MỤC KÝ HIỆU},
-                    toctitle={Danh sách ký hiệu}]
+\input{Tu_viet_tat}
 
 % ===================================================
 
@@ -523,6 +505,9 @@
 \cleardoublepage
 \subfile{Chuong/8_Chuong_8.tex}
 
+\cleardoublepage
+\subfile{Chuong/9_Chuong_9.tex}
+
 % ===================================================
 
 \cleardoublepage
@@ -531,10 +516,11 @@
 \phantomsection\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
 \printbibliography[title={TÀI LIỆU THAM KHẢO}]
 
+\cleardoublepage
+\addappheadtotoc
 \appendixpage
 \appendices
 \renewcommand{\chaptermark}[1]{\markboth{PHỤ LỤC \thechapter.\ #1}{}}
-\addappheadtotoc
 
 \titleformat{\chapter}[hang]{\centering\bfseries}{ \thechapter.\ }{0pt}{}[]
 \titlespacing*{\chapter}{0pt}{-20pt}{20pt}

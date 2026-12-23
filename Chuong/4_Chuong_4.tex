@@ -36,7 +36,7 @@ Khí nitơ thổi chèn & $\dot m_{N_2}$ & 0,30\,kg/h & Chọn \\
 
 \subsection{Lưu lượng nguyên liệu}
 
-Lưu lượng nguyên liệu, chất khô và ẩm vào lò:
+Từ công suất ngày đêm và độ ẩm vào lò, lưu lượng nguyên liệu, chất khô và ẩm được tính như sau:
 \begin{align}
 \dot m_{bm} &= \frac{G}{24} = \frac{300}{24} = \smbm{}\ \text{kg/h} \label{eq:mbm}\\
 \dot m_{kho} &= \dot m_{bm}(1-W) = \smbm{}\times(1-0{,}10) = \smkho{}\ \text{kg/h}\\
@@ -45,14 +45,14 @@ Lưu lượng nguyên liệu, chất khô và ẩm vào lò:
 
 \subsection{Hiệu suất sản phẩm ở 500\,\texorpdfstring{$^\circ$C}{độ C}}
 
-Van der Wijst và cộng sự công bố hiệu suất của gỗ bulô (độ ẩm 6,6\%) tại 400 và 550\doC{}~\cite{Wijst2021}. Giá trị tại 500\doC{} được nội suy tuyến tính:
+Van der Wijst và cộng sự công bố hiệu suất của gỗ bulô (độ ẩm 6,6\%) tại 400 và 550\doC{}~\cite{Wijst2021}. Giá trị tại 500\doC{} được nội suy tuyến tính giữa hai mức này:
 \begin{equation}
 y_i(500) = y_i(400) + \frac{500-400}{550-400}\,\bigl[y_i(550)-y_i(400)\bigr], \qquad y_i^{*} = \frac{y_i}{\sum_i y_i}
 \label{eq:noi-suy}
 \end{equation}
 Bước chuẩn hóa thứ hai đưa tổng hiệu suất về 100\% vì số liệu gốc có sai lệch khép kín 1\%. Kết quả là than \sybthan{}\%, pha nước \sybpn{}\%, pha hữu cơ \sybhc{}\% và khí \sybkhi{}\%.
 
-Pha nước chứa $w_{pn}=\swAP{}$\% nước theo nội suy; pha hữu cơ lấy $w_{hc}=12$\% nước. Vì nguyên liệu gốc có ẩm, hiệu suất cần được quy về chất khô trước khi áp dụng cho nguyên liệu 10\% ẩm. Với $W_0 = 6{,}6$\%:
+Theo nội suy, pha nước chứa $w_{pn}=\swAP{}$\% nước, còn hàm lượng nước của pha hữu cơ được chọn bằng $w_{hc}=12$\%. Vì nguyên liệu gốc có ẩm, hiệu suất cần được quy về chất khô trước khi áp dụng cho nguyên liệu 10\% ẩm. Với $W_0 = 6{,}6$\%, các hiệu suất theo chất khô bằng
 \begin{align}
 Y_{than} &= \frac{y^{*}_{than}}{1-W_0} = \sYthan{}\%, \qquad Y_{khi} = \frac{y^{*}_{khi}}{1-W_0} = \sYkhi{}\% \label{eq:Y1}\\
 Y_{npu} &= \frac{w_{pn}\,y^{*}_{pn} + w_{hc}\,y^{*}_{hc} - W_0}{1-W_0} = \sYnpu{}\% \label{eq:Y2}\\
@@ -62,12 +62,14 @@ trong đó $Y_{npu}$ là nước sinh ra do phản ứng, $Y_{hc}$ là chất h�
 
 \subsection{Lưu lượng các sản phẩm}
 
-Nhân hiệu suất với lưu lượng chất khô, được lưu lượng từng sản phẩm; kết quả tổng hợp ở Bảng~\ref{tab:cb-lo} và Hình~\ref{fig:sankey-m}:
+Lưu lượng từng sản phẩm được tính bằng cách nhân hiệu suất với lưu lượng chất khô:
 \begin{align}
 \dot m_{than} &= Y_{than}\,\dot m_{kho} = \smthan{}\ \text{kg/h}, & \dot m_{khi} &= Y_{khi}\,\dot m_{kho} = \smkhi{}\ \text{kg/h}\\
 \dot m_{npu} &= Y_{npu}\,\dot m_{kho} = \smnpu{}\ \text{kg/h}, & \dot m_{hc} &= Y_{hc}\,\dot m_{kho} = \smhc{}\ \text{kg/h}\\
 \dot m_{nuoc} &= \dot m_{am} + \dot m_{npu} = \smnuoc{}\ \text{kg/h}, & \dot m_{long} &= \dot m_{nuoc}+\dot m_{hc} = \smlong{}\ \text{kg/h}
 \end{align}
+
+Bảng~\ref{tab:cb-lo} và Hình~\ref{fig:sankey-m} tổng hợp cân bằng vật chất của lò. Hơn một nửa khối lượng nguyên liệu đi vào phần ngưng tụ được, trong đó nước chiếm gần một nửa, nên tải của cụm tách lỏng phụ thuộc mạnh vào độ ẩm nguyên liệu và lượng nước phản ứng.
 
 \begin{table}[!htb]
 \centering
@@ -119,11 +121,11 @@ Cacbon trong nguyên liệu được đối chiếu với cacbon trong các sả
 \dot m_{kho}(1-A^{k})\,C^{ch} = \dot m_{C,than} + \dot m_{C,khi} + \dot m_{C,hc}
 \label{eq:cacbon}
 \end{equation}
-Vế trái bằng \sCsk{}\,kg/h. Với than chứa 80\% cacbon, phần theo than là \sCthan{}\,kg/h; phần theo khí tính từ thành phần khí là \sCkhi{}\,kg/h. Phần còn lại \sChc{}\,kg/h phải nằm trong chất hữu cơ, tương ứng hàm lượng cacbon \sCcan{}\%. Giá trị này nằm trong khoảng hợp lý của dầu nhiệt phân đã loại nước, cho thấy bộ hiệu suất được chọn không mâu thuẫn với thành phần nguyên liệu.
+Vế trái của \eqref{eq:cacbon} bằng \sCsk{}\,kg/h. Khi than chứa 80\% cacbon, phần cacbon theo than là \sCthan{}\,kg/h, còn phần theo khí, tính từ thành phần khí, là \sCkhi{}\,kg/h. Phần còn lại \sChc{}\,kg/h phải nằm trong chất hữu cơ, tương ứng hàm lượng cacbon \sCcan{}\%. Giá trị này nằm trong khoảng hợp lý của dầu nhiệt phân đã loại nước, cho thấy bộ hiệu suất được chọn không mâu thuẫn với thành phần nguyên liệu.
 
 \section{Thành phần khí không ngưng}
 
-Thành phần khí cũng nội suy từ số liệu gỗ bulô~\cite{Wijst2021} và được vẽ ở Hình~\ref{fig:tp-khi}. Khối lượng mol trung bình và nhiệt trị thấp của khí:
+Thành phần khí cũng nội suy từ số liệu gỗ bulô~\cite{Wijst2021} và được vẽ ở Hình~\ref{fig:tp-khi}. Từ đó, khối lượng mol trung bình và nhiệt trị thấp của khí được xác định theo
 \begin{align}
 M_k &= \sum_i x_i M_i = \sMWk{}\ \text{g/mol} \label{eq:Mk}\\
 Q_{t}^{k} &= \frac{\sum_i x_i\,\Delta H_{c,i}}{M_k} = \sLHVkg{}\ \text{MJ/kg} \;(\sLHVm{}\ \text{MJ/m}^3\text{ ở }25\,^\circ\text{C})
@@ -142,7 +144,7 @@ Q_{t}^{k} &= \frac{\sum_i x_i\,\Delta H_{c,i}}{M_k} = \sLHVkg{}\ \text{MJ/kg} \;
 \label{fig:tp-khi}
 \end{figure}
 
-Hơn 40\% khí là \ce{CO2} nên nhiệt trị chỉ ở mức trung bình. \ce{CO} chiếm \sxCO{}\%, vì vậy độ kín của hệ thống và cảnh báo \ce{CO} là yêu cầu bắt buộc.
+Hơn 40\% khí là \ce{CO2} nên nhiệt trị chỉ ở mức trung bình. \ce{CO} chiếm \sxCO{}\%, vì vậy hệ thống phải kín và gian máy phải được theo dõi nồng độ khí này.
 
 \section{Hỗn hợp hơi vào hệ thống tách}
 
@@ -174,19 +176,19 @@ Oligome lignin (400\,g/mol) & 20 & Nặng & Không bay hơi \\
 
 \subsection{Lưu lượng thể tích}
 
-Tổng lưu lượng mol của dòng vào là $\dot n = \sum_i \dot m_i/M_i = \sntong{}$\,kmol/h. Coi hỗn hợp là khí lý tưởng:
+Tổng lưu lượng mol của dòng vào là $\dot n = \sum_i \dot m_i/M_i = \sntong{}$\,kmol/h. Khi hỗn hợp được coi là khí lý tưởng, lưu lượng thể tích bằng
 \begin{equation}
 \dot V = \frac{\dot n R T}{P}, \qquad \dot V(450\,^\circ\text{C}) = \sVvao{}\ \text{m}^3/\text{h} = \sVvaol{}\ \text{L/s}
 \label{eq:V}
 \end{equation}
-Sau cấp 1 lưu lượng còn \sVesp{}\,m\textsuperscript{3}/h và sau cấp 2 chỉ còn \sVko{}\,m\textsuperscript{3}/h, tức giảm hơn tám lần. Tiết diện đường ống phải chọn theo đầu nóng.
+Sau cấp 1 lưu lượng còn \sVesp{}\,m\textsuperscript{3}/h và sau cấp 2 chỉ còn \sVko{}\,m\textsuperscript{3}/h, tức giảm hơn tám lần. Tiết diện đường ống vì vậy phải được chọn theo đầu nóng.
 
 \section{Mô hình ngưng tụ phân đoạn}
 
 \subsection{Cân bằng lỏng -- hơi}
 \label{sec:diem-suong}
 
-Mỗi cấp ngưng tụ được coi là một bậc cân bằng. Với pha khí lý tưởng và pha lỏng tuân theo định luật Raoult:
+Mỗi cấp ngưng tụ được coi là một bậc cân bằng. Khi pha khí được coi là lý tưởng và pha lỏng tuân theo định luật Raoult, quan hệ cân bằng của cấu tử $i$ có dạng
 \begin{equation}
 y_i P = x_i\,P_i^{s}(T) \quad\Rightarrow\quad K_i = \frac{y_i}{x_i} = \frac{P_i^{s}(T)}{P}
 \label{eq:raoult}
@@ -197,18 +199,18 @@ f(\beta) = \sum_i \frac{z_i\,(K_i-1)}{1+\beta\,(K_i-1)} = 0, \qquad
 x_i = \frac{z_i}{1+\beta(K_i-1)}, \quad y_i = K_i x_i
 \label{eq:RR}
 \end{equation}
-Với khí không ngưng, $K_i\to\infty$; với oligome lignin, $K_i\to 0$. Phương trình~\eqref{eq:RR} đơn điệu theo $\beta$ nên được giải bằng phương pháp Brent. Áp suất hơi bão hòa lấy từ thư viện tính chất nhiệt động \texttt{thermo}.
+Trong đó, $K_i\to\infty$ đối với khí không ngưng và $K_i\to 0$ đối với oligome lignin. Phương trình~\eqref{eq:RR} đơn điệu theo $\beta$ nên được giải bằng phương pháp Brent. Áp suất hơi bão hòa lấy từ thư viện tính chất nhiệt động \texttt{thermo}.
 
 Điểm sương $T_s$ của một hỗn hợp là nghiệm của
 \begin{equation}
 \sum_i \frac{y_i P}{P_i^{s}(T_s)} = 1
 \label{eq:suong}
 \end{equation}
-Phép tính cho ba mức đáng chú ý. Trong các chất bay hơi được, levoglucosan bắt đầu ngưng ở \sTdhc{}\doC{}; oligome được coi là không bay hơi, tồn tại ở dạng giọt sương ngay từ khi rời lò. Nếu bỏ nhóm nặng, hỗn hợp còn lại có điểm sương \sTdnhe{}\doC{}. Sau cấp 1, điểm sương của nước là \sTdnuoc{}\doC{} do nước chiếm \syW{}\% mol trong khí.
+Phép tính cho thấy levoglucosan là chất bay hơi ngưng sớm nhất, bắt đầu từ \sTdhc{}\doC{}, còn oligome được coi là không bay hơi và tồn tại ở dạng giọt sương ngay từ khi rời lò. Nếu bỏ nhóm nặng, hỗn hợp còn lại có điểm sương \sTdnhe{}\doC{}. Sau cấp 1, điểm sương của nước là \sTdnuoc{}\doC{} do nước chiếm \syW{}\% mol trong khí.
 
 \subsection{Đường cong ngưng tụ}
 
-Lặp lại phép tính cân bằng ở nhiều nhiệt độ cho đường cong ngưng tụ ở Hình~\ref{fig:duong-ngung}.
+Đường cong ngưng tụ ở Hình~\ref{fig:duong-ngung} được xây dựng bằng cách lặp lại phép tính cân bằng ở nhiều nhiệt độ.
 
 \begin{figure}[!htb]
 \centering
@@ -227,7 +229,7 @@ Lặp lại phép tính cân bằng ở nhiều nhiệt độ cho đường cong
 \label{fig:duong-ngung}
 \end{figure}
 
-Hình~\ref{fig:duong-ngung} chia quá trình thành hai giai đoạn. Từ nhiệt độ cao xuống khoảng 120\doC{}, lượng ngưng chủ yếu là chất hữu cơ và tăng chậm. Khi khí xuống dưới khoảng 100\doC{}, nước ngưng rất nhanh. Cấp 1 đặt ở 120\doC{} nằm đúng trong vùng chuyển tiếp này.
+Quá trình ngưng tụ gồm hai giai đoạn rõ rệt. Từ nhiệt độ cao xuống khoảng 120\doC{}, lượng ngưng chủ yếu là chất hữu cơ và tăng chậm. Khi khí xuống dưới khoảng 100\doC{}, nước ngưng rất nhanh. Nhiệt độ cấp 1 bằng 120\doC{} nằm đúng trong vùng chuyển tiếp này. Hình~\ref{fig:T-cap1} thể hiện hệ quả của lựa chọn đó đối với hàm lượng nước của hai sản phẩm.
 
 \begin{figure}[!htb]
 \centering
@@ -243,11 +245,11 @@ Hình~\ref{fig:duong-ngung} chia quá trình thành hai giai đoạn. Từ nhi�
 \label{fig:T-cap1}
 \end{figure}
 
-Theo Hình~\ref{fig:T-cap1}, khi khí ra cấp 1 thấp hơn khoảng 110\doC{}, hàm lượng nước trong dầu nặng tăng nhanh và vượt 10\% ở khoảng 108\doC{}. Ở 120\doC{}, dầu nặng chứa \swmot{}\% nước. Westerhof và cộng sự cũng dùng nhiệt độ bộ ngưng đầu làm biến điều khiển hàm lượng nước của dầu~\cite{Westerhof2007}; Charis và cộng sự tính được 2,4--4,4\% khi cấp 1 ở 96--110\doC{}~\cite{Charis2021}, cùng bậc với kết quả này. Mati và cộng sự không phát hiện nước trong dầu của cấp đầu 100--170\doC{}~\cite{Mati2021}, tức mô hình cân bằng cho giá trị cao hơn thực nghiệm đó.
+Theo Hình~\ref{fig:T-cap1}, khi khí ra cấp 1 thấp hơn khoảng 110\doC{}, hàm lượng nước trong dầu nặng tăng nhanh và vượt 10\% ở khoảng 108\doC{}. Ở 120\doC{}, dầu nặng chứa \swmot{}\% nước. Westerhof và cộng sự cũng dùng nhiệt độ bộ ngưng đầu để điều chỉnh hàm lượng nước của dầu~\cite{Westerhof2007}, còn Charis và cộng sự tính được 2,4--4,4\% khi cấp 1 ở 96--110\doC{}~\cite{Charis2021}, cùng bậc với kết quả này. Mati và cộng sự không phát hiện nước trong dầu của cấp đầu 100--170\doC{}~\cite{Mati2021}, tức mô hình cân bằng cho giá trị cao hơn thực nghiệm đó.
 
 \subsection{Bảng dòng}
 
-Lưu lượng từng cấu tử trong các dòng được cho ở Bảng~\ref{tab:dong}; cơ cấu của ba dòng ra được so sánh ở Hình~\ref{fig:co-cau}.
+Lưu lượng từng cấu tử trong các dòng được cho ở Bảng~\ref{tab:dong}, còn cơ cấu của ba dòng ra được so sánh ở Hình~\ref{fig:co-cau}.
 
 \begin{table}[!htb]
 \centering
@@ -265,7 +267,7 @@ Lưu lượng từng cấu tử trong các dòng được cho ở Bảng~\ref{ta
 \end{tabular}
 \end{table}
 
-Mức thu hồi chất lỏng lý thuyết:
+Mức thu hồi chất lỏng lý thuyết là tỷ số giữa tổng lượng lỏng thu được ở hai cấp và lượng lỏng do lò tạo ra:
 \begin{equation}
 \eta_{th} = \frac{\dot m_{L1}+\dot m_{L2}}{\dot m_{long}} = \frac{\smmot{}+\smhai{}}{\smlong{}} = \setathu{}\%
 \label{eq:eta-th}
@@ -310,7 +312,7 @@ Nhiệt độ cấp 2 ảnh hưởng tới tổng thu hồi theo Hình~\ref{fig:
 
 \section{Tải nhiệt ngưng tụ}
 
-Tải nhiệt của mỗi cấp là hiệu entanpi giữa dòng vào và các dòng ra. Với mốc khí lý tưởng ở 25\doC{}:
+Tải nhiệt của mỗi cấp là hiệu entanpi giữa dòng vào và các dòng ra. Khi lấy mốc là khí lý tưởng ở 25\doC{}, các tải nhiệt được tính theo
 \begin{align}
 \dot H(T) &= \sum_i \dot n_{V,i}\int_{298}^{T} c_{p,i}\,\mathrm{d}T + \sum_i \dot n_{L,i}\left[\int_{298}^{T} c_{p,i}\,\mathrm{d}T - \Delta h_{v,i}(T)\right] \label{eq:H}\\
 \dot Q_1 &= \dot H_0(450) - \dot H_{V1}(120) - \dot H_{L1}(120) = \sQmot{}\ \text{kW}\\
@@ -334,7 +336,7 @@ Tổng & \sQmot{} & \sQhai{} & \sQtong{} \\
 \end{tabular}
 \end{table}
 
-Theo Bảng~\ref{tab:tai-nhiet}, hai cấp có bản chất khác nhau. Cấp 1 chủ yếu làm nguội khí nên bị giới hạn bởi hệ số tỏa nhiệt rất thấp phía khí. Cấp 2 có \styan{}\% tải là nhiệt ẩn. Tổng tải riêng là \sQrieng{}\,kJ/kg chất lỏng. Atsonios và cộng sự tính được 3.909\,kJ/kg cho thiết bị 1\,kg/h có nhiều khí nitơ tải~\cite{Atsonios2015}; lò vít tải không dùng khí tải nên tải nhỏ hơn là hợp lý.
+Theo Bảng~\ref{tab:tai-nhiet}, hai cấp có bản chất khác nhau. Cấp 1 chủ yếu làm nguội khí nên bị giới hạn bởi hệ số tỏa nhiệt rất thấp phía khí. Cấp 2 có \styan{}\% tải là nhiệt ẩn. Tổng tải riêng là \sQrieng{}\,kJ/kg chất lỏng. Atsonios và cộng sự tính được 3.909\,kJ/kg cho thiết bị 1\,kg/h có nhiều khí nitơ tải~\cite{Atsonios2015}. Lò vít tải không dùng khí tải nên tải riêng nhỏ hơn là hợp lý.
 
 \section{Cân bằng năng lượng toàn hệ thống}
 
@@ -345,7 +347,7 @@ Nhiệt trị cao của nguyên liệu khô theo tương quan Channiwala -- Pari
 Q_c^{k} = 0{,}3491\,C + 1{,}1783\,H + 0{,}1005\,S - 0{,}1034\,O - 0{,}0151\,N - 0{,}0211\,A
 \label{eq:HHV}
 \end{equation}
-Bỏ qua S và N, kết quả là \zHHV{}\,MJ/kg khô. Nhiệt trị thấp tương ứng:
+Bỏ qua S và N, kết quả là \zHHV{}\,MJ/kg khô. Nhiệt trị thấp tương ứng được tính bằng cách trừ ẩn nhiệt của hơi nước sinh ra khi cháy:
 \begin{equation}
 Q_t^{k} = Q_c^{k} - 2{,}442\times 9\times\frac{H}{100} = \zLHVsk{}\ \text{MJ/kg khô}
 \label{eq:LHVsk}
@@ -376,7 +378,7 @@ Than và chất lỏng giữ khoảng 90\% năng lượng của nguyên liệu. 
 
 \subsection{Cân bằng nhiệt của cụm lò -- buồng đốt}
 
-Nhiệt cần cho lò theo phương trình~\eqref{eq:qnp}:
+Nhiệt cần cho lò được tính theo phương trình~\eqref{eq:qnp}:
 \begin{equation}
 \dot Q_{np} = \frac{\dot m_{kho}\,q_{kho} + \dot m_{am}\,q_{H_2O}}{3{,}6} = \frac{\smkho{}\times 1{,}6 + \smam{}\times 3{,}39}{3{,}6} = \zQlt{}\ \text{kW}
 \label{eq:Qnp}
@@ -425,7 +427,7 @@ Nhiệt nhiệt phân dùng để tính & 1,6\,MJ/kg khô & 1,1--1,6 \cite{Yang2
 \end{tabularx}
 \end{table}
 
-Các kết quả chính nằm trong hoặc sát khoảng số liệu thực nghiệm. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102; mô hình cũng không xét sol khí. Hai điểm này được xử lý bằng thiết bị (ESP, dự trữ dung tích) và bằng chương trình chạy thử.
+Các kết quả chính nằm trong hoặc sát khoảng số liệu thực nghiệm. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102, đồng thời mô hình cũng không xét sol khí. Vì vậy, thiết kế có thêm ESP để thu sol khí và có dự trữ dung tích ở các bồn chứa.
 
 \FloatBarrier
 \section{Kết luận chương 4}

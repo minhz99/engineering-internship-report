@@ -25,9 +25,9 @@ Các yêu cầu đặt ra cho hệ thống được tổng hợp trong Bảng~\r
 4 & Mức thu hồi chất lỏng & Từ 95\% trở lên theo tính toán cân bằng \\
 5 & Nhiệt độ khí ra & Không quá 40\doC{} ở tải định mức \\
 6 & Chất lượng phân đoạn & Dầu nặng chứa dưới 10\% nước để dùng làm nhiên liệu đốt \\
-7 & Áp suất & Áp suất dư tại lò trong khoảng 0--50\,Pa, được giữ bằng quạt có biến tần \\
+7 & Áp suất & Áp suất dư tại lò trong khoảng 0--50\,Pa, được giữ bằng quạt K-101 \\
 8 & Bảo trì & Vệ sinh được bề mặt bám hắc ín mà không cắt đường ống \\
-9 & An toàn & Kín khí, chống cháy ngược, ngắt khi có oxy lọt vào \\
+9 & An toàn & Kín khí, chống cháy ngược, không để oxy lọt vào \\
 10 & Chế tạo & Ưu tiên ống, tôn inox thông dụng và gia công được tại xưởng \\
 \bottomrule
 \end{tabularx}
@@ -35,7 +35,7 @@ Các yêu cầu đặt ra cho hệ thống được tổng hợp trong Bảng~\r
 
 \section{Lựa chọn loại lò nhiệt phân}
 
-Bốn loại lò đã nêu ở Chương~\ref{chuong2} được chấm theo thang 1--5, 5 là tốt nhất. Trọng số ưu tiên độ ổn định của dòng hơi vì đây là yếu tố chi phối cụm tách lỏng. Tổng điểm của phương án $i$ là
+Bốn loại lò đã nêu ở Chương~\ref{chuong2} được chấm theo thang điểm từ 1 đến 5, trong đó 5 là mức tốt nhất. Trọng số ưu tiên độ ổn định của dòng hơi vì đây là yếu tố chi phối cụm tách lỏng. Tổng điểm của phương án $i$ là
 \begin{equation}
 S_i = \sum_{k} w_k\,s_{ik}, \qquad \sum_k w_k = 1
 \label{eq:diem}
@@ -63,29 +63,29 @@ Chi phí & 0,10 & 5 & 3 & 2 & 4 \\
 \end{tabularx}
 \end{table}
 
-Theo Bảng~\ref{tab:diem-lo}, lò vít tải đạt điểm cao nhất và được chọn. Nguồn nhiệt là khói từ buồng đốt khí không ngưng có bù nhiên liệu, dẫn qua vỏ áo quanh ống lò. Phương án gia nhiệt bằng điện trở cũng khả thi ở công suất vài kilôoát, dễ điều khiển hơn, nhưng không tận dụng được khí không ngưng; khí này khi đó vẫn phải đốt bỏ.
+Theo Bảng~\ref{tab:diem-lo}, lò vít tải đạt điểm cao nhất và được chọn. Nguồn nhiệt là khói từ buồng đốt khí không ngưng có bù nhiên liệu, dẫn qua vỏ áo quanh ống lò. Phương án gia nhiệt bằng điện trở cũng khả thi ở công suất vài kilôoát, nhưng không tận dụng được khí không ngưng, và lượng khí này khi đó vẫn phải đốt bỏ.
 
 \section{Các phương án tách chất lỏng}
 
 \subsection{Phương án 1: ngưng tụ một cấp bằng nước}
 
-Hơi nóng qua xyclon rồi vào một bộ ngưng ống chùm làm mát bằng nước, sau đó qua bình tách giọt. Đây là cách đơn giản và rẻ nhất. Vách ống nguội làm hắc ín đông đặc ngay tại vùng hơi vào, dễ gây tắc. Toàn bộ chất lỏng trộn chung thành hỗn hợp hai pha khó xử lý, và phần lớn sương dầu đi theo khí ra ngoài.
+Trong phương án này, hơi nóng đi qua xyclon, sau đó vào một bộ ngưng ống chùm làm mát bằng nước và qua bình tách giọt. Đây là cách làm đơn giản và rẻ nhất. Tuy nhiên, vách ống nguội làm hắc ín đông đặc ngay tại vùng hơi vào và dễ gây tắc. Ngoài ra, toàn bộ chất lỏng trộn chung thành hỗn hợp hai pha khó xử lý, còn phần lớn sương dầu đi theo khí ra ngoài.
 
 \subsection{Phương án 2: ngưng tụ hai cấp gián tiếp kết hợp ESP}
 
-Bộ ngưng cấp 1 làm mát bằng dầu tải nhiệt ở khoảng 95\doC{}, khí ra khoảng 120\doC{}, thu dầu nặng ở trạng thái còn chảy được. ESP đặt sau đó thu sương dầu. Bộ ngưng cấp 2 làm mát bằng nước, thu pha nước. Phương án thu được hai sản phẩm tách biệt, giữ cho bề mặt cấp 2 sạch hơn. Nhược điểm là nhiều thiết bị hơn và cần nguồn cao áp.
+Bộ ngưng cấp 1 được làm mát bằng dầu tải nhiệt ở khoảng 95\doC{}, đưa khí xuống khoảng 120\doC{} và thu dầu nặng ở trạng thái còn chảy được. ESP đặt ngay sau đó thu sương dầu, còn bộ ngưng cấp 2 được làm mát bằng nước và thu pha nước. Nhờ cách bố trí này, hệ thống cho hai sản phẩm tách biệt và bề mặt của cấp 2 sạch hơn. Nhược điểm của phương án là số thiết bị nhiều hơn và phải có nguồn cao áp.
 
 \subsection{Phương án 3: phun dầu tuần hoàn kết hợp ESP}
 
-Hơi được làm nguội trực tiếp bằng dầu nặng phun tuần hoàn ở 100--120\doC{}, tiếp theo là ESP và bộ ngưng nước. Truyền nhiệt rất tốt và ít bám vách. Ở công suất \smbm{}\,kg/h, lưu lượng khí chỉ khoảng \sVvaol{}\,L/s nên tháp phun rất nhỏ, vòi phun nhỏ dễ tắc bởi hạt than và dầu trùng hợp dần khi giữ nóng lâu.
+Trong phương án này, hơi được làm nguội trực tiếp bằng dầu nặng phun tuần hoàn ở 100--120\doC{}, sau đó đi qua ESP và bộ ngưng làm mát bằng nước. Quá trình truyền nhiệt diễn ra rất tốt và ít gây bám vách. Tuy nhiên, ở công suất \smbm{}\,kg/h, lưu lượng khí chỉ khoảng \sVvaol{}\,L/s nên tháp phun và vòi phun đều rất nhỏ. Vòi phun vì vậy dễ bị hạt than làm tắc, và dầu tuần hoàn trùng hợp dần khi bị giữ nóng lâu.
 
 \subsection{Phương án 4: tháp rửa bằng nước}
 
-Khí được rửa bằng nước tuần hoàn. Thiết bị đơn giản, làm nguội nhanh, nhưng sản phẩm lỏng bị pha loãng và phát sinh thêm nước thải nhiễm phenol. Với COD của pha nước ở mức hàng trăm g/L~\cite{Wijst2021}, việc làm tăng thể tích nước nhiễm bẩn là bất lợi lớn.
+Khí được rửa trực tiếp bằng nước tuần hoàn. Tháp rửa có kết cấu đơn giản và làm nguội khí nhanh, nhưng sản phẩm lỏng bị pha loãng và phát sinh thêm nước thải nhiễm phenol. Với COD của pha nước ở mức hàng trăm g/L~\cite{Wijst2021}, việc làm tăng thể tích nước nhiễm bẩn là bất lợi lớn.
 
 \section{Đánh giá và lựa chọn phương án tách}
 
-Các phương án được chấm theo thang 1--5 (5 là tốt nhất) với trọng số phản ánh ưu tiên của quy mô thử nghiệm. Điểm số ở Bảng~\ref{tab:cham-diem} dựa trên phân tích ở mục trên và tài liệu đã dẫn; Hình~\ref{fig:diem-pa} cho thấy đóng góp của từng tiêu chí.
+Bốn phương án được chấm theo cùng thang điểm từ 1 đến 5, với trọng số phản ánh ưu tiên của quy mô thử nghiệm. Điểm số ở Bảng~\ref{tab:cham-diem} dựa trên phân tích ở mục trên và tài liệu đã dẫn, còn Hình~\ref{fig:diem-pa} cho thấy đóng góp của từng tiêu chí.
 
 \begin{table}[!htb]
 \centering
@@ -126,13 +126,13 @@ Lượng nước thải phát sinh & 0,10 & 3 & 4 & 4 & 1 \\
 \label{fig:diem-pa}
 \end{figure}
 
-Phương án 2 đạt điểm cao nhất. Khoảng cách với phương án 3 không lớn; nếu chạy thử cho thấy bộ ngưng cấp 1 tắc quá nhanh, phương án phun dầu là hướng thay thế hợp lý và có thể dùng lại toàn bộ phần thiết bị phía sau.
+Phương án 2 đạt điểm cao nhất. Tuy vậy, khoảng cách với phương án 3 không lớn. Nếu chạy thử cho thấy bộ ngưng cấp 1 tắc quá nhanh, phương án phun dầu là hướng thay thế hợp lý và có thể dùng lại toàn bộ phần thiết bị phía sau.
 
 \section{Sơ đồ công nghệ được chọn}
 
 \subsection{Mô tả dòng công nghệ}
 
-Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
+Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}, trong đó các dòng được đánh số từ 1 đến 11 theo chiều chuyển động của vật chất.
 
 \begin{sidewaysfigure}
 \centering
@@ -146,7 +146,7 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 \node[tb=yellow!25] (b) at (16.5,0) {\textbf{B-101}\\Lọc tĩnh điện\\120\,$^\circ$C};
 \node[tb=mxanh!15] (e2) at (20.4,0) {\textbf{E-102}\\Bộ ngưng cấp 2\\ra 40\,$^\circ$C};
 \node[tb=mxanh!8] (v1) at (20.4,-3.6) {\textbf{V-101}\\Bình tách giọt\\40\,$^\circ$C};
-\node[tb=mxanh!8] (k) at (20.4,-6.6) {\textbf{K-101}\\Quạt có biến tần};
+\node[tb=mxanh!8] (k) at (20.4,-6.6) {\textbf{K-101}\\Quạt hút};
 \node[tb=mxanh!8] (v2) at (15.6,-6.6) {\textbf{V-102}\\Bít thủy lực};
 \node[tb=mnau!22] (t1) at (14.5,-3.6) {\textbf{T-101}\\Bồn dầu nặng\\60\,$^\circ$C};
 \node[tb=cyan!14] (t2) at (24.4,-3.6) {\textbf{T-102}\\Bồn pha nước};
@@ -183,30 +183,23 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 \label{fig:pfd}
 \end{sidewaysfigure}
 
-\begin{enumerate}
-  \item Sinh khối 10\% ẩm từ phễu qua ngăn đệm có hai van chặn, được vít cấp liệu F-101 đưa vào lò. Khí nitơ thổi chèn giữ cho không khí không theo liệu vào lò.
-  \item Trong lò R-101, vít đẩy liệu qua ống được khói nóng bao quanh. Liệu lần lượt được sấy, nung nóng và phân hủy tới 500\doC{}. Than rơi xuống vít làm nguội S-102 rồi vào thùng kín T-103.
-  \item Hơi -- khí rời lò ở khoảng 500\doC{} được dẫn qua ống có gia nhiệt bù tới xyclon X-101. Toàn bộ đoạn này giữ trên 450\doC{} để hắc ín chưa ngưng; bụi than được tách trước khi gặp bề mặt ướt.
-  \item Trong E-101, hơi đi từ trên xuống trong ống thẳng đứng, dầu tải nhiệt 95\doC{} đi phía vỏ. Dầu nặng ngưng trên vách ống, chảy cùng chiều với khí xuống hộp góp dưới.
-  \item Khí ở 120\doC{} mang theo sương dầu vào ESP B-101. Giọt dầu bám lên vách ống, chảy xuống và nhập chung về bồn T-101.
-  \item Trong E-102, khí được làm nguội xuống 40\doC{} bằng nước tuần hoàn, thu nước và các chất hữu cơ nhẹ vào bồn T-102.
-  \item Bình V-101 tách giọt cuốn theo. Quạt K-101 tạo sức hút, giữ áp suất tại lò quanh giá trị đặt.
-  \item Khí không ngưng qua bít thủy lực V-102 (chống cháy ngược) rồi vào buồng đốt H-101. Nhiên liệu bù và không khí được cấp để khói đạt khoảng 850\doC{}. Khói sau khi qua áo lò còn khoảng \zTra{}\doC{} được dẫn tới cụm sấy nguyên liệu.
-\end{enumerate}
+Sinh khối có độ ẩm 10\% đi từ phễu qua ngăn đệm có hai van chặn và được vít cấp liệu F-101 đưa vào lò. Khí nitơ được thổi chèn vào ngăn đệm để không khí không theo liệu vào lò. Trong lò R-101, vít đẩy liệu đi qua ống được khói nóng bao quanh, nhờ đó liệu lần lượt được sấy, nung nóng và phân hủy tới 500\doC{}. Than rơi xuống vít làm nguội S-102 rồi được chứa trong thùng kín T-103.
+
+Hỗn hợp hơi -- khí rời lò ở khoảng 500\doC{} và được dẫn qua đoạn ống có gia nhiệt bù tới xyclon X-101. Toàn bộ đoạn này được giữ trên 450\doC{} để hắc ín chưa ngưng, còn bụi than được tách trước khi dòng khí gặp bề mặt ướt. Trong E-101, hơi đi từ trên xuống trong các ống thẳng đứng, dầu tải nhiệt 95\doC{} đi phía vỏ. Dầu nặng ngưng trên vách ống và chảy cùng chiều với khí xuống hộp góp dưới. Khí ra ở 120\doC{} mang theo sương dầu đi vào ESP B-101, tại đó các giọt dầu bám lên vách ống, chảy xuống và nhập chung về bồn T-101.
+
+Sau ESP, khí được làm nguội xuống 40\doC{} trong E-102 bằng nước tuần hoàn, nước cùng các chất hữu cơ nhẹ ngưng lại và chảy về bồn T-102. Bình V-101 tách các giọt cuốn theo, còn quạt K-101 tạo sức hút để giữ áp suất trong lò dương nhẹ. Khí không ngưng đi qua bít thủy lực V-102, có nhiệm vụ chống cháy ngược, rồi vào buồng đốt H-101. Tại đây, nhiên liệu bù và không khí được cấp thêm để khói đạt khoảng 850\doC{}. Khói sau khi qua áo lò còn khoảng \zTra{}\doC{} và được dẫn tới cụm sấy nguyên liệu.
 
 \subsection{Lý do chọn các mức nhiệt độ}
 
-\textbf{Lò, 500\doC{}.} Ở nhiệt độ này lignin phân hủy gần hết trong vài phút (Hình~\ref{fig:dong-hoc}), và số liệu thực nghiệm về lượng lỏng nằm trong khoảng 400--550\doC{}. Nhiệt độ cao hơn làm tăng khí, giảm lỏng và tăng yêu cầu với vật liệu.
+Nhiệt độ lò được chọn bằng 500\doC{} vì ở mức này lignin phân hủy gần hết trong vài phút (Hình~\ref{fig:dong-hoc}), và các số liệu thực nghiệm về lượng lỏng cũng nằm trong khoảng 400--550\doC{}. Nhiệt độ cao hơn làm tăng lượng khí, giảm lượng lỏng và đòi hỏi vật liệu chịu nhiệt tốt hơn.
 
-\textbf{Trước E-101, trên 450\doC{}.} Điểm sương tính toán của các chất hữu cơ nặng là \sTdhc{}\doC{} (Mục~\ref{sec:diem-suong}). Vách ống dẫn có thể nguội hơn lõi khí nhiều, nên cần dự trữ lớn so với điểm sương. Không nên giữ quá nóng hoặc quá lâu vì hơi tiếp tục phân hủy thành khí và làm giảm lượng lỏng.
+Trước khi vào E-101, hơi phải được giữ trên 450\doC{}. Điểm sương tính toán của các chất hữu cơ nặng là \sTdhc{}\doC{} (Mục~\ref{sec:diem-suong}), nhưng vách ống dẫn có thể nguội hơn lõi khí nhiều nên cần một khoảng dự trữ lớn. Tuy vậy, hơi cũng không nên bị giữ quá nóng hoặc quá lâu, vì nó tiếp tục phân hủy thành khí và làm giảm lượng lỏng.
 
-\textbf{Ra E-101, 120\doC{}.} Mức này cao hơn điểm sương của nước trong khí sau cấp 1 (\sTdnuoc{}\doC{}), nên nước hầu như không ngưng, đồng thời dầu nặng còn đủ loãng để chảy. Giá trị này trùng với nhiệt độ cấp 1 tối ưu trong nghiên cứu của Parku và cộng sự~\cite{Parku2023}.
+Khí ra khỏi E-101 được giữ ở 120\doC{}. Mức này cao hơn điểm sương của nước trong khí sau cấp 1 là \sTdnuoc{}\doC{}, nên nước hầu như không ngưng, đồng thời dầu nặng vẫn đủ loãng để chảy. Giá trị này trùng với nhiệt độ cấp 1 tối ưu trong nghiên cứu của Parku và cộng sự~\cite{Parku2023}. Để pha nước riêng không hình thành trên vách, nhiệt độ vách phía hơi cũng phải cao hơn \sTdnuoc{}\doC{}, do đó môi chất làm mát được chọn là dầu tải nhiệt ở 95\doC{}. So với nước nóng, dầu tải nhiệt không phải làm việc ở áp suất hơi, và đây cũng là loại hệ thống mà công ty có kinh nghiệm chế tạo.
 
-\textbf{Dầu tải nhiệt 95\doC{}.} Nhiệt độ vách phía hơi phải cao hơn \sTdnuoc{}\doC{} để không hình thành pha nước riêng trên vách. Dùng dầu tải nhiệt thay cho nước nóng để không phải làm việc ở áp suất hơi, và đây cũng là loại hệ thống công ty có kinh nghiệm chế tạo.
+Khí ra khỏi E-102 được giữ ở 40\doC{}, tương ứng với nước tháp giải nhiệt mùa hè ở 32\doC{}. Ở nhiệt độ này, lượng hơi nước thất thoát theo khí chỉ còn \smatnuoc{}\,kg/h. Làm lạnh sâu hơn cần máy lạnh, trong khi lượng lỏng thu thêm không đáng kể (Mục~\ref{sec:do-nhay}).
 
-\textbf{Ra E-102, 40\doC{}.} Nước tháp giải nhiệt mùa hè lấy 32\doC{}. Hạ khí xuống 40\doC{} giữ lại lượng hơi nước thất thoát \smatnuoc{}\,kg/h. Làm lạnh sâu hơn cần máy lạnh, trong khi lượng thu thêm không đáng kể (Mục~\ref{sec:do-nhay}).
-
-Hình~\ref{fig:muc-nhiet} tổng hợp các mức nhiệt độ này.
+Hình~\ref{fig:muc-nhiet} tổng hợp các mức nhiệt độ này dọc theo đường đi của dòng hơi -- khí.
 
 \begin{figure}[!htb]
 \centering
@@ -244,7 +237,7 @@ E-101 & Bộ ngưng cấp 1 & Làm nguội khí đến 120\doC{}, thu dầu nặ
 B-101 & Thiết bị lọc tĩnh điện (ESP) & Thu sương dầu \\
 E-102 & Bộ ngưng cấp 2 & Làm nguội khí đến 40\doC{}, thu pha nước \\
 V-101 & Bình tách giọt & Bảo vệ quạt \\
-K-101 & Quạt hút chống cháy nổ, có biến tần & Giữ áp suất lò \\
+K-101 & Quạt hút phòng nổ & Giữ áp suất lò \\
 V-102 & Bít thủy lực & Chống cháy ngược, ngăn khí chảy ngược \\
 T-101, T-102 & Bồn dầu nặng, bồn pha nước & Chứa sản phẩm trong 7 ngày \\
 P-101, E-103, V-103 & Bơm, bộ làm mát, bình giãn nở & Vòng dầu tải nhiệt \\
@@ -257,5 +250,5 @@ CT-101, P-102 & Tháp giải nhiệt, bơm nước & Vòng nước làm mát \\
 \section{Kết luận chương 3}
 
 Lò vít tải gia nhiệt gián tiếp bằng khói được chọn vì cho dòng hơi ổn định, không cần khí tải và gia công được tại xưởng.
-Phương án ngưng tụ hai cấp gián tiếp kết hợp ESP được chọn vì tách được dầu nặng ít nước khỏi pha nước, thu được sol khí và phù hợp với năng lực chế tạo ống chùm, bồn bình của công ty. Rủi ro lớn nhất là bám hắc ín trong E-101; vấn đề này được xử lý bằng kết cấu ống thẳng thông rửa được và dự trữ diện tích ở Chương 6.
+Phương án ngưng tụ hai cấp gián tiếp kết hợp ESP được chọn vì tách được dầu nặng ít nước khỏi pha nước, thu được sol khí và phù hợp với năng lực chế tạo ống chùm, bồn bình của công ty. Rủi ro lớn nhất của phương án là bám hắc ín trong E-101, vì vậy bộ ngưng này được thiết kế ở Chương~\ref{chuong6} với ống thẳng có thể thông rửa và có dự trữ diện tích.
 \end{document}

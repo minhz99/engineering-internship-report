@@ -408,6 +408,120 @@ LHV_hc = P_long * 3.6 / tt.m_hc
 dien = {'vit': .37, 'cap': .18, 'ng': .18, 'quat': .25, 'khoi': .37, 'esp': .15, 'bomdau': .37, 'bomnuoc': .37, 'thap': .18, 'sayong': .80, 'sayesp': .10, 'dk': .20}
 P_dien_dat = sum(dien.values()); P_dien = P_dien_dat * .6
 
+# ===================== 8. PHÂN TÍCH NĂNG LƯỢNG =====================
+TE = 298.15                                  # K, nhiệt độ môi trường tính exergy
+
+
+def hkk(m, T):
+    """Entanpi không khí so với 25 độC, W; m (kg/s), T (K)."""
+    n = m / .02885
+    return hkhoi(np.array([0, 0, .21 * n, .79 * n]), T)
+
+
+def dot_kk(m_khoi, Tv, Tkk):
+    """Như dot() nhưng không khí được sấy nóng tới Tkk (độC)."""
+    m_kkn = (tt.m_khi + tt.N2 + tt.V2[tt.iW] * .018015) / 3600
+    f = lambda ml: hkhoi(san_pham(ml, m_khoi - m_kkn - ml), Tv + K0) - (1 - MAT_BD) * (P_kkn + ml * LHV_LPG) - hkk(m_khoi - m_kkn - ml, Tkk + K0)
+    ml = brentq(f, -1e-4, 2e-3)
+    return ml, m_khoi - m_kkn - ml
+
+
+def exk(n, T):
+    """Exergy vật lý của khói, W."""
+    s = 0
+    for ni, k in zip(n, _ch):
+        Ts_ = np.linspace(TE, T, 40)
+        c = np.array([_c[k].HeatCapacityGas(t) for t in Ts_])
+        s += ni * np.trapezoid(c * (1 - TE / Ts_), Ts_)
+    return s
+
+
+# 8.1 cơ cấu nhiệt hữu ích (theo nhu cầu Q_lt)
+Q_am = m_am * H_NUOC / 3.6e6
+Q_nung = m_kho * CP_GO * (T_PU - T0) / 3.6e6
+Q_pu = m_kho * (1 - Y_c) * H_BOC / 3.6e6
+Q_nthan = m_kho * Y_c * cp_than(690) * (T_LO - T_PU) / 3.6e6
+assert abs(Q_am + Q_nung + Q_pu + Q_nthan - Q_lt) < 1e-6
+# 8.2 các tổn thất của cụm lò
+q_khoi, q_vo, q_bd = 100 * Q_khoira * 1000 / P_nl, 100 * Q_mat / P_nl, 100 * MAT_BD
+assert abs(eta_lo + q_khoi + q_vo + q_bd - 100) < 3
+# 8.3 chiều dài lò, độ ẩm nguyên liệu, chiều dày cách nhiệt
+LA0 = L_A
+rL = []
+for L_A in (1.7, 1.95, 2.2, 2.45, 2.7, 2.95):
+    pr = []; r = giai(T_KV, luu=pr); ml = dot(r['m'], T_KV)[0]
+    rL.append((L_A + L_B, r['m'] * 3600, r['Tra'] - K0, max(x[2] for x in pr), ml * 3600, 100 * r['Q'] / (P_kkn + ml * LHV_LPG), 100 * r['X'], pr[np.argmax([x[4] > 99 for x in pr])][0]))
+L_A = LA0
+ghi('lo_dai.dat', 'L mk Tra Tw LPG eta X znn', rL)
+rW = []
+for w in (.05, .10, .15, .20, .25):
+    pr = []; r = giai(T_KV, am=m_kho * w / (1 - w), luu=pr); ml = dot(r['m'], T_KV)[0]
+    rW.append((100 * w, r['m'] * 3600, r['Q'] / 1000, max(x[2] for x in pr), ml * 3600, 100 * r['X'], pr[np.argmax([x[5] > 99 for x in pr])][0]))
+ghi('lo_amlpg.dat', 'W mk Q Tw LPG X zsay', rW)
+Tg_tb = p[:, 3].mean()
+rC = []
+for d in np.arange(.05, .301, .01):
+    r1, r2 = D_vo / 2 + .003, D_vo / 2 + .003 + d
+    ql = (Tg_tb - 30) / (math.log(r2 / r1) / (2 * math.pi * K_CN) + 1 / (HO * 2 * math.pi * r2))
+    rC.append((d * 1000, ql * L_gn / 1000, 30 + ql / (HO * 2 * math.pi * r2)))
+ghi('lo_cn.dat', 'd Q Tvo', rC)
+# tỷ lệ bức xạ trong dòng nhiệt vách - liệu
+bx = [(r[0], 100 * r[13] * D_tr * math.sin(goc * (1 - r[4] / 500) ** .45) / r[10]) for r in p]
+ghi('lo_bucxa.dat', 'z bx tx', [(z, b, 100 - b) for z, b in bx[::3]])
+# 8.4 tận dụng nhiệt khói: sấy không khí cháy, sấy nguyên liệu, áo dầu của máy sấy
+ETA_LK = .85                                 # hiệu suất lò cấp nhiệt riêng cho phần sấy còn thiếu
+T_THAI = 120.0                               # độC, khói thải cuối cùng
+Q1k = tt.Q1 / 1000
+rK = []
+for Tk in np.arange(25., 251., 5.):
+    ml, ma = dot_kk(mk0, T_KV, Tk)
+    n = san_pham(ml, ma); q = hkk(ma, Tk + K0) / 1000
+    con = hkhoi(n, Tra0) / 1000 - q - hkhoi(n, T_THAI + K0) / 1000        # kW còn lại cho máy sấy
+    Ts2 = brentq(lambda T: hkhoi(n, T) / 1000 - hkhoi(n, Tra0) / 1000 + q, 300, Tra0 + 1) - K0
+    PL = ml * LHV_LPG / 1000
+    thA = max(0, Q_say_lt - con); thB = max(0, thA - Q1k)
+    rK.append((Tk, ml * 3600, 100 * Q_hd / 1000 / (P_kkn / 1000 + PL), Ts2, q, con, thA, thB, PL + thA / ETA_LK, PL + thB / ETA_LK, PL))
+ghi('nl_kk.dat', 'T LPG eta Tk2 q con thA thB PA PB PL', rK)
+A_kk = np.array(rK)
+i_opt = int(A_kk[:, 9].argmin())
+Topt = A_kk[i_opt]
+# bộ sấy không khí ở điểm tối ưu
+U_KK = 15.0
+d1, d2 = Tra0 - K0 - Topt[0], Topt[3] - T0
+A_skk = Topt[4] * 1000 / (U_KK * (d1 - d2) / math.log(d1 / d2))
+# áo dầu của máy sấy
+U_AO, T_BM = 40.0, 70.0                      # W/m2K; độC, nhiệt độ liệu ẩm khi sấy
+A_ao = (Topt[6] - Topt[7]) * 1000 / (U_AO * (95 - T_BM))
+PA_0 = P_lpg / 1000 + Q_say_lt / ETA_LK
+PA_1, PA_2, PA_3 = A_kk[0, 8], A_kk[0, 9], Topt[9]
+# 8.5 exergy của cụm lò
+PHI = 1.04
+Ex_nl = PHI * P_nl / 1000
+Ex_v, Ex_r = exk(sp, T_KV + K0) / 1000, exk(sp, Tra0) / 1000
+Ex_hi = np.trapezoid(p[:, 6] * (1 - TE / (p[:, 1] + K0)), p[:, 0])
+Ex_chay, Ex_tn = Ex_nl - Ex_v, Ex_v - Ex_r - Ex_hi
+assert Ex_chay > 0 and Ex_tn > 0
+# 8.6 toàn hệ thống
+P_dn = tt.kg(tt.L1) * LHV_DN / 3.6           # kW, dầu nặng
+P_hcn = P_long - P_dn                        # hữu cơ trong pha nước và khí mang theo
+eta_LPG = 100 * (P_than + P_dn) / (P_sk + P_lpg / 1000 + P_dien)
+eta_than = 100 * (P_than + P_dn - P_lpg / 1000) / (P_sk + P_dien)
+LPG_opt = Topt[1]
+P_LPGopt = Topt[10]
+eta_opt = 100 * (P_than + P_dn) / (P_sk + P_LPGopt + P_dien)
+eta_optthan = 100 * (P_than + P_dn - P_LPGopt) / (P_sk + P_dien)
+for a, b, c in [('Qam', Q_am, 2), ('Qnung', Q_nung, 2), ('Qpu', Q_pu, 2), ('Qnthan', Q_nthan, 2), ('qkhoi', q_khoi, 0), ('qvo', q_vo, 0), ('qbd', q_bd, 0), ('qdu', 100 - eta_lo - q_khoi - q_vo - q_bd, 1),
+                ('Qbdmat', MAT_BD * P_nl / 1000, 2), ('Tkkopt', Topt[0], 0), ('LPGopt', Topt[1], 2), ('etaopt', Topt[2], 0), ('Tksau', Topt[3], 0), ('qkk', Topt[4], 2), ('conopt', Topt[5], 2), ('thAopt', min(Topt[6], Q1k), 2),
+                ('PAk', PA_0, 1), ('PAa', PA_1, 1), ('PAb', PA_2, 1), ('PAc', PA_3, 1), ('PAgiam', 100 * (1 - PA_3 / PA_0), 0), ('thAk', A_kk[0, 6], 2), ('Askk', A_skk, 2), ('Aao', A_ao, 2), ('PLopt', P_LPGopt, 1),
+                ('Exnl', Ex_nl, 1), ('Exv', Ex_v, 2), ('Exr', Ex_r, 2), ('Exhi', Ex_hi, 2), ('Exchay', Ex_chay, 2), ('Extn', Ex_tn, 2), ('exeta', 100 * Ex_hi / Ex_nl, 0), ('exchay', 100 * Ex_chay / Ex_nl, 0), ('extn', 100 * Ex_tn / Ex_nl, 0), ('exr', 100 * Ex_r / Ex_nl, 0),
+                ('Pdn', P_dn, 1), ('Phcn', P_hcn, 1), ('etaheLPG', eta_LPG, 0), ('etahethan', eta_than, 0), ('etaheopt', eta_opt, 0), ('etaheoptthan', eta_optthan, 0), ('buthanopt', P_LPGopt / LHV_THAN * 3.6, 2), ('butyleopt', 100 * P_LPGopt / LHV_THAN * 3.6 / tt.m_than, 0),
+                ('eLPG', P_lpg / 1000 * 24 / .3, 0), ('eLPGopt', P_LPGopt * 24 / .3, 0), ('gLPGopt', Topt[1] * 24 / .3, 0),
+                ('Lngan', rL[0][5], 0), ('Ldai', rL[-1][5], 0), ('LnganLPG', rL[0][4], 2), ('LdaiLPG', rL[-1][4], 2), ('LnganTw', rL[0][3], 0), ('LdaiTw', rL[-1][3], 0), ('LnganTra', rL[0][2], 0), ('LdaiTra', rL[-1][2], 0), ('LnganX', rL[0][6], 1), ('Lnganznn', rL[0][7], 2),
+                ('Wnam', rW[0][4], 2), ('Whailam', rW[-1][4], 2), ('WhailamTw', rW[-1][3], 0), ('WhailamQ', rW[-1][2], 1), ('Whailamzsay', rW[-1][6], 2),
+                ('cnnam', rC[0][1], 2), ('cnnamT', rC[0][2], 0), ('cnmuoi', rC[5][1], 2), ('cnmuoiT', rC[5][2], 0), ('cnhai', rC[15][1], 2), ('cnhaiT', rC[15][2], 0), ('cnba', rC[25][1], 2), ('cnbaT', rC[25][2], 0),
+                ('ptxdau', 100 - bx[0][1], 0), ('bxmax', max(b for _, b in bx), 0)]:
+    put(a, b, c)
+
 # ===================== XUẤT =====================
 for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 1000, 1), ('Dtr', D_tr * 1000, 1), ('Ftt', F_tt * 1e4, 1), ('u', u_r, 2), ('n', n_vit, 2), ('tau', tau, 1),
                 ('goc', math.degrees(goc) * 2, 0), ('cung', cung * 1000, 0), ('dcung', day_cung * 1000, 0), ('khe', khe * 1000, 1), ('Lgn', L_gn, 2), ('qhien', q_hien / 1e6, 2), ('Hboc', H_BOC / 1e6, 2),
@@ -426,10 +540,12 @@ for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 100
                 ('HHV', HHV_CP, 1), ('LHVsk', LHV_CP, 1), ('Psk', P_sk, 1), ('Pthan', P_than, 1), ('Plong', P_long, 1), ('LHVhc', LHV_hc, 1), ('Pdat', P_dien_dat, 1), ('Pdien', P_dien, 1), ('Eng', P_dien * 24, 0),
                 ('ptthan', 100 * P_than / P_sk, 0), ('ptlong', 100 * P_long / P_sk, 0), ('ptkhi', 100 * tt.P_khi / P_sk, 0)]:
     put(a, b, c)
-put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)
+put('tylpg', 100 * P_lpg / P_nl, 0); put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)
 put('gtQh', (tt.Q1h + tt.Q2h) / 1000, 2); put('gtQa', (tt.Q1 + tt.Q2 - tt.Q1h - tt.Q2h) / 1000, 2); put('gtQtt', P_nl / 1000 - Q_hd / 1000 - Q_khoira, 1)
 SO = {'ptthan': 100 * tt.m_than / tt.m_bm, 'ptkhi': 100 * tt.m_khi / tt.m_bm, 'ptnuoc': 100 * tt.m_nuoc / tt.m_bm, 'pthc': 100 * tt.m_hc / tt.m_bm, 'Pkkn': P_kkn / 1000, 'Plpg': P_lpg / 1000,
-      'Qhd': Q_hd / 1000, 'Qkra': Q_khoira, 'zLA': L_A, 'n': n_vit, 'zL': L_gn, 'goc': math.degrees(goc)}
+      'Qhd': Q_hd / 1000, 'Qkra': Q_khoira, 'zLA': L_A, 'n': n_vit, 'zL': L_gn, 'Qam': Q_am, 'Qnung': Q_nung, 'Qpu': Q_pu, 'Qnthan': Q_nthan, 'Tkkopt': Topt[0],
+      'exr': 100 * Ex_r / Ex_nl, 'extn': 100 * Ex_tn / Ex_nl, 'exeta': 100 * Ex_hi / Ex_nl, 'exchay': 100 * Ex_chay / Ex_nl,
+      'Psk': P_sk, 'Pdien': P_dien, 'Pthan': P_than, 'Pdn': P_dn, 'Phcn': P_hcn, 'goc': math.degrees(goc)}
 with open(os.path.join(OUT, 'Du_lieu', 'khi.dat'), 'w') as fo:
     fo.write('k x\n')
     ti_le = dict(zip(('CO2', 'CO', 'CH4', 'C2H4', 'C2H6', 'C3', 'H2'), tt.xk))
@@ -458,6 +574,7 @@ if __name__ == '__main__':
     print()
     for r in rows: print([round(x, 2) for x in r])
     for r in rt: print([round(x, 2) for x in r])
+    for r in rL + rW + rK[::5]: print([round(float(x), 2) for x in r])
 
 # ===================== BẢNG PHỤ LỤC B =====================
 def bang(ten_tep, hang):
