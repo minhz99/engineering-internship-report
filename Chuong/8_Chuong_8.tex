@@ -19,8 +19,8 @@ Chất lỏng nhiệt phân có tính axit và ăn mòn thép cacbon. Jun và c�
 \toprule
 \textbf{Vùng} & \textbf{Môi trường} & \textbf{Vật liệu} \\
 \midrule
-Ống lò, vít, vỏ áo & Khói tới 850\doC{}, hơi nhiệt phân 500\doC{} & Thép 310S \\
-Ống nóng, xyclon & Hơi 450--500\doC{}, bụi than & Thép 310S \\
+Ống lò, vít, vỏ áo & Khói tới 850\doC{}, hơi nhiệt phân 450\doC{} & Thép 310S \\
+Ống nóng, xyclon & Hơi 450\doC{}, bụi than & Thép 310S \\
 Phần hơi và lỏng của E-101, B-101, E-102 & Lỏng axit, 40--160\doC{} & Thép 316L \\
 Bồn T-101, T-102, ống lỏng & Lỏng axit dưới 80\doC{} & Thép 316L; đệm kín PTFE \\
 Vỏ E-101, vòng dầu & Dầu khoáng sạch, 95\doC{} & Thép cacbon \\
@@ -52,7 +52,7 @@ Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn
 \begin{tikzpicture}
 \begin{axis}[bdo, height=5.0cm, xlabel={Thời gian (giờ)}, ylabel={Nhiệt độ ($^\circ$C)}, xmin=0, xmax=10, ymin=0, ymax=900, legend style={at={(0.5,1.03)},anchor=south,legend columns=3}]
 \addplot[mcam] coordinates {(0,30) (0.5,30) (1,200) (6.5,750) (7.5,800) (8.5,850) (10,850)};
-\addplot[mdo] coordinates {(0,30) (0.7,30) (1.5,90) (6.5,490) (7,500) (10,500)};
+\addplot[mdo] coordinates {(0,30) (0.7,30) (1.5,90) (6.5,440) (7,450) (10,450)};
 \addplot[mla] coordinates {(0,30) (0.5,30) (2.5,95) (10,95)};
 \fill[mxanh, opacity=0.10] (axis cs:0,0) rectangle (axis cs:0.5,900); \fill[mla, opacity=0.10] (axis cs:7,0) rectangle (axis cs:8.5,900);
 \node[font=\scriptsize, rotate=90] at (axis cs:0.25,600) {thổi \ce{N2}}; \node[font=\scriptsize, align=center] at (axis cs:7.75,230) {cấp liệu\\25\,$\to$\,100\%}; \node[font=\scriptsize, align=center] at (axis cs:4.2,150) {nâng nhiệt bằng LPG}; \node[font=\scriptsize, align=center] at (axis cs:9.25,230) {ổn định};
@@ -63,7 +63,7 @@ Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn
 \label{fig:khoi-dong}
 \end{figure}
 
-Khi lòng lò đạt 500\doC{}, liệu được cấp ở mức 25\% tải và khí của giai đoạn đầu được dẫn ra đuốc. Sau khi nồng độ oxy trong khí ổn định dưới 2\%, thiết bị lọc tĩnh điện được đóng điện và khí không ngưng được đưa về buồng đốt. Tải tăng dần tới 100\% trong khoảng 1,5 giờ, đồng thời lượng LPG được giảm tương ứng với lượng khí không ngưng sinh ra.
+Khi lòng lò đạt 450\doC{}, liệu được cấp ở mức 25\% tải và khí của giai đoạn đầu được dẫn ra đuốc. Sau khi nồng độ oxy trong khí ổn định dưới 2\%, thiết bị lọc tĩnh điện được đóng điện và khí không ngưng được đưa về buồng đốt. Tải tăng dần tới 100\% trong khoảng 1,5 giờ, đồng thời lượng LPG được giảm tương ứng với lượng khí không ngưng sinh ra.
 
 Khi dừng máy, việc cấp liệu được ngừng trước, còn lò vẫn giữ nhiệt và vít tiếp tục quay thêm 30 phút, dài gần gấp đôi thời gian lưu \ztau{}\,phút, để đẩy hết liệu ra ngoài. Tiếp đó, nguồn cao áp được ngắt, khí nitơ được thổi vào để thay khí cháy và buồng đốt được tắt để lò nguội tự nhiên. Vít chỉ dừng khi nhiệt độ lò xuống dưới 200\doC{}, và lò chỉ được mở khi nhiệt độ đã dưới 60\doC{}.
 
@@ -127,18 +127,18 @@ LFL = \frac{1}{\sum_i x_i/LFL_i} = \sLFL{}\%\ \text{thể tích}
 \end{equation}
 trong đó tổng lấy trên các cấu tử cháy được và $x_i$ là phần mol trong khí có cả \ce{CO2}. Tuy vậy, ngưỡng độc của \ce{CO} thấp hơn ngưỡng cháy rất nhiều, nên lưu lượng thông gió phải được tính theo \ce{CO}.
 
-Dòng khí không ngưng chứa 0,661\,kg/h \ce{CO}. Khi 5\% lượng khí bị rò ra ngoài, tương ứng $G_{CO}=33$\,g/h, lưu lượng thông gió cần thiết để nồng độ không vượt giới hạn ca làm việc 20\,mg/m\textsuperscript{3}~\cite{QCVN03} là
+Dòng khí không ngưng chứa 0,627\,kg/h \ce{CO}. Khi 5\% lượng khí bị rò ra ngoài, tương ứng $G_{CO}=31$\,g/h, lưu lượng thông gió cần thiết để nồng độ không vượt giới hạn ca làm việc 20\,mg/m\textsuperscript{3}~\cite{QCVN03} là
 \begin{equation}
-L_{tg} = \frac{G_{CO}}{C_{cp}} = \frac{33\times10^3}{20} \approx 1.650\ \text{m}^3/\text{h}
+L_{tg} = \frac{G_{CO}}{C_{cp}} = \frac{31\times10^3}{20} \approx 1.550\ \text{m}^3/\text{h}
 \label{eq:thong-gio}
 \end{equation}
-Với gian đặt máy 400\mkhoi{}, báo cáo chọn 8 lần trao đổi khí mỗi giờ, tức 3.200\mkhoi{}/h, và nồng độ \ce{CO} khi đó vào khoảng 10\,mg/m\textsuperscript{3}. Hình~\ref{fig:CO} biểu diễn nồng độ \ce{CO} ổn định theo tỷ lệ khí rò rỉ ở hai mức thông gió. Nếu toàn bộ khí thoát ra ngoài, nồng độ có thể lên tới khoảng 207\,mg/m\textsuperscript{3}, vì vậy gian máy phải có thiết bị đo \ce{CO} cố định và người vận hành phải mang máy đo cá nhân.
+Với gian đặt máy 400\mkhoi{}, báo cáo chọn 8 lần trao đổi khí mỗi giờ, tức 3.200\mkhoi{}/h, và nồng độ \ce{CO} khi đó vào khoảng 10\,mg/m\textsuperscript{3}. Hình~\ref{fig:CO} biểu diễn nồng độ \ce{CO} ổn định theo tỷ lệ khí rò rỉ ở hai mức thông gió. Nếu toàn bộ khí thoát ra ngoài, nồng độ có thể lên tới khoảng 196\,mg/m\textsuperscript{3}, vì vậy gian máy phải có thiết bị đo \ce{CO} cố định và người vận hành phải mang máy đo cá nhân.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, height=4.2cm, xlabel={Tỷ lệ khí rò rỉ (\%)}, ylabel={\ce{CO} (mg/m$^3$)}, xmin=0, xmax=30, ymin=0, ymax=140, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
-\addplot[mdo, domain=0:30, samples=2] {x/100*661000/1600}; \addplot[mxanh, domain=0:30, samples=2] {x/100*661000/3200};
+\addplot[mdo, domain=0:30, samples=2] {x/100*626000/1600}; \addplot[mxanh, domain=0:30, samples=2] {x/100*626000/3200};
 \addplot[black, dashed, thin] coordinates {(0,20) (30,20)}; \addplot[black, dotted, thick] coordinates {(0,40) (30,40)};
 \legend{4 lần/giờ, 8 lần/giờ, Giới hạn ca 20, Giới hạn ngắn hạn 40}
 \end{axis}
@@ -174,23 +174,23 @@ Lò hơi, lò dầu tải nhiệt đốt sinh khối rắn & 6 & 300 & 200 & 250
 \end{tabular}
 \end{table}
 
-Mức \ce{CO} 100\,mg/Nm\textsuperscript{3} ở 4\% oxy tương đương khoảng 42\,mg/Nm\textsuperscript{3} đo trực tiếp trong khói đã pha loãng. Để đạt mức này, khí nghèo cần được đốt hết ở vùng sơ cấp có nhiệt độ trên 850\doC{} trước khi trộn với không khí thứ cấp, đúng như cách bố trí của H-101.
+Mức \ce{CO} 100\,mg/Nm\textsuperscript{3} ở 4\% oxy tương đương khoảng 43\,mg/Nm\textsuperscript{3} đo trực tiếp trong khói đã pha loãng. Để đạt mức này, khí nghèo cần được đốt hết ở vùng sơ cấp có nhiệt độ trên 850\doC{} trước khi trộn với không khí thứ cấp, đúng như cách bố trí của H-101.
 
 \subsection{Pha nước}
 
-Mỗi ngày hệ thống tạo ra \snghai{}\,kg pha nước chứa khoảng \swhai{}\% nước và \saxhai{}\% axit axetic. Khi COD được lấy bằng \sCODkl{}\,g/L, nội suy từ số liệu của van der Wijst và cộng sự~\cite{Wijst2021}, tải lượng COD bằng
+Mỗi ngày hệ thống tạo ra \snghai{}\,kg pha nước chứa khoảng \swhai{}\% nước và \saxhai{}\% axit axetic. Khi COD được lấy bằng \sCODkl{}\,g/L, nội suy từ số liệu gỗ bulô của van der Wijst và cộng sự~\cite{Wijst2021}, tải lượng COD bằng
 \begin{equation}
 G_{COD} = \frac{24\,\dot m_{L2}}{\rho_{L2}}\,C_{COD} \approx \sCODng{}\ \text{kg/ngày}
 \label{eq:COD}
 \end{equation}
-QCVN 40:2025/BTNMT giới hạn COD ở mức 90\,mg/L đối với cột B và lưu lượng xả không quá 2.000\,m\textsuperscript{3}/ngày~\cite{QCVN40}. Pha nước đậm đặc gấp hàng nghìn lần giới hạn này nên không được xả thẳng hoặc pha loãng để xả.
+QCVN 40:2025/BTNMT giới hạn COD ở mức 90\,mg/L đối với cột B và lưu lượng xả không quá 2.000\,m\textsuperscript{3}/ngày~\cite{QCVN40}. Pha nước đậm đặc gấp hàng nghìn lần giới hạn này nên không được xả thẳng hoặc pha loãng để xả. Nếu lấy COD tính được ở Chương~\ref{chuong4} là \zCODPL{}\,g/L, tải lượng tăng lên khoảng 75\,kg/ngày, còn nếu pha nước giống gỗ vân sam với khoảng 440\,g/L~\cite{Wijst2021}, tải lượng giảm còn khoảng 47--54\,kg/ngày tùy lượng pha nước. Kết luận trên không thay đổi trong cả hai trường hợp.
 
 Hướng xử lý được ưu tiên là thu hồi axit axetic và phân hủy kỵ khí phần còn lại. Van der Wijst và cộng sự đã khảo sát việc kết hợp nhiệt phân với phân hủy kỵ khí theo hướng này~\cite{Wijst2021}. Lựa chọn này cũng phù hợp với nhận định ở Chương~\ref{chuong7} rằng pha nước còn chứa nhiều năng lượng. Hướng thứ hai là phun đốt pha nước trong buồng đốt nhiệt độ cao. Nhiệt để bay hơi và nung nước tới 850\doC{} được ước tính theo
 \begin{equation}
-\dot Q_{dot} \approx \dot m_{L2}w_{n}(r + c_p\Delta T) = \frac{\smhai{}\times0{,}627\times(2{,}44{+}2{,}15{\times}0{,}825)}{3{,}6} \approx 3{,}8\ \text{kW}
+\dot Q_{dot} \approx \dot m_{L2}w_{n}(r + c_p\Delta T) = \frac{\smhai{}\times0{,}540\times(2{,}44{+}2{,}15{\times}0{,}825)}{3{,}6} \approx 2{,}9\ \text{kW}
 \label{eq:dot-nuoc}
 \end{equation}
-Khoảng 1,9\,kg/h chất hữu cơ trong pha nước cũng tỏa nhiệt khi cháy và đủ bù phần nhiệt này về mặt cân bằng. Phương án phun đốt vì vậy khả thi về năng lượng, song đòi hỏi vòi phun và vật liệu lót chịu axit. Trong giai đoạn chạy thử, khi lượng pha nước còn ít, giải pháp phù hợp nhất là giao cho đơn vị có giấy phép xử lý chất thải nguy hại.
+Khoảng 2,1\,kg/h chất hữu cơ trong pha nước cũng tỏa nhiệt khi cháy và đủ bù phần nhiệt này về mặt cân bằng. Phương án phun đốt vì vậy khả thi về năng lượng, song đòi hỏi vòi phun và vật liệu lót chịu axit. Trong giai đoạn chạy thử, khi lượng pha nước còn ít, giải pháp phù hợp nhất là giao cho đơn vị có giấy phép xử lý chất thải nguy hại.
 
 \section{Kế hoạch chạy thử}
 
@@ -221,7 +221,7 @@ Chất lượng của một lần thử được đánh giá qua độ khép kí
 \frac{\delta Y_L}{Y_L} &= \sqrt{\left(\frac{\delta m_{L1}}{m_{L1}+m_{L2}}\right)^2+\left(\frac{\delta m_{L2}}{m_{L1}+m_{L2}}\right)^2+\left(\frac{\delta m_{bm}}{m_{bm}}\right)^2}
 \label{eq:sai-so}
 \end{align}
-Với cân có sai số 0,5\,kg cho hai bồn lỏng và 1\,kg cho phễu nguyên liệu, một lần thử 24 giờ dùng 300\,kg nguyên liệu và thu khoảng 166\,kg chất lỏng cho sai số tương đối khoảng 0,5\%.
+Với cân có sai số 0,5\,kg cho hai bồn lỏng và 1\,kg cho phễu nguyên liệu, một lần thử 24 giờ dùng 300\,kg nguyên liệu và thu khoảng 163\,kg chất lỏng cho sai số tương đối khoảng 0,5\%.
 
 \FloatBarrier
 \section{Kết luận chương 8}

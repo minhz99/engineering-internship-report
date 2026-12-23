@@ -11,7 +11,7 @@
 
 \subsection{Nguồn mùn cưa, gỗ vụn}
 
-Nhà máy của công ty đặt tại Từ Sơn, cùng khu vực với làng nghề đồ gỗ Đồng Kỵ. Theo khảo sát của Forest Trends công bố năm 2012, khoảng 60\% số hộ tại Đồng Kỵ tham gia sản xuất, kinh doanh sản phẩm gỗ~\cite{ToXuanPhuc2012}. Khu vực này do đó có nguồn mùn cưa, dăm bào và gỗ vụn tại chỗ. Báo cáo chọn mùn cưa và gỗ vụn làm nguyên liệu tính toán vì nguồn cung nằm gần nơi chế tạo và chạy thử. Loại nguyên liệu này còn có hàm lượng tro thấp hơn nhiều so với trấu và rơm, đồng thời đã có số liệu phân tích trên mẫu của Việt Nam.
+Nhà máy của công ty đặt tại Từ Sơn, cùng khu vực với làng nghề đồ gỗ Đồng Kỵ. Theo khảo sát của Forest Trends công bố năm 2012, khoảng 60\% số hộ tại Đồng Kỵ tham gia sản xuất, kinh doanh sản phẩm gỗ~\cite{ToXuanPhuc2012}. Khu vực này do đó có nguồn mùn cưa, dăm bào và gỗ vụn tại chỗ. Báo cáo chọn mùn cưa làm nguyên liệu tính toán vì nguồn cung nằm gần nơi chế tạo và chạy thử. Loại nguyên liệu này còn có hàm lượng tro thấp hơn nhiều so với trấu và rơm, đồng thời đã có số liệu nhiệt phân trong lò vít tải.
 
 \subsection{Tính chất nguyên liệu}
 
@@ -36,6 +36,8 @@ Rơm & 10,01 & 71,02 & 13,51 & 15,47 & 14,27 & 47,56 & 6,55 & 45,72 \\
 \end{tabular}
 
 \end{table}
+
+Các phép tính cân bằng dùng thành phần của viên nén mùn cưa thông trong thí nghiệm của Yang và cộng sự~\cite{Yang2014}, vì nghiên cứu này công bố đồng thời tính chất của nguyên liệu và của các sản phẩm. Quy về cùng cơ sở với Bảng~\ref{tab:sinh-khoi}, nguyên liệu đó chứa 3,4\% tro, 52,9\% C, 5,9\% H, 40,5\% O và có nhiệt trị cao \zHHV{}\,MJ/kg khô. Độ tro và thành phần nguyên tố gần với mùn cưa Việt Nam, còn nhiệt trị cao hơn đáng kể so với 15,93\,MJ/kg. Theo tương quan Channiwala -- Parikh~\cite{Channiwala2002}, thành phần của mẫu Việt Nam ứng với khoảng 19,8\,MJ/kg, nên chênh lệch này nhiều khả năng do phép đo nhiệt trị hơn là do bản chất nguyên liệu.
 
 Độ ẩm mùn cưa sau thu gom có thể trên 30\%. Bridgwater khuyến nghị độ ẩm nguyên liệu dưới 10\% vì toàn bộ nước trong nguyên liệu sẽ đi vào sản phẩm lỏng cùng với nước sinh ra do phản ứng~\cite{Bridgwater2018}. Báo cáo lấy độ ẩm vào lò là 10\%, nguyên liệu được sấy trước khi nạp. Công suất 300\,kg/ngày đêm là khối lượng nguyên liệu sau sấy đưa vào lò.
 
@@ -90,7 +92,7 @@ Báo cáo dùng mô hình ba phản ứng song song bậc nhất, coi sinh khố
 \frac{\mathrm{d}X_j}{\mathrm{d}t} &= k_j\,(1-X_j), \qquad k_j = A_j \exp\!\left(-\frac{E_j}{RT}\right) \label{eq:dong-hoc}\\
 X &= \sum_j \phi_j X_j \label{eq:X-tong}
 \end{align}
-trong đó $X_j$ là độ chuyển hóa của cấu tử $j$, $A_j$ là hệ số trước hàm mũ, $E_j$ là năng lượng hoạt hóa, $\phi_j$ là phần đóng góp của cấu tử vào tổng lượng chất bốc. Các giá trị $E_j$ và $A_j$ được lấy theo Basu~\cite{Basu2013}, còn $\phi_j$ được chọn cho gỗ cứng như ở Bảng~\ref{tab:dong-hoc}.
+trong đó $X_j$ là độ chuyển hóa của cấu tử $j$, $A_j$ là hệ số trước hàm mũ, $E_j$ là năng lượng hoạt hóa, $\phi_j$ là phần đóng góp của cấu tử vào tổng lượng chất bốc. Các giá trị $E_j$ và $A_j$ được lấy theo Basu~\cite{Basu2013}, còn $\phi_j$ được chọn cho gỗ như ở Bảng~\ref{tab:dong-hoc}.
 
 \begin{table}[!htb]
 \centering
@@ -139,21 +141,21 @@ Lignin & 141,3 & $1{,}2\times10^{8}$ & 0,20 & \zThL{}\doC{} \\
 \label{fig:dong-hoc}
 \end{figure}
 
-Hình~\ref{fig:dong-hoc} cho thấy hemixenlulo phân hủy sớm nhất, xenlulo cho đỉnh nhọn, còn lignin kéo dài tới gần 500\doC{}. Ở 500\doC{}, phản ứng gần như hoàn tất sau vài phút, trong khi ở 400\doC{} lignin vẫn chưa phân hủy hết sau 20 phút. Vì vậy giai đoạn truyền nhiệt để đưa liệu tới 500\doC{} quyết định chiều dài lò, còn thời gian giữ ở nhiệt độ cuối chỉ cần ngắn.
+Hình~\ref{fig:dong-hoc} cho thấy hemixenlulo phân hủy sớm nhất, xenlulo cho đỉnh nhọn, còn lignin kéo dài tới gần 500\doC{}. Ở 500\doC{}, phản ứng gần như hoàn tất sau vài phút, trong khi ở 400\doC{} lignin vẫn chưa phân hủy hết sau 20 phút. Ở 450\doC{}, độ chuyển hóa vượt 99\% sau khoảng 7 phút, ngắn hơn thời gian lưu của liệu trong lò được thiết kế ở Chương~\ref{chuong5}. Vì vậy chiều dài lò phải đủ cho giai đoạn nung nóng liệu và cho vài phút giữ ở nhiệt độ cuối.
 
 Nhóm nghiên cứu của Đại học Đà Nẵng đã xác định bộ thông số cho nhiệt phân nhanh bột gỗ trong tầng sôi với năng lượng hoạt hóa biểu kiến thấp hơn nhiều, từ 20,8 đến 43,9\,kJ/mol~\cite{PhamDuyVuDongHoc}. Bộ thông số đó gắn với điều kiện gia nhiệt rất nhanh nên không được dùng cho lò vít tải.
 
 \subsection{Chế độ phù hợp với quy mô 300\,kg/ngày đêm}
 
-Nhiệt phân nhanh cho hiệu suất lỏng cao nhất nhưng cần nghiền nguyên liệu xuống cỡ vài milimet, truyền nhiệt rất nhanh và thường cần khí tải. Với công suất \smbm{}\,kg/h và nguyên liệu gỗ vụn không đồng đều, chế độ trung gian thực tế hơn. Báo cáo vì vậy chọn dòng hơi của chế độ trung gian ở khoảng 500\doC{} làm cơ sở thiết kế. Chất lỏng trong chế độ này tách thành hai pha, và đó là đặc điểm quyết định cách bố trí hệ thống thu hồi.
+Nhiệt phân nhanh cho hiệu suất lỏng cao nhất nhưng cần nghiền nguyên liệu xuống cỡ vài milimet, truyền nhiệt rất nhanh và thường cần khí tải. Với công suất \smbm{}\,kg/h và nguyên liệu gỗ vụn không đồng đều, chế độ trung gian thực tế hơn. Báo cáo vì vậy chọn dòng hơi của chế độ trung gian ở khoảng 450\doC{} làm cơ sở thiết kế. Chất lỏng trong chế độ này tách thành hai pha, và đó là đặc điểm quyết định cách bố trí hệ thống thu hồi.
 
 \subsection{Số liệu thực nghiệm dùng làm cơ sở}
 
-Bảng~\ref{tab:thuc-nghiem} tập hợp các nguồn số liệu được dùng trong báo cáo, trong đó lượng lỏng được tách thành pha nước và pha hữu cơ sau lắng. Số liệu gỗ bulô của van der Wijst và cộng sự~\cite{Wijst2021} được chọn làm phương án cơ sở vì đây là gỗ cứng, chế độ trung gian, cân bằng khối lượng gần khép kín và có đủ thành phần khí lẫn hàm lượng nước. Phương án này cũng có lượng lỏng lớn nhất nên an toàn cho việc chọn diện tích ngưng tụ. Các nguồn còn lại dùng để kiểm tra thiết bị khi nguyên liệu và chế độ lò thay đổi.
+Bảng~\ref{tab:thuc-nghiem} tập hợp các nguồn số liệu được dùng trong báo cáo, trong đó lượng lỏng được tách thành pha nước và pha hữu cơ sau lắng. Số liệu năm 2014 của Yang và cộng sự~\cite{Yang2014} được chọn làm phương án cơ sở. Nhóm tác giả nhiệt phân trung gian viên nén từ mùn cưa và đầu mẩu gỗ thông có độ ẩm 7\% ở 450\doC{} trong lò vít cấp liệu 6\,kg/h. Hiệu suất than, lỏng và khí lần lượt đạt 28,5\%, 54,3\% và 17,7\%, trong đó 34,1\% lượng lỏng là pha hữu cơ chứa 15,4\% nước. So với các nguồn khác, bộ số liệu này có ba ưu điểm. Thí nghiệm dùng cùng loại lò vít tải, cùng nhiệt độ và cùng loại nguyên liệu với thiết kế, còn năng suất lò cùng bậc với \smbm{}\,kg/h. Thành phần nguyên tố và nhiệt trị của nguyên liệu, pha hữu cơ, than cùng thành phần khí được đo trong cùng một nghiên cứu, nên cân bằng nguyên tố và năng lượng không phải ghép từ nhiều loại gỗ. Bộ số liệu cũng có ba hạn chế. Hiệu suất khí được tính theo hiệu nên nhận toàn bộ sai số của than và chất lỏng. Pha nước không được phân tích, vì vậy hàm lượng nước của pha này được suy ra từ cân bằng cacbon ở Chương~\ref{chuong4}. Lò thí nghiệm có hai vít đồng trục để tuần hoàn than với tỷ lệ than trên liệu bằng 1,4 và chỉ lưu liệu khoảng 1,5 phút, ngắn hơn nhiều so với lò thiết kế, nên cơ cấu sản phẩm thực tế cần được xác nhận khi chạy thử.
 
-Số liệu gần nhất với nguyên liệu và kiểu lò của báo cáo là của Yang và cộng sự~\cite{Yang2014}. Nhóm tác giả nhiệt phân trung gian viên nén từ mùn cưa và đầu mẩu gỗ thông có độ ẩm 7\% ở 450\doC{} trong lò vít cấp liệu 6\,kg/h. Hiệu suất than, lỏng và khí lần lượt đạt 28,5\%, 54,3\% và 17,7\%, trong đó 34,1\% lượng lỏng là pha hữu cơ chứa 15,4\% nước. So với gỗ bulô, tổng lượng lỏng và khí gần như nhau nhưng pha hữu cơ nhiều hơn. Vì hàm lượng nước của pha nước không được công bố, số liệu này được dùng làm trường hợp kiểm tra D ở Chương~\ref{chuong6}.
+Số liệu gỗ bulô của van der Wijst và cộng sự~\cite{Wijst2021} có cân bằng khối lượng gần khép kín và có đo hàm lượng nước của pha nước, nhưng thí nghiệm dùng lò tầng cố định và không công bố thành phần nguyên tố của gỗ. Số liệu này được dùng làm trường hợp kiểm tra D ở Chương~\ref{chuong6}. Các nguồn còn lại dùng để kiểm tra thiết bị khi nguyên liệu và chế độ lò thay đổi.
 
-Với mùn cưa gỗ keo của ngành đồ gỗ, Ahmed và cộng sự thu được 29,4--45,1\% dầu, 29,7--51,9\% than và 16,7--38,5\% khí trong lò vít ở 400--600\doC{}~\cite{Ahmed2020}. Rego và cộng sự thử rơm lúa mì trong lò vít liên tục và thấy lượng lỏng đạt cực đại 46,8\% ở 500\doC{}, còn thời gian lưu 3--10 phút hầu như không ảnh hưởng tới hiệu suất~\cite{Rego2021}. Kết quả này phù hợp với việc chọn 500\doC{} làm nhiệt độ thiết kế.
+Với mùn cưa gỗ keo của ngành đồ gỗ, Ahmed và cộng sự thu được 29,4--45,1\% dầu, 29,7--51,9\% than và 16,7--38,5\% khí trong lò vít ở 400--600\doC{}~\cite{Ahmed2020}. Rego và cộng sự thử rơm lúa mì trong lò vít liên tục và thấy lượng lỏng đạt cực đại 46,8\% ở 500\doC{}, còn thời gian lưu 3--10 phút hầu như không ảnh hưởng tới hiệu suất~\cite{Rego2021}. Nhiệt độ thiết kế 450\doC{} thấp hơn mức này một chút, nhưng trùng với điều kiện đã đo hiệu suất trên mùn cưa gỗ thông.
 
 \begin{table}[!htb]
 \centering
@@ -276,12 +278,12 @@ Vít tải & Liên tục, không cần khí tải, dễ điều chỉnh & Vít l
 
 \section{Nhiệt lượng của quá trình nhiệt phân}
 
-Nhiệt lượng cần để đưa sinh khối khô từ nhiệt độ môi trường tới nhiệt độ nhiệt phân và hoàn thành phản ứng được xác định bằng thực nghiệm. Yang và cộng sự báo cáo 1,1--1,6\,MJ/kg sinh khối khô ở 773--823\,K~\cite{Yang2013}. Atsonios và cộng sự xác định được $1{,}12\pm0{,}17$\,MJ/kg nguyên liệu cho gỗ dẻ gai~\cite{Atsonios2015}. Fonseca và cộng sự dùng 1,25\,MJ/kg cho rơm khô, và 3,39\,MJ/kg cho nước từ thể lỏng 20\doC{} tới hơi 500\doC{}~\cite{Fonseca2019}. Nhu cầu nhiệt riêng cho 1\,kg liệu có độ ẩm $W$ khi đó là
+Nhiệt lượng cần để đưa sinh khối khô từ nhiệt độ môi trường tới nhiệt độ nhiệt phân và hoàn thành phản ứng được xác định bằng thực nghiệm. Yang và cộng sự (năm 2013) báo cáo 1,1--1,6\,MJ/kg sinh khối khô ở 773--823\,K~\cite{Yang2013}. Atsonios và cộng sự xác định được $1{,}12\pm0{,}17$\,MJ/kg nguyên liệu cho gỗ dẻ gai~\cite{Atsonios2015}. Fonseca và cộng sự dùng 1,25\,MJ/kg cho rơm khô, và 3,39\,MJ/kg cho nước từ thể lỏng 20\doC{} tới hơi 500\doC{}~\cite{Fonseca2019}. Nhu cầu nhiệt riêng cho 1\,kg liệu có độ ẩm $W$ khi đó là
 \begin{equation}
 q_{np}(W) = (1-W)\,q_{kho} + W\,q_{H_2O}
 \label{eq:qnp}
 \end{equation}
-Báo cáo lấy $q_{kho}=1{,}6$\,MJ/kg, cận trên của dải công bố, để lò không bị thiếu nhiệt. Theo Hình~\ref{fig:am-nhiet}, khi độ ẩm tăng từ 10\% lên 34\%, tức độ ẩm mùn cưa chưa sấy, nhu cầu nhiệt của lò tăng khoảng 1,7 lần. Đây là lý do nguyên liệu phải được sấy trước.
+Báo cáo lấy $q_{kho}=1{,}6$\,MJ/kg, cận trên của dải công bố, để lò không bị thiếu nhiệt. Ở nhiệt độ thiết kế 450\doC{}, giá trị của nước giảm còn $q_{H_2O}=3{,}28$\,MJ/kg do hơi nước bớt được khoảng 50\,K nhiệt hiện. Theo Hình~\ref{fig:am-nhiet}, khi độ ẩm tăng từ 10\% lên 34\%, tức độ ẩm mùn cưa chưa sấy, nhu cầu nhiệt của lò tăng khoảng 1,7 lần. Đây là lý do nguyên liệu phải được sấy trước.
 
 \begin{figure}[!htb]
 \centering
@@ -319,12 +321,12 @@ Các tính chất chi phối thiết kế cụm tách lỏng được tổng h�
 \toprule
 \textbf{Tính chất} & \textbf{Số liệu tham khảo} & \textbf{Hệ quả thiết kế} \\
 \midrule
-Hàm lượng nước & Pha nước của gỗ bulô: 46,5\% (400\doC{}) và 57,1\% (550\doC{}) \cite{Wijst2021} & Tải nhiệt ẩn lớn; cần tách riêng phần nhiều nước \\
+Hàm lượng nước & Pha nước: 46,5--57,1\% với gỗ bulô, 66,8--67,8\% với gỗ vân sam (400--550\doC{}) \cite{Wijst2021} & Tải nhiệt ẩn lớn; cần tách riêng phần nhiều nước \\
 Tính axit & pH khoảng 2--3 \cite{Mati2021} & Không dùng thép cacbon cho phần tiếp xúc lỏng \\
 Tách pha & Hơi ngưng của nhiệt phân trung gian tự tách thành pha hữu cơ và pha nước \cite{Wijst2021}; dầu từ rơm dễ mất đồng nhất khi có từ khoảng 20\% nước \cite{Niebel2021} & Cần thu riêng hoặc lắng, tránh trộn lẫn \\
 Bám dính, tắc nghẽn & Bộ trao đổi nhiệt gián tiếp dễ bị tắc và bám bẩn do hợp phần lignin \cite{Parku2024} & Ống thẳng, đường kính đủ lớn, thông rửa được \\
 Sol khí & Phần đáng kể chất lỏng ở dạng sol khí, thu bằng ESP; lưới tách giọt kém hiệu quả hơn \cite{Bridgwater2018} & Ngưng tụ đơn thuần không đủ, cần thiết bị tách sương \\
-Ô nhiễm hữu cơ & COD pha nước 556--703\,g/L \cite{Wijst2021} & Không được xả thẳng ra hệ thống thoát nước \\
+Ô nhiễm hữu cơ & COD pha nước 556--703\,g/L với gỗ bulô, 433--445\,g/L với gỗ vân sam \cite{Wijst2021} & Không được xả thẳng ra hệ thống thoát nước \\
 \bottomrule
 \end{tabularx}
 \end{table}

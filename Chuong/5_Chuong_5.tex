@@ -10,7 +10,7 @@
 
 Lò R-101 gồm một ống thép chịu nhiệt nằm ngang, bên trong có vít tải, bên ngoài là vỏ áo dẫn khói nóng và lớp cách nhiệt (Hình~\ref{fig:lo-tong-the}). Khói từ buồng đốt đi vào vỏ áo tại vị trí $z=L_A$ rồi chia thành hai nhánh, tạo ra hai vùng làm việc có nhiệm vụ khác nhau.
 
-Trong vùng A ($0<z<L_A$), khói đi ngược chiều liệu về phía cửa nạp. Vùng này sấy, nung nóng liệu và thực hiện phần lớn phản ứng. Dòng khói nguội dần khi tiến về phía liệu lạnh, nhờ đó nhiệt của khói được tận dụng tới mức thấp. Trong vùng B ($L_A<z<L$), khói đi cùng chiều liệu về phía cửa tháo và giữ liệu ở gần 500\doC{} để phân hủy nốt lignin. Mỗi nhánh có một van bướm ở đầu ra nên lưu lượng khói của hai vùng được chỉnh riêng. Cách chia này cần thiết vì khi toàn bộ khói đi ngược chiều, liệu chỉ đạt 500\doC{} ngay tại cửa tháo và chưa kịp phản ứng hết. Phép tính với cấu hình đó cho độ chuyển hóa dưới 95\%.
+Trong vùng A ($0<z<L_A$), khói đi ngược chiều liệu về phía cửa nạp. Vùng này sấy, nung nóng liệu và thực hiện phần lớn phản ứng. Dòng khói nguội dần khi tiến về phía liệu lạnh, nhờ đó nhiệt của khói được tận dụng tới mức thấp. Trong vùng B ($L_A<z<L$), khói đi cùng chiều liệu về phía cửa tháo và giữ liệu ở gần 450\doC{} để phân hủy nốt lignin. Mỗi nhánh có một van bướm ở đầu ra nên lưu lượng khói của hai vùng được chỉnh riêng. Cách chia này cần thiết vì khi toàn bộ khói đi ngược chiều, liệu chỉ đạt 450\doC{} ngay tại cửa tháo và chưa kịp phản ứng hết. Phép tính với cấu hình đó cho độ chuyển hóa dưới 95\%.
 
 \begin{figure}[!htb]
 \centering
@@ -177,20 +177,20 @@ q'(z) = h_k\,\pi D_{ng}\,(T_g-T_w) = \bigl(h_w D\theta + h_r D\sin\theta\bigr)(T
 \end{equation}
 Dòng nhiệt này lần lượt đi vào các phương trình cân bằng năng lượng của liệu, của ẩm và của khói:
 \begin{align}
-\bigl(\dot m_s c_s\bigr)\frac{\mathrm{d}T_s}{\mathrm{d}z} &= q' - \dot m_{kho}(1-Y^{k}_{than})\,\Delta h_{b}\,\frac{\mathrm{d}X}{\mathrm{d}z}, \qquad T_s\neq 100\,^\circ\text{C} \label{eq:Ts}\\
+\bigl(\dot m_s c_s\bigr)\frac{\mathrm{d}T_s}{\mathrm{d}z} &= q' - \dot m_{kho}(1-Y_{than})\,\Delta h_{b}\,\frac{\mathrm{d}X}{\mathrm{d}z}, \qquad T_s\neq 100\,^\circ\text{C} \label{eq:Ts}\\
 \frac{\mathrm{d}\dot m_{am}}{\mathrm{d}z} &= -\frac{q'}{\Delta h_{am}}, \qquad T_s=100\,^\circ\text{C},\ \dot m_{am}>0 \label{eq:am}\\
 \pm\,\dot m_g c_{p,g}\frac{\mathrm{d}T_g}{\mathrm{d}z} &= q' + q'_{tt}(T_g) \label{eq:Tg}
 \end{align}
 Trong \eqref{eq:Tg}, dấu cộng ứng với vùng A ngược chiều, dấu trừ ứng với vùng B cùng chiều, còn $q'_{tt}$ là tổn thất qua lớp cách nhiệt. Độ chuyển hóa được tính theo \eqref{eq:dong-hoc} với $\mathrm{d}t=\mathrm{d}z/u$. Do chất bốc thoát ra, lưu lượng rắn giảm dần và nhiệt dung riêng của liệu chuyển dần từ gỗ sang than:
 \begin{equation}
-\dot m_s = \dot m_{kho}\bigl[1-(1-Y^{k}_{than})X\bigr], \qquad c_s = (1-X)\,c_{go} + X\,c_{than}
+\dot m_s = \dot m_{kho}\bigl[1-(1-Y_{than})X\bigr], \qquad c_s = (1-X)\,c_{go} + X\,c_{than}
 \label{eq:ms}
 \end{equation}
 với $c_{go}=1{,}5$\,kJ/(kg\,K)~\cite{PhamDuyVuDongHoc} và $c_{than}=1{,}39+0{,}36\times10^{-3}\,T$\,kJ/(kg\,K), $T$ tính bằng K~\cite{Basu2013}.
 
 Hiệu ứng nhiệt của phản ứng và hóa hơi $\Delta h_b$ tính cho 1\,kg chất bốc được xác định sao cho tổng nhiệt khớp với $q_{kho}=1{,}6$\,MJ/kg. Sau khi trừ phần nhiệt hiện \zqhien{}\,MJ/kg, giá trị này bằng
 \begin{equation}
-\Delta h_b = \frac{q_{kho}-q_{hien}}{1-Y^{k}_{than}} = \frac{1{,}60-\zqhien{}}{1-0{,}293} = \zHboc{}\ \text{MJ/kg chất bốc}
+\Delta h_b = \frac{q_{kho}-q_{hien}}{1-Y_{than}} = \frac{1{,}60-\zqhien{}}{1-0{,}305} = \zHboc{}\ \text{MJ/kg chất bốc}
 \label{eq:hb}
 \end{equation}
 
@@ -275,8 +275,8 @@ Hệ phương trình là bài toán biên hai điểm vì khói vùng A đi ngư
 \node[b] (a) at (0,0) {Nhập hình học, lưu lượng, $T_g$ vào $=850\,^\circ$C};
 \node[b] (c) at (0,-1.35) {Chọn lưu lượng khói vùng A, $\dot m_A$ và nhiệt độ khói ra $T_{rA}$};
 \node[b] (d) at (0,-2.7) {Tích phân \eqref{eq:qz}--\eqref{eq:Tg} từ $z=0$ tới $z=L_A$};
-\node[q] (e) at (0,-4.35) {$T_g(L_A)=850\,^\circ$C và\\$T_s(L_A)=470\,^\circ$C ?};
-\node[b] (f) at (0,-6.1) {Tích phân vùng B, tìm $\dot m_B$ để $T_s(L)=500\,^\circ$C};
+\node[q] (e) at (0,-4.35) {$T_g(L_A)=850\,^\circ$C và\\$T_s(L_A)=440\,^\circ$C ?};
+\node[b] (f) at (0,-6.1) {Tích phân vùng B, tìm $\dot m_B$ để $T_s(L)=450\,^\circ$C};
 \node[b] (g) at (0,-7.45) {Tính $X$, $\dot Q$, công suất đốt, nhiên liệu bù};
 \draw[m] (a)--(c); \draw[m] (c)--(d); \draw[m] (d)--(e); \draw[m] (e)-- node[right]{đúng} (f); \draw[m] (f)--(g);
 \draw[m] (e.east) -- node[above]{sai} ++(2.2,0) |- node[pos=0.25, right, align=left]{sửa $\dot m_A$, $T_{rA}$\\(phương pháp Brent)} (c.east);
@@ -336,7 +336,7 @@ Kết quả giải mô hình ở công suất định mức được trình bày
 
 Theo Hình~\ref{fig:T-z} và \ref{fig:X-z}, lò có ba đoạn rõ rệt. Đoạn đầu dài khoảng \zzsay{}\,m làm nóng liệu và sấy hết ẩm, thể hiện qua phần nằm ngang ở 100\doC{} của đường nhiệt độ liệu. Đoạn thứ hai kéo dài tới khoảng 1,3\,m và chỉ nung nóng liệu khô với tốc độ khoảng 85\doC{}/phút. Đoạn cuối là vùng phản ứng, tại đó nhiệt độ liệu tăng chậm lại vì nhiệt bị tiêu thụ cho phản ứng, còn dòng nhiệt đạt cực đại \zqrmax{}\,kW/m. Tính trung bình từ 150 tới 400\doC{}, gồm cả một phần vùng phản ứng, tốc độ gia nhiệt là \zvgn{}\doC{}/phút. Số liệu theo từng vị trí được cho ở Bảng~\ref{tab:doc-truc}, Phụ lục~B.
 
-Độ chuyển hóa đạt 99\% tại $z=\zznn{}$\,m, nên lò còn khoảng 0,5\,m chiều dài dự trữ. Ở cuối vùng A độ chuyển hóa là \zXA{}\%, phần còn lại hoàn tất trong vùng B. Trong vùng B, liệu nóng nhất khoảng \zTsmax{}\doC{} tại $z=\zzTsmax{}$\,m rồi nguội dần về 500\doC{}. Nguyên nhân là khói đã mất bớt nhiệt qua lớp cách nhiệt nên ở cuối vùng nguội hơn liệu một chút, làm $q'$ đổi dấu với độ lớn khoảng 0,1\,kW/m.
+Độ chuyển hóa đạt 99\% tại $z=\zznn{}$\,m, nên lò còn khoảng \zLdu{}\,m chiều dài dự trữ. Ở cuối vùng A độ chuyển hóa là \zXA{}\%, phần còn lại hoàn tất trong vùng B. Trong vùng B, liệu nóng nhất khoảng \zTsmax{}\doC{} tại $z=\zzTsmax{}$\,m rồi nguội dần về 450\doC{}. Nguyên nhân là khói đã mất bớt nhiệt qua lớp cách nhiệt nên ở cuối vùng nguội hơn liệu một chút, làm $q'$ đổi dấu với độ lớn dưới 0,1\,kW/m.
 
 \begin{table}[!htb]
 \centering
@@ -362,7 +362,7 @@ Tổng nhiệt từ mô hình dọc trục lệch dưới 3\% so với nhu cầu
 
 Thời gian lưu của hơi trong lò được ước tính từ thể tích trống phía trên lớp liệu:
 \begin{equation}
-\tau_v = \frac{F(1-0{,}9\psi)L}{\dot V(500\,^\circ\text{C})} = \zthoi{}\ \text{s}
+\tau_v = \frac{F(1-0{,}9\psi)L}{\dot V(450\,^\circ\text{C})} = \zthoi{}\ \text{s}
 \label{eq:tau-v}
 \end{equation}
 Hệ số 0,9 kể đến sự co ngót của lớp liệu khi chất bốc thoát ra. Thời gian lưu nằm trong khoảng 5--20\,s của nhiệt phân trung gian (Bảng~\ref{tab:che-do}), phù hợp với bộ số liệu hiệu suất đã chọn. Vận tốc hơi trong lò chỉ \zvhoi{}\,m/s.
@@ -375,9 +375,9 @@ Chiều dài gia nhiệt quyết định cả kích thước lò lẫn mức t�
 \centering
 \begin{subfigure}{0.49\textwidth}\centering
 \begin{tikzpicture}
-\begin{axis}[bdonho, xlabel={Chiều dài gia nhiệt (m)}, ylabel={LPG bù (kg/h)}, xmin=2.5, xmax=3.75, ymin=0.3, ymax=0.7]
+\begin{axis}[bdonho, xlabel={Chiều dài gia nhiệt (m)}, ylabel={LPG bù (kg/h)}, xmin=2.5, xmax=3.75, ymin=0.4, ymax=0.9]
 \addplot[mxanh, mark=*, mark size=1.4pt] table[x=L,y=LPG]{Du_lieu/lo_dai.dat};
-\addplot[black!60, dashed, thin] coordinates {(3,0.3) (3,0.7)};
+\addplot[black!60, dashed, thin] coordinates {(3,0.4) (3,0.9)};
 \end{axis}
 \end{tikzpicture}
 \caption{Lượng LPG cần bù}
@@ -395,11 +395,11 @@ Chiều dài gia nhiệt quyết định cả kích thước lò lẫn mức t�
 \label{fig:chon-L}
 \end{figure}
 
-Khi lưu lượng khói được chỉnh để liệu ra ở 500\doC{}, phản ứng hoàn tất ở mọi chiều dài khảo sát, kể cả lò ngắn 2,50\,m. Vì vậy, chiều dài lò được chọn theo năng lượng chứ không theo động học. Lò 2,50\,m cần \zLnganLPG{}\,kg/h LPG và thải khói ở \zLnganTra{}\doC{}, trong khi lò 3,75\,m chỉ cần \zLdaiLPG{}\,kg/h và thải khói ở \zLdaiTra{}\doC{}. Mức giảm nhiên liệu trên mỗi mét ống giảm dần, còn mô men uốn của ống và trục vít tăng theo bình phương chiều dài, đồng thời độ thẳng của trục khó bảo đảm hơn khi gia công. Chiều dài \zLgn{}\,m được chọn vì nằm ở vùng đường cong bắt đầu thoải, và phần nhiệt còn lại của khói vẫn được dùng để sấy nguyên liệu như trình bày ở Chương~\ref{chuong7}.
+Khi lưu lượng khói được chỉnh để liệu ra ở 450\doC{}, độ chuyển hóa vượt 99\% ở mọi chiều dài khảo sát, kể cả lò ngắn 2,50\,m. Vì vậy, chiều dài lò được chọn theo năng lượng chứ không theo động học. Lò 2,50\,m cần \zLnganLPG{}\,kg/h LPG và thải khói ở \zLnganTra{}\doC{}, trong khi lò 3,75\,m chỉ cần \zLdaiLPG{}\,kg/h và thải khói ở \zLdaiTra{}\doC{}. Mức giảm nhiên liệu trên mỗi mét ống giảm dần, còn mô men uốn của ống và trục vít tăng theo bình phương chiều dài, đồng thời độ thẳng của trục khó bảo đảm hơn khi gia công. Chiều dài \zLgn{}\,m được chọn vì nằm ở vùng đường cong bắt đầu thoải, và phần nhiệt còn lại của khói vẫn được dùng để sấy nguyên liệu như trình bày ở Chương~\ref{chuong7}.
 
 \subsection{Ảnh hưởng của nhiệt độ khói}
 
-Phép tính được lặp lại với nhiệt độ khói vào từ 775 tới 950\doC{}, trong khi nhiệt độ liệu ra được giữ ở 500\doC{}. Kết quả được trình bày ở Hình~\ref{fig:T-khoi}.
+Phép tính được lặp lại với nhiệt độ khói vào từ 775 tới 950\doC{}, trong khi nhiệt độ liệu ra được giữ ở 450\doC{}. Kết quả được trình bày ở Hình~\ref{fig:T-khoi}.
 
 \begin{figure}[!htb]
 \centering
@@ -414,7 +414,7 @@ Phép tính được lặp lại với nhiệt độ khói vào từ 775 tới 9
 \end{subfigure}\hfill
 \begin{subfigure}{0.49\textwidth}\centering
 \begin{tikzpicture}
-\begin{axis}[bdonho, xlabel={Nhiệt độ khói vào ($^\circ$C)}, ylabel={LPG bù (kg/h)}, xmin=775, xmax=950, ymin=0.4, ymax=0.7]
+\begin{axis}[bdonho, xlabel={Nhiệt độ khói vào ($^\circ$C)}, ylabel={LPG bù (kg/h)}, xmin=775, xmax=950, ymin=0.5, ymax=0.9]
 \addplot[mxanh, mark=*, mark size=1.4pt] table[x=T,y=LPG]{Du_lieu/lo_Tkhoi.dat};
 \end{axis}
 \end{tikzpicture}
@@ -462,11 +462,11 @@ Vách ống lớn nhất (\textdegree C) & \zTnamTw{} & \zTbayTw{} & \zTw{} & \z
 \label{fig:lo-tai}
 \end{figure}
 
-Lò đáp ứng được dải 50--125\% với nhiệt độ vách không vượt 750\doC{}. Ở 125\% tải, thời gian lưu còn \zTmuoitau{} phút nhưng phản ứng vẫn hoàn tất.
+Lò đáp ứng được dải 50--125\% với nhiệt độ vách không vượt 750\doC{}. Ở 125\% tải, thời gian lưu còn \zTmuoitau{} phút và độ chuyển hóa giảm còn \zTmuoiX{}\%, hơi thấp hơn mức 99\%. Mức này được khôi phục khi nhiệt độ liệu ra được nâng thêm khoảng 10\doC{}.
 
 \subsection{Độ nhạy theo hệ số truyền nhiệt}
 
-Hệ số truyền nhiệt vách -- liệu là đại lượng kém chắc chắn nhất của mô hình. Khi giá trị này giảm 30\%, lưu lượng khói phải tăng từ \zmk{} lên \znhaythapmk{}\,kg/h, vách ống lên \znhaythapTw{}\doC{} và LPG bù lên \znhaythapLPG{}\,kg/h. Khi tăng 30\%, các giá trị tương ứng là \znhaycaomk{}\,kg/h, \znhaycaoTw{}\doC{} và \znhaycaoLPG{}\,kg/h. Như vậy sai số của mô hình có thể bù bằng cách chỉnh lưu lượng khói. Trong trường hợp bất lợi, vách vượt giới hạn khoảng 16\doC{} và nhiệt độ khói vào cần được hạ bớt khoảng 30\doC{}.
+Hệ số truyền nhiệt vách -- liệu là đại lượng kém chắc chắn nhất của mô hình. Khi giá trị này giảm 30\%, lưu lượng khói phải tăng từ \zmk{} lên \znhaythapmk{}\,kg/h, vách ống lên \znhaythapTw{}\doC{} và LPG bù lên \znhaythapLPG{}\,kg/h. Khi tăng 30\%, các giá trị tương ứng là \znhaycaomk{}\,kg/h, \znhaycaoTw{}\doC{} và \znhaycaoLPG{}\,kg/h. Như vậy sai số của mô hình có thể bù bằng cách chỉnh lưu lượng khói. Trong trường hợp bất lợi, vách vượt giới hạn khoảng 11\doC{} và nhiệt độ khói vào cần được hạ bớt khoảng 20\doC{}.
 
 \section{Buồng đốt H-101}
 
@@ -478,7 +478,7 @@ Phản ứng cháy hoàn toàn của một cấu tử bất kỳ và lượng ox
 \label{eq:chay}
 \end{equation}
 \begin{equation}
-\dot n_{O_2}^{0} = \dot n_k\Bigl(\tfrac12 x_{CO} + \tfrac12 x_{H_2} + 2x_{CH_4} + 3x_{C_2H_4} + 3{,}5x_{C_2H_6} + 5x_{C_3H_8}\Bigr)
+\dot n_{O_2}^{0} = \dot n_k\Bigl(\tfrac12 x_{CO} + \tfrac12 x_{H_2} + 2x_{CH_4}\Bigr)
 \label{eq:O2}
 \end{equation}
 Không khí lý thuyết cho khí không ngưng là \zLkk{}\,kg/h. Lượng LPG bù $\dot m_{LPG}$ và không khí $\dot m_{kk}$ được xác định đồng thời từ điều kiện đủ lưu lượng khói và điều kiện khói đạt 850\doC{}:
@@ -608,7 +608,7 @@ Khi được nung từ 25\doC{} tới nhiệt độ làm việc, ống lò dài 
 \Delta L = \alpha_t\,(\bar T_w - 25)\,L' = 18{,}5\times10^{-6}\times(\bar T_w-25)\times 3{,}50 \approx \zdLong{}\ \text{mm}
 \label{eq:gian}
 \end{equation}
-Trong đó, $\alpha_t$ là hệ số giãn nở nhiệt của thép 310S~\cite{Industeel310S}, $\bar T_w\approx470$\doC{} là nhiệt độ vách trung bình theo chiều dài và $L'$ là chiều dài toàn ống. Vì vậy, một trong hai gối đỡ phải là gối trượt, còn các đầu nối với ống hơi, ống khói vào, ống khói ra, cửa nạp và cửa than phải có khớp giãn nở. Gối cố định được đặt ở phía cửa nạp, nơi có cụm van kép và động cơ là phần nặng nhất.
+Trong đó, $\alpha_t$ là hệ số giãn nở nhiệt của thép 310S~\cite{Industeel310S}, $\bar T_w\approx455$\doC{} là nhiệt độ vách trung bình theo chiều dài và $L'$ là chiều dài toàn ống. Vì vậy, một trong hai gối đỡ phải là gối trượt, còn các đầu nối với ống hơi, ống khói vào, ống khói ra, cửa nạp và cửa than phải có khớp giãn nở. Gối cố định được đặt ở phía cửa nạp, nơi có cụm van kép và động cơ là phần nặng nhất.
 
 \subsection{Trục vít}
 
@@ -661,13 +661,13 @@ Hai van làm việc luân phiên theo chu kỳ 15 phút và không bao giờ m�
 
 \section{Làm nguội và tháo than}
 
-Than ra lò ở 500\doC{} phải hạ xuống dưới 60\doC{} trước khi tiếp xúc không khí, nếu không than có thể tự cháy. Vít làm nguội S-102 có vỏ nước bên ngoài, với tải nhiệt và diện tích truyền nhiệt được tính như sau:
+Than ra lò ở 450\doC{} phải hạ xuống dưới 60\doC{} trước khi tiếp xúc không khí, nếu không than có thể tự cháy. Vít làm nguội S-102 có vỏ nước bên ngoài, với tải nhiệt và diện tích truyền nhiệt được tính như sau:
 {\allowdisplaybreaks\begin{align}
-\dot Q_{ng} &= \dot m_{than}\,\bar c_{than}\,(500-60) = \frac{\smthan{}\times\zcpthan{}\times440}{3.600} = \zQng{}\ \text{kW} \label{eq:Qng}\\
-\Delta T_{lm} &= \frac{(500-37)-(60-32)}{\ln\dfrac{\rule{0pt}{2.4ex}500-37}{60-32}} = \zdTlm{}\ \text{K} \label{eq:lm-than}\\
+\dot Q_{ng} &= \dot m_{than}\,\bar c_{than}\,(450-60) = \frac{\smthan{}\times\zcpthan{}\times390}{3.600} = \zQng{}\ \text{kW} \label{eq:Qng}\\
+\Delta T_{lm} &= \frac{(450-37)-(60-32)}{\ln\dfrac{\rule{0pt}{2.4ex}450-37}{60-32}} = \zdTlm{}\ \text{K} \label{eq:lm-than}\\
 A_{ng} &= \frac{\dot Q_{ng}}{U\,\Delta T_{lm}} = \frac{\zQng{}\times10^{3}}{20\times\zdTlm{}} = \zAng{}\ \text{m}^2
 \end{align}}%
-trong đó $\bar c_{than}=\zcpthan{}$\,kJ/(kg\,K) lấy tại nhiệt độ trung bình 280\doC{} và $U$ được chọn bằng 20\wmk{}. Với ống DN100 và 35\% chu vi tiếp xúc liệu, chiều dài cần thiết là \zLng{}\,m và giá trị được chọn là \zLngc{}\,m. Lượng nước làm mát \zmnng{}\,kg/h được lấy từ vòng tháp giải nhiệt. Do có khối lượng riêng đổ đống thấp, than chiếm thể tích khoảng \zVthan{}\,L mỗi ngày. Giữa S-102 và thùng chứa có hai van chặn làm việc luân phiên như ở cửa nạp, nên việc thay thùng không làm hở lò. Than được chứa trong các thùng thép kín có nạp khí nitơ và để lưu 24 giờ trước khi mở.
+trong đó $\bar c_{than}=\zcpthan{}$\,kJ/(kg\,K) lấy tại nhiệt độ trung bình 255\doC{} và $U$ được chọn bằng 20\wmk{}. Với ống DN100 và 35\% chu vi tiếp xúc liệu, chiều dài cần thiết là \zLng{}\,m và giá trị được chọn là \zLngc{}\,m. Lượng nước làm mát \zmnng{}\,kg/h được lấy từ vòng tháp giải nhiệt. Do có khối lượng riêng đổ đống thấp, than chiếm thể tích khoảng \zVthan{}\,L mỗi ngày. Giữa S-102 và thùng chứa có hai van chặn làm việc luân phiên như ở cửa nạp, nên việc thay thùng không làm hở lò. Than được chứa trong các thùng thép kín có nạp khí nitơ và để lưu 24 giờ trước khi mở.
 
 \section{Trở lực đường khói và khởi động}
 
@@ -710,5 +710,5 @@ Khối lượng cụm lò & Khoảng \zkllo{}\,kg, chưa gồm khung \\
 \FloatBarrier
 \section{Kết luận chương 5}
 
-Lò vít tải DN200 với chiều dài gia nhiệt \zLgn{}\,m đáp ứng công suất 300\,kg/ngày đêm. Liệu đạt 500\doC{} và phản ứng hoàn tất khi còn khoảng 0,5\,m dự trữ. Cách chia khói thành hai nhánh vừa tận dụng được nhiệt khói vừa duy trì liệu ở gần 500\doC{} tại đoạn cuối lò. Nhiệt độ vách \zTw{}\doC{} nằm trong khả năng của thép 310S. Ngoài khí không ngưng, cụm lò cần thêm \zPlpg{}\,kW nhiên liệu bù. Các giải pháp giảm lượng nhiên liệu này được phân tích ở Chương~\ref{chuong7}.
+Lò vít tải DN200 với chiều dài gia nhiệt \zLgn{}\,m đáp ứng công suất 300\,kg/ngày đêm. Liệu ra lò ở 450\doC{} với độ chuyển hóa trên 99\%. Cách chia khói thành hai nhánh vừa tận dụng được nhiệt khói vừa duy trì liệu ở gần 450\doC{} tại đoạn cuối lò. Nhiệt độ vách \zTw{}\doC{} nằm trong khả năng của thép 310S. Ngoài khí không ngưng, cụm lò cần thêm \zPlpg{}\,kW nhiên liệu bù. Các giải pháp giảm lượng nhiên liệu này được phân tích ở Chương~\ref{chuong7}.
 \end{document}

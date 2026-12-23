@@ -21,7 +21,7 @@ Các yêu cầu đặt ra cho hệ thống được tổng hợp trong Bảng~\r
 \midrule
 1 & Công suất lò & 300\,kg/ngày đêm, tương đương \smbm{}\,kg/h, vận hành liên tục \\
 2 & Dải tải làm việc & 50--125\% công suất định mức \\
-3 & Nhiệt độ nhiệt phân & 500\doC{}, liệu ra khỏi lò phải phân hủy trên 99\% chất bốc \\
+3 & Nhiệt độ nhiệt phân & 450\doC{}, liệu ra khỏi lò phải phân hủy trên 99\% chất bốc \\
 4 & Mức thu hồi chất lỏng & Từ 95\% trở lên theo tính toán cân bằng \\
 5 & Nhiệt độ khí ra & Không quá 40\doC{} ở tải định mức \\
 6 & Chất lượng phân đoạn & Dầu nặng chứa dưới 10\% nước để dùng làm nhiên liệu đốt \\
@@ -140,8 +140,8 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}, trong
 \begin{tikzpicture}[font=\footnotesize, tb/.style={tbi=#1, minimum width=2.7cm, minimum height=1.35cm},
  so/.style={circle, draw, fill=white, inner sep=1.2pt, font=\scriptsize\bfseries}, lb/.style={font=\scriptsize, align=center}]
 \node[tb=black!8] (f) at (0,0) {\textbf{F-101}\\Phễu, van kép,\\vít cấp liệu};
-\node[tb=mcam!25, minimum width=3.2cm] (r) at (4.3,0) {\textbf{R-101}\\Lò vít tải\\500\,$^\circ$C};
-\node[tb] (x) at (8.7,0) {\textbf{X-101}\\Xyclon nóng\\$>$450\,$^\circ$C};
+\node[tb=mcam!25, minimum width=3.2cm] (r) at (4.3,0) {\textbf{R-101}\\Lò vít tải\\450\,$^\circ$C};
+\node[tb] (x) at (8.7,0) {\textbf{X-101}\\Xyclon nóng\\450\,$^\circ$C};
 \node[tb=mdo!12] (e1) at (12.6,0) {\textbf{E-101}\\Bộ ngưng cấp 1\\ra 120\,$^\circ$C};
 \node[tb=yellow!25] (b) at (16.5,0) {\textbf{B-101}\\Lọc tĩnh điện\\120\,$^\circ$C};
 \node[tb=mxanh!15] (e2) at (20.4,0) {\textbf{E-102}\\Bộ ngưng cấp 2\\ra 40\,$^\circ$C};
@@ -183,17 +183,17 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}, trong
 \label{fig:pfd}
 \end{sidewaysfigure}
 
-Sinh khối có độ ẩm 10\% đi từ phễu qua ngăn đệm có hai van chặn và được vít cấp liệu F-101 đưa vào lò. Khí nitơ được thổi chèn vào ngăn đệm để không khí không theo liệu vào lò. Trong lò R-101, vít đẩy liệu đi qua ống được khói nóng bao quanh, nhờ đó liệu lần lượt được sấy, nung nóng và phân hủy tới 500\doC{}. Than rơi xuống vít làm nguội S-102, qua hai van chặn làm việc luân phiên rồi được chứa trong thùng kín T-103.
+Sinh khối có độ ẩm 10\% đi từ phễu qua ngăn đệm có hai van chặn và được vít cấp liệu F-101 đưa vào lò. Khí nitơ được thổi chèn vào ngăn đệm để không khí không theo liệu vào lò. Trong lò R-101, vít đẩy liệu đi qua ống được khói nóng bao quanh, nhờ đó liệu lần lượt được sấy, nung nóng và phân hủy tới 450\doC{}. Than rơi xuống vít làm nguội S-102, qua hai van chặn làm việc luân phiên rồi được chứa trong thùng kín T-103.
 
-Hỗn hợp hơi -- khí rời lò ở khoảng 500\doC{} và được dẫn qua đoạn ống có gia nhiệt bù tới xyclon X-101. Toàn bộ đoạn này được giữ trên 450\doC{} để hắc ín chưa ngưng, còn bụi than được tách trước khi dòng khí gặp bề mặt ướt. Trong E-101, hơi đi từ trên xuống trong các ống thẳng đứng, dầu tải nhiệt 95\doC{} đi phía vỏ. Dầu nặng ngưng trên vách ống và chảy cùng chiều với khí xuống hộp góp dưới. Khí ra ở 120\doC{} mang theo sương dầu đi vào ESP B-101, tại đó các giọt dầu bám lên vách ống, chảy xuống và nhập chung về bồn T-101.
+Hỗn hợp hơi -- khí rời lò ở khoảng 450\doC{} và được dẫn qua đoạn ống có gia nhiệt bù tới xyclon X-101. Toàn bộ đoạn này được giữ ở 450\doC{} để hắc ín chưa ngưng, còn bụi than được tách trước khi dòng khí gặp bề mặt ướt. Trong E-101, hơi đi từ trên xuống trong các ống thẳng đứng, dầu tải nhiệt 95\doC{} đi phía vỏ. Dầu nặng ngưng trên vách ống và chảy cùng chiều với khí xuống hộp góp dưới. Khí ra ở 120\doC{} mang theo sương dầu đi vào ESP B-101, tại đó các giọt dầu bám lên vách ống, chảy xuống và nhập chung về bồn T-101.
 
 Sau ESP, khí được làm nguội xuống 40\doC{} trong E-102 bằng nước tuần hoàn, nước cùng các chất hữu cơ nhẹ ngưng lại và chảy về bồn T-102. Bình V-101 tách các giọt cuốn theo, còn quạt K-101 tạo sức hút để giữ áp suất trong lò dương nhẹ. Khí không ngưng đi qua bít thủy lực V-102, có nhiệm vụ chống cháy ngược, rồi vào buồng đốt H-101. Tại đây, nhiên liệu bù và không khí được cấp thêm để khói đạt khoảng 850\doC{}. Khói sau khi qua áo lò còn khoảng \zTra{}\doC{} và được dẫn tới cụm sấy nguyên liệu. Ngoài các dòng làm việc thường xuyên trên Hình~\ref{fig:pfd}, hệ thống có nhánh xả ra đuốc, chỉ dùng khi khởi động hoặc khi có sự cố (Chương~\ref{chuong8}).
 
 \subsection{Lý do chọn các mức nhiệt độ}
 
-Nhiệt độ lò được chọn bằng 500\doC{} vì ở mức này lignin phân hủy gần hết trong vài phút (Hình~\ref{fig:dong-hoc}), và cũng nằm giữa hai mức 400 và 550\doC{} của bộ số liệu thực nghiệm dùng làm cơ sở. Nhiệt độ cao hơn làm tăng lượng khí, giảm lượng lỏng và đòi hỏi vật liệu chịu nhiệt tốt hơn.
+Nhiệt độ lò được chọn bằng 450\doC{}, trùng với nhiệt độ của thí nghiệm dùng làm cơ sở~\cite{Yang2014}. Ở mức này, trên 99\% chất bốc phân hủy trong khoảng 7 phút (Hình~\ref{fig:dong-hoc}), ngắn hơn thời gian lưu của liệu trong lò. Nhiệt độ cao hơn làm tăng lượng khí, giảm lượng lỏng và đòi hỏi vật liệu chịu nhiệt tốt hơn.
 
-Trước khi vào E-101, hơi phải được giữ trên 450\doC{}. Điểm sương tính toán của các chất hữu cơ nặng là \sTdhc{}\doC{} (Mục~\ref{sec:diem-suong}), nhưng vách ống dẫn có thể nguội hơn lõi khí nhiều nên cần một khoảng dự trữ lớn. Tuy vậy, hơi cũng không nên bị giữ quá nóng hoặc quá lâu, vì nó tiếp tục phân hủy thành khí và làm giảm lượng lỏng.
+Trước khi vào E-101, hơi được giữ ở 450\doC{}. Điểm sương tính toán của các chất hữu cơ nặng là \sTdhc{}\doC{} (Mục~\ref{sec:diem-suong}), nhưng vách ống dẫn có thể nguội hơn lõi khí nhiều nên cần một khoảng dự trữ lớn. Tuy vậy, hơi cũng không nên bị giữ quá nóng hoặc quá lâu, vì nó tiếp tục phân hủy thành khí và làm giảm lượng lỏng.
 
 Khí ra khỏi E-101 được giữ ở 120\doC{}. Mức này cao hơn điểm sương của nước trong khí sau cấp 1 là \sTdnuoc{}\doC{}, nên nước hầu như không ngưng, đồng thời dầu nặng vẫn đủ loãng để chảy. Giá trị này trùng với nhiệt độ cấp 1 tối ưu trong nghiên cứu của Parku và cộng sự~\cite{Parku2023}. Để pha nước riêng không hình thành trên vách, nhiệt độ vách phía hơi cũng phải cao hơn \sTdnuoc{}\doC{}, do đó môi chất làm mát được chọn là dầu tải nhiệt ở 95\doC{}. So với nước nóng, dầu tải nhiệt không phải làm việc ở áp suất hơi, và đây cũng là loại hệ thống mà công ty có kinh nghiệm chế tạo.
 
@@ -205,7 +205,7 @@ Hình~\ref{fig:muc-nhiet} tổng hợp các mức nhiệt độ này dọc theo 
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, height=5.4cm, minor tick num=0, ylabel={Nhiệt độ ($^\circ$C)}, ymin=0, ymax=560, xmin=0.5, xmax=8.5, xtick={1,...,8}, xticklabels={Nạp liệu,Lò,Ống nóng,Xyclon,Ra E-101,Ra ESP,Ra E-102,Quạt}, x tick label style={rotate=28,anchor=east,font=\scriptsize}]
-\addplot[mdo, mark=*, mark size=2pt] coordinates {(1,25) (2,500) (3,480) (4,460) (5,120) (6,120) (7,40) (8,40)};
+\addplot[mdo, mark=*, mark size=2pt] coordinates {(1,25) (2,450) (3,450) (4,450) (5,120) (6,120) (7,40) (8,40)};
 \addplot[black, dashed, thin] coordinates {(0.5,\giatriTdhc) (8.5,\giatriTdhc)} node[pos=0.98, above left, font=\scriptsize]{điểm sương chất nặng: \sTdhc{}\,$^\circ$C};
 \addplot[mxanh, dashed, thin] coordinates {(0.5,\giatriTdnuoc) (8.5,\giatriTdnuoc)} node[pos=0.02, above right, font=\scriptsize]{};
 \node[font=\scriptsize, mxanh, anchor=south] at (axis cs:3.2,\giatriTdnuoc) {điểm sương nước sau cấp 1: \sTdnuoc{}\,$^\circ$C};
@@ -229,7 +229,7 @@ Bảng~\ref{tab:danh-muc} liệt kê các thiết bị chính cùng ký hiệu d
 \textbf{Ký hiệu} & \textbf{Tên} & \textbf{Chức năng} \\
 \midrule
 F-101 & Phễu, ngăn đệm van kép, vít cấp liệu & Định lượng, chặn không khí \\
-R-101 & Lò nhiệt phân vít tải & Nhiệt phân ở 500\doC{} \\
+R-101 & Lò nhiệt phân vít tải & Nhiệt phân ở 450\doC{} \\
 H-101 & Buồng đốt khí & Đốt khí không ngưng và nhiên liệu bù, cấp khói nóng \\
 S-102, T-103 & Vít làm nguội, thùng than & Hạ than xuống 60\doC{}, chứa kín \\
 X-101 & Xyclon nóng & Tách bụi than \\

@@ -32,45 +32,48 @@ def put(name, x, n=1):
 # ===================== 1. ĐẦU VÀO =====================
 CS = 300.0                 # kg/ngày đêm, sinh khối cấp vào (nguyên trạng)
 AM = 0.10                  # độ ẩm sinh khối sau sấy
-TRO = 0.0381               # tro, cơ sở khô (mùn cưa Việt Nam)
-UC, UH, UO = 0.5111, 0.0613, 0.4252   # daf (mùn cưa Việt Nam)
+AM_VN = 0.07               # độ ẩm viên nén mùn cưa thông (Yang 2014)
+TRO = .032 / (1 - AM_VN)   # tro, cơ sở khô (Yang 2014)
+UC, UH, UO = [v / (1 - AM_VN - .032) for v in (.475, .053, .364)]   # cơ sở khô không tro (Yang 2014)
 N2 = 0.30                  # kg/h, khí N2 thổi chèn
 T_VAO, T_1, T_2 = 450.0, 120.0, 40.0  # độC: vào bộ ngưng 1, ra bộ 1, ra bộ 2
 T_DAU = 95.0               # độC, dầu tải nhiệt trung bình
 TW1, TW2 = 32.0, 37.0      # độC, nước làm mát vào/ra
+H_NUOC = 3.39e6 - 2.12e3 * 50          # J/kg, nước lỏng 20 độC -> hơi 450 độC (3,39 MJ/kg ở 500 độC, Fonseca & Funke)
 RF_HAC, RF_N = 2.0e-3, 0.35e-3        # m2K/W, bám bẩn phía hơi / phía nước
 
 m_bm = CS / 24
 m_kho = m_bm * (1 - AM)
 
-# Hiệu suất: nội suy 500 độC từ số liệu gỗ bulô 400 và 550 độC (van der Wijst 2021)
-f = (500 - 400) / 150
-lerp = lambda a, b: a + f * (b - a)
-y_than, y_nuoc_pha, y_huuco, y_khi = lerp(28, 23), lerp(44, 44), lerp(13, 12), lerp(14, 21)
-s_y = y_than + y_nuoc_pha + y_huuco + y_khi
-y_than, y_nuoc_pha, y_huuco, y_khi = [100 * v / s_y for v in (y_than, y_nuoc_pha, y_huuco, y_khi)]
-w_AP = lerp(46.5, 57.1) / 100         # nước trong pha nước
-w_OP = 0.12                           # nước trong pha hữu cơ (chọn)
-am_bulo = 0.066
+# Hiệu suất: viên nén mùn cưa thông, lò vít tải 6 kg/h, 450 độC (Yang 2014), chuẩn hóa về 100%
+y_than, y_long, y_khi = 28.5, 54.3, 17.7
+s_y = y_than + y_long + y_khi
+y_than, y_long, y_khi = [100 * v / s_y for v in (y_than, y_long, y_khi)]
+y_huuco, y_nuoc_pha = .341 * y_long, .659 * y_long      # pha hữu cơ, pha nước
+w_OP = .154                                             # nước trong pha hữu cơ (đo)
+# than, dầu, khí (Yang 2014): C, H, O tính theo phần khối lượng
+THAN_CH = {'C': .7560, 'H': .0338, 'O': .1020, 'tro': .106, 'HHV': 30.1}
+OIL_CH = {'C': .5569, 'H': .0793, 'O': .3602}
+KHI = ['carbon dioxide', 'carbon monoxide', 'methane', 'hydrogen']
+xk = np.array([50.27, 34.70, 7.24, 2.24]); xk /= xk.sum()       # bỏ N2 thổi chèn
+_MK = np.array([44.010, 28.010, 16.043, 2.016])
+_wC = 12.011 * (xk * [1, 1, 1, 0]).sum() / (xk * _MK).sum()
+# pha nước không được phân tích: cacbon lấy theo hiệu, chất khô của pha nước chứa 50% C (dải đo 49,6-52,2%, Wijst 2021)
+C_KHO_PN = .50
+C_pn = 47.5 - y_than * THAN_CH['C'] - y_huuco * OIL_CH['C'] - y_khi * _wC
+hc_pn = C_pn / C_KHO_PN
+w_AP = 1 - hc_pn / y_nuoc_pha
 nuoc_tong = w_AP * y_nuoc_pha + w_OP * y_huuco
-Y_than = y_than / 100 / (1 - am_bulo)
-Y_khi = y_khi / 100 / (1 - am_bulo)
-Y_npu = (nuoc_tong / 100 - am_bulo) / (1 - am_bulo)
+Y_than = y_than / 100 / (1 - AM_VN)
+Y_khi = y_khi / 100 / (1 - AM_VN)
+Y_npu = (nuoc_tong / 100 - AM_VN) / (1 - AM_VN)
 Y_hc = 1 - Y_than - Y_khi - Y_npu
-YCH = (Y_than, Y_khi, Y_npu, Y_hc)     # theo chất khô không tro (gỗ bulô rất ít tro)
-# quy về chất khô của mùn cưa: toàn bộ tro nằm lại trong than
-Y_than, Y_khi, Y_npu, Y_hc = TRO + (1 - TRO) * Y_than, (1 - TRO) * Y_khi, (1 - TRO) * Y_npu, (1 - TRO) * Y_hc
 KB = {'A': (Y_than, Y_khi, Y_npu, Y_hc)}
 
 m_than, m_khi, m_npu, m_hc = [m_kho * v for v in KB['A']]
 m_am = m_bm * AM
 m_nuoc = m_am + m_npu
 m_long = m_nuoc + m_hc
-
-# Khí không ngưng: nội suy 500 độC, bulô (% mol)
-KHI = ['carbon dioxide', 'carbon monoxide', 'methane', 'ethylene', 'ethane', 'propane', 'hydrogen']
-x400 = np.array([55.9, 33.2, 7.8, .7, 1.0, .4, 1.0]); x550 = np.array([37.7, 36.5, 16.4, 1.2, 1.7, 1.1, 5.4])
-xk = x400 + f * (x550 - x400); xk /= xk.sum()
 
 # Hỗn hợp đại diện cho phần hữu cơ (khối lượng) 
 HC = [('acetic acid', .20), ('hydroxyacetone', .18), ('methanol', .05), ('furfural', .04), ('phenol', .04),
@@ -156,12 +159,10 @@ F0 = dong(m_khi, m_nuoc, m_hc)
 iW = nK
 # ----- kiểm tra cacbon -----
 C_sk = m_kho * (1 - TRO) * UC
-nC = np.array([1, 1, 1, 2, 2, 3, 0])
+nC = np.array([1, 1, 1, 0])
 C_khi = float((m_khi / MWk * xk * nC).sum() * .012011)
-TRO_THAN = TRO * m_kho / m_than       # tro trong than
-# than viên nén mùn cưa thông (Yang 2014): C 75,60; H 3,38; O 10,20; tro 10,60%; HHV 30,1 MJ/kg, quy về cơ sở không tro
-THAN_CH = {'C': .7560 / .894, 'H': .0338 / .894, 'O': .1020 / .894, 'HHV': 30.1 / .894}
-w_Cthan = THAN_CH['C'] * (1 - TRO_THAN)
+TRO_THAN = THAN_CH['tro']
+w_Cthan = THAN_CH['C']
 C_than = m_than * w_Cthan
 # cacbon và nhiệt trị thấp (MJ/kg) của cấu tử hữu cơ: C, H, O từ công thức phân tử; oligome lấy C65 H6 O29 (% khối lượng)
 _ct = {'acetic acid': (2, 4, 2, 13.1), 'hydroxyacetone': (3, 6, 2, None), 'methanol': (1, 4, 1, 19.9), 'furfural': (5, 4, 2, 23.4), 'phenol': (6, 6, 1, 31.0),
@@ -176,7 +177,7 @@ C_CT['oligome'] = .65
 LHV_CT['oligome'] = .3491 * 65 + 1.1783 * 6 - .1034 * 29 - 2.442 * 9 * 6 / 100
 C_hc = m_hc * sum(w * C_CT[k_] for k_, w in HC)
 put('Cong', C_than + C_khi + C_hc, 2); put('Ckhep', 100 * (C_than + C_khi + C_hc) / C_sk, 0); put('Cvao', 100 * sum(w * C_CT[k_] for k_, w in HC), 0)
-put('mch', (1 - TRO) * m_kho, 2); put('Cthieu', 100 - 100 * (C_than + C_khi + C_hc) / C_sk, 0); put('wCthan', 100 * w_Cthan); put('Csk', C_sk, 2); put('Ckhi', C_khi, 2); put('Cthan', C_than, 2); put('Chc', C_hc, 2)
+put('Cthieu', 100 - 100 * (C_than + C_khi + C_hc) / C_sk, 0); put('wCthan', 100 * w_Cthan); put('Csk', C_sk, 2); put('Ckhi', C_khi, 2); put('Cthan', C_than, 2); put('Chc', C_hc, 2)
 
 # ===================== 2. NGƯNG TỤ PHÂN ĐOẠN =====================
 V1, L1 = flash(F0, T_1 + K0)
@@ -298,8 +299,8 @@ def ra_nhiet(F, Ta, A_co, Tmin, fT, h_m, rf, di, do, L, n, hm):
 
 
 # ===================== 4. XYCLON =====================
-Vc = Vdot(F0, T_VAO + 20 + K0)
-rhoc, muc = rho(F0, T_VAO + 20 + K0), mu(T_VAO + 20 + K0)
+Vc = Vdot(F0, T_VAO + K0)
+rhoc, muc = rho(F0, T_VAO + K0), mu(T_VAO + K0)
 D_xy = .065                              # Stairmand hiệu suất cao: a=0,5D; b=0,2D; De=0,5D
 axy, bxy = .5 * D_xy, .2 * D_xy
 v_xy = Vc / (axy * bxy)
@@ -353,9 +354,9 @@ def ton_nhiet(do, day, L, Tk, k=.065, ho=10., Ta=30.):
 
 
 L_nong = 3.0
-q_ong, r2 = ton_nhiet(.0603, .08, L_nong, T_VAO + 20)
+q_ong, r2 = ton_nhiet(.0603, .08, L_nong, T_VAO)
 C_kh = kg(F0) / 3600 * cp_khoi(F0, 730.)
-dT_ong = (T_VAO + 20 - 30) * (1 - math.exp(-q_ong / (T_VAO + 20 - 30) / C_kh))
+dT_ong = (T_VAO - 30) * (1 - math.exp(-q_ong / (T_VAO - 30) / C_kh))
 T_vo = 30 + q_ong / (10 * 2 * math.pi * r2 * L_nong)
 
 # ===================== 8. BỒN CHỨA, NƯỚC, NĂNG LƯỢNG =====================
@@ -369,7 +370,7 @@ q_k = sum(xk[i] * LHV.get(k, 0) for i, k in enumerate(KHI))   # kJ/mol
 LHV_kg = q_k / MWk / 1000; LHV_m3 = q_k / (R * 298.15 / P0) / 1000
 P_khi = m_khi / MWk * q_k / 3600         # kW
 Qnp1, Qnp2 = 1.1 * m_kho / 3.6, 1.6 * m_kho / 3.6
-Qam = m_am * 3.39 / 3.6                  # nước lỏng 20 độC -> hơi 500 độC (Fonseca & Funke, KIT)
+Qam = m_am * H_NUOC / 3.6e6
 # LFL khí khô (không N2), Le Chatelier
 LFL = {'carbon monoxide': 12.5, 'methane': 5.0, 'ethylene': 2.7, 'ethane': 3.0, 'propane': 2.1, 'hydrogen': 4.0}
 xc = {k: xk[i] for i, k in enumerate(KHI) if k in LFL}
@@ -410,13 +411,14 @@ KBS = {
     'B': (.20 * m_kho, m_am + .5 * .40 * m_kho, .5 * .40 * m_kho),
     'C': (.396 * m_bm, m_am + .10 * m_bm, (.299 - .10 - AM) * m_bm),
 }
-# D: viên nén mùn cưa thông, lò vít (Yang 2014): than 28,5; lỏng 54,3 (34,1% là pha hữu cơ chứa 15,4% nước); khí 17,7; ẩm 7%
-s_D, W_D = 28.5 + 54.3 + 17.7, .07
-l_D = 54.3 / s_D
-nuoc_D = l_D * (.341 * .154 + .659 * w_AP)      # nước trong pha nước lấy như phương án cơ sở
-YD = {'than': 28.5 / s_D / (1 - W_D), 'khi': 17.7 / s_D / (1 - W_D), 'npu': (nuoc_D - W_D) / (1 - W_D)}
+# D: gỗ bulô, tầng cố định, nội suy 500 độC giữa 400 và 550 độC, ẩm 6,6% (van der Wijst 2021)
+lerp = lambda a, b: a + (500 - 400) / 150 * (b - a)
+W_D = .066
+yD = np.array([lerp(28, 23), lerp(44, 44), lerp(13, 12), lerp(14, 21)]); yD /= yD.sum()     # than, pha nước, pha hữu cơ, khí
+w_APD = lerp(46.5, 57.1) / 100
+nuoc_D = yD[1] * w_APD + yD[2] * .12
+YD = {'than': yD[0] / (1 - W_D), 'khi': yD[3] / (1 - W_D), 'npu': (nuoc_D - W_D) / (1 - W_D)}
 YD['hc'] = 1 - sum(YD.values())
-assert abs(YD['hc'] - (l_D - nuoc_D) / (1 - W_D)) < 1e-9
 KBS['D'] = (YD['khi'] * m_kho, m_am + YD['npu'] * m_kho, YD['hc'] * m_kho)
 rows = []
 for k, nm in (('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D')):
@@ -427,6 +429,7 @@ for r in rows:
     k = {'A': 'KA', 'B': 'KB', 'C': 'KC', 'D': 'KD'}[r[0]] + {100: 'x', 50: 'nam', 75: 'bay', 125: 'muoi'}[int(r[1])]
     put(k + 'Tmot', r[2], 0); put(k + 'Thai', '$<$33' if r[3] < TW1 + .5 else vn(r[3], 0)); put(k + 'wmot', r[7], 1); put(k + 'mmot', r[4], 2); put(k + 'mhai', r[5], 2)
     put(k + 'vao', r[6], 2); put(k + 'eta', 100 * (r[4] + r[5]) / r[6], 1)
+put('VdnA', rows[0][4] * 24 * ngay / 1200 / .8 * 1000, 0)
 put('VdnD', rows[3][4] * 24 * ngay / 1200 / .8 * 1000, 0)
 assert rows[3][0] == 'D' and rows[3][4] * 24 * ngay / 1200 / .8 < .5      # bồn T-101 500 L đủ cho trường hợp D
 # nâng nhiệt độ dầu để giữ khí ra E-101 ở 115 độC khi tải thấp
@@ -454,12 +457,16 @@ G = lambda i, L: L[ten.index(i)] * MW[ten.index(i)]
 put('mbm', m_bm, 2); put('mkho', m_kho, 2); put('mam', m_am, 2); put('mthan', m_than, 2); put('mkhi', m_khi, 2)
 put('mnpu', m_npu, 2); put('mhc', m_hc, 2); put('mnuoc', m_nuoc, 2); put('mlong', m_long, 2)
 put('ngthan', m_than * 24, 0); put('ngkhi', m_khi * 24, 0); put('nglong', m_long * 24, 0); put('ngnuoc', m_nuoc * 24, 0); put('nghc', m_hc * 24, 0)
-put('Ythan', 100 * YCH[0]); put('Ykhi', 100 * YCH[1]); put('Ynpu', 100 * YCH[2]); put('Yhc', 100 * YCH[3]); put('mmotba', m1, 3); put('mhaiba', m2, 3); put('mlongba', m_long, 3); put('Ythank', 100 * Y_than); put('Ykhik', 100 * Y_khi); put('Ynpuk', 100 * Y_npu); put('Yhck', 100 * Y_hc)
+# kiểm tra độc lập: tổng C, H, O còn lại cho pha nước so với khối lượng pha nước (kg trên 100 kg viên nén)
+_wk = np.array([(xk * v).sum() for v in ([12.011, 12.011, 12.011, 0], [0, 0, 4.032, 2.016], [31.998, 15.999, 0, 0])]) / (xk * _MK).sum()
+_vao = np.array([47.5, 5.3 + 7 * 2.016 / 18.015, 36.4 + 7 * 15.999 / 18.015])
+m_pn_nt = float((_vao - y_than * np.array([THAN_CH[k] for k in 'CHO']) - y_huuco * np.array([OIL_CH[k] for k in 'CHO']) - y_khi * _wk).sum())
+put('mpnnt', m_pn_nt, 1); put('mpnlech', 100 * (1 - m_pn_nt / y_nuoc_pha), 0); put('Cpn', C_pn, 1); put('Chcdo', 100 * (y_huuco * OIL_CH['C'] + C_pn) / (y_huuco * (1 - w_OP) + hc_pn), 0); put('hcpn', hc_pn, 1); put('wAPD', 100 * w_APD); put('Ythan', 100 * Y_than); put('Ykhi', 100 * Y_khi); put('Ynpu', 100 * Y_npu); put('Yhc', 100 * Y_hc); put('mmotba', m1, 3); put('mhaiba', m2, 3); put('mlongba', m_long, 3);
 put('ybthan', y_than); put('ybpn', y_nuoc_pha); put('ybhc', y_huuco); put('ybkhi', y_khi); put('wAP', 100 * w_AP)
 put('tylelong', 100 * m_long / m_bm)
 for k in YD: put('YD' + k, 100 * YD[k])
 put('mDthan', YD['than'] * m_kho, 2)
-for i, nme in enumerate(['xCOhai', 'xCO', 'xCHbon', 'xChaiHbon', 'xChaiHsau', 'xCba', 'xHhai']): put(nme, 100 * xk[i])
+for i, nme in enumerate(['xCOhai', 'xCO', 'xCHbon', 'xHhai']): put(nme, 100 * xk[i])
 put('MWk', MWk * 1000); put('mtong', kg(F0), 2); put('ntong', F0.sum() / 1000, 3)
 put('Vvao', Vdot(F0, T_VAO + K0) * 3600); put('Vvaol', Vdot(F0, T_VAO + K0) * 1000); put('Vesp', V_esp * 3600); put('Vko', V_ko * 3600, 2); put('Vkol', V_ko * 1000, 2)
 put('Tdhc', Td_hc, 0); put('Tdnhe', Td_nhe, 0); put('Tdnuoc', Td_nuoc, 0); put('yW', 100 * yW1)
@@ -488,7 +495,8 @@ put('klmot', kl1, 0); put('klhai', kl2, 0); put('klesp', klesp, 0); put('klko', 
 kdn, kpn = tamV(.5, .003), tamV(1.2, .003)
 put('kldn', kdn, 0); put('klpn', kpn, 0); put('kltong', kl1 + kl2 + klesp + klko + klx + kdn + kpn + 60, 0)
 # COD thải tương đương
-put('CODng', m2 * 24 / 1030 * lerp(703, 556), 0); put('CODkl', lerp(703, 556), 0)
+COD_450 = 703 + (450 - 400) / 150 * (556 - 703)      # g/L, nội suy 450 độC (van der Wijst 2021)
+put('CODng', m2 * 24 / 1030 * COD_450, 0); put('CODkl', COD_450, 0)
 with open(os.path.join(OUT, 'So_lieu_tinh_toan.tex'), 'w', encoding='utf-8') as fo:
     fo.write('%% TỆP TỰ SINH bởi Tinh_toan/tinh_toan.py - không sửa tay\n')
     fo.writelines(f'\\newcommand{{\\s{k}}}{{{v}}}\n' for k, v in M.items())
@@ -500,12 +508,10 @@ with open(os.path.join(OUT, 'Du_lieu', 'bang_dong.tex'), 'w', encoding='utf-8') 
     TEN = {'carbon dioxide': r'\ce{CO2}', 'carbon monoxide': r'\ce{CO}', 'methane': r'\ce{CH4}', 'hydrogen': r'\ce{H2}', 'nitrogen': r'\ce{N2}',
            'water': 'Nước', 'acetic acid': 'Axit axetic', 'hydroxyacetone': 'Hydroxyaxeton', 'methanol': 'Metanol', 'furfural': 'Furfural', 'phenol': 'Phenol',
            'm-cresol': r'\textit{m}-Cresol', 'guaiacol': 'Guaiacol', 'levoglucosan': 'Levoglucosan', 'oligome': 'Oligome lignin'}
-    gop = [ten.index(x) for x in ('ethylene', 'ethane', 'propane')]
     def dongb(nm, a): fo.write(nm + ''.join(' & ' + (vn(x, 3) if x > 5e-4 else '--') for x in a) + r' \\' + '\n')
     al = [F0, L1, V1, L2, V2]
     for i, k in enumerate(ten):
         if k in TEN: dongb(TEN[k], [a[i] * MW[i] for a in al])
-        if k == 'propane': dongb(r'\ce{C2}--\ce{C3}', [sum(a[j] * MW[j] for j in gop) for a in al])
     fo.write('\\midrule\n'); dongb('\\textbf{Tổng}', [kg(a) for a in al])
 # ===================== TỰ KIỂM TRA =====================
 assert abs(m_than + m_khi + m_long - m_bm) < 1e-9

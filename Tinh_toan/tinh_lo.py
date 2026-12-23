@@ -30,9 +30,9 @@ def ghi(ten, dau, hang):
 # ===================== 1. ĐẦU VÀO =====================
 RHO_SK = 143.0             # kg/m3, mùn cưa thông 10% ẩm, đổ đống (Stasiak 2019)
 RHO_THAN = 143.0 * tt.Y_than / .80   # kg/m3, co ngót thể tích 20% (chọn)
-T0, T_LO = 25.0, 500.0
-Q_NP = 1.60e6              # J/kg khô, nhiệt nhiệt phân tổng tới 500 độC, cận trên (Yang 2013)
-H_NUOC = 3.39e6            # J/kg, nước lỏng 20 độC -> hơi 500 độC (Fonseca & Funke)
+T0, T_LO = 25.0, 450.0
+Q_NP = 1.60e6              # J/kg khô, nhiệt nhiệt phân tổng, cận trên của dải đo ở 500-550 độC (Yang 2013)
+H_NUOC = tt.H_NUOC         # J/kg, nước lỏng 20 độC -> hơi 450 độC
 CP_GO = 1500.0             # J/kgK (Phạm Duy Vũ)
 cp_than = lambda T: 1390 + .36 * T
 # động học ba cấu tử (Basu 2013, Bảng 5.4): tỷ lệ phần bốc, A (1/s), E (J/mol)
@@ -162,7 +162,7 @@ def lo(m_k, Tg0, st, L, chieu=1, N=200, tai=1.0, am=None, luu=None, z0=0.0):
     return (T, w, X), Tg, Qh, Qm
 
 
-T_A = 470.0                                  # độC, nhiệt độ liệu tại cửa khói vào (cuối vùng A)
+T_A = 440.0                                  # độC, nhiệt độ liệu tại cửa khói vào (cuối vùng A)
 
 
 def giai(Tv, tai=1.0, luu=None, am=None):
@@ -204,9 +204,9 @@ CO2sp = {'carbon dioxide': 1, 'carbon monoxide': 1, 'methane': 1, 'ethylene': 2,
 H2Osp = {'methane': 2, 'ethylene': 2, 'ethane': 3, 'propane': 4, 'hydrogen': 1}
 n_kkn = tt.m_khi / tt.MWk / 3600             # mol/s
 xk = dict(zip(tt.KHI, tt.xk))
-o2_k = n_kkn * sum(xk[k] * v for k, v in O2.items())
-co2_k = n_kkn * sum(xk[k] * v for k, v in CO2sp.items())
-h2o_k = n_kkn * sum(xk[k] * v for k, v in H2Osp.items()) + tt.V2[tt.iW] / 3600
+o2_k = n_kkn * sum(xk.get(k, 0) * v for k, v in O2.items())
+co2_k = n_kkn * sum(xk.get(k, 0) * v for k, v in CO2sp.items())
+h2o_k = n_kkn * sum(xk.get(k, 0) * v for k, v in H2Osp.items()) + tt.V2[tt.iW] / 3600
 n2_k = tt.N2 / .028014 / 3600
 LHV_LPG = 46.0e6                             # J/kg
 M_LPG = .051                                 # kg/mol, 50% propan - 50% butan
@@ -272,8 +272,8 @@ Q_say_lt = (1 + MAT_SAY) * (m_w_say * (4.19 * 60 + 2296) + m_kho * 1.5 * 60 + m_
 Q_khoi_dung = (hkhoi(sp, Tra0) - hkhoi(sp, 120 + K0)) / 1000
 eta_can_say = 100 * Q_say_lt / Q_khoi_dung
 # các phương án bù nhiệt
-HHV_THAN = tt.THAN_CH['HHV'] * (1 - tt.TRO_THAN)          # MJ/kg: Yang 2014, quy về độ tro của than mùn cưa
-LHV_THAN = HHV_THAN - 2.442 * 9 * tt.THAN_CH['H'] * (1 - tt.TRO_THAN)
+HHV_THAN = tt.THAN_CH['HHV']          # MJ/kg: Yang 2014, quy về độ tro của than mùn cưa
+LHV_THAN = HHV_THAN - 2.442 * 9 * tt.THAN_CH['H']
 giu = lambda a: sum(a[tt.ten.index(k)] * tt.MW[tt.ten.index(k)] * q for k, q in tt.LHV_CT.items())   # MJ/h
 LHV_DN = giu(tt.L1) / tt.kg(tt.L1) - 2.442 * tt.L1[tt.iW] * .018015 / tt.kg(tt.L1)
 bu_than = P_lpg / 1e6 / LHV_THAN * 3600
@@ -294,7 +294,7 @@ for HS_H, nm in ((.7, 'thap'), (1.3, 'cao')):
     put('nhay' + nm + 'mk', r['m'] * 3600, 0); put('nhay' + nm + 'Tw', max(x[2] for x in pr), 0); put('nhay' + nm + 'Tra', r['Tra'] - K0, 0)
     put('nhay' + nm + 'LPG', dot(r['m'], T_KV)[0] * 3600, 2)
 HS_H = 1.0
-# tải thay đổi, tốc độ vít tỷ lệ với tải, lưu lượng khói chỉnh để than ra 500 độC
+# tải thay đổi, tốc độ vít tỷ lệ với tải, lưu lượng khói chỉnh để than ra 450 độC
 rt = []
 for t in (1.25, 1.125, 1.0, .875, .75, .625, .5):
     pr = []; r = giai(T_KV, tai=t, luu=pr)
@@ -401,16 +401,17 @@ E_kd = ((kl_ong + kl_vit + kl_ao) * 560 * 550 + 40 * 1000 * 400) / 3.6e6       #
 t_kd = E_kd / 5.0
 
 # ===================== 7. CÂN BẰNG NĂNG LƯỢNG TOÀN HỆ =====================
-HHV_SK = 15.93                               # MJ/kg khô (đo, Nguyễn Hồng Nam 2020)
+HHV_SK = 18.2 / (1 - tt.AM_VN)                # MJ/kg khô (đo, Yang 2014)
 # nhiệt trị cao tính từ thành phần nguyên tố (Channiwala & Parikh 2002), % khô
 Ck, Hk, Ok, Ak = [100 * v * (1 - tt.TRO) for v in (tt.UC, tt.UH, tt.UO)] + [100 * tt.TRO]
 HHV_CP = .3491 * Ck + 1.1783 * Hk - .1034 * Ok - .0211 * Ak
 LHV_CP = HHV_CP - 2.442 * 9 * Hk / 100
-P_sk = tt.m_kho * LHV_CP / 3.6
+LHV_SK = HHV_SK - 2.442 * 9 * Hk / 100       # MJ/kg khô
+P_sk = tt.m_kho * LHV_SK / 3.6
 P_than = tt.m_than * LHV_THAN / 3.6
 P_long = giu(tt.F0) / 3.6                    # kW, tổng theo từng cấu tử
 P_du = P_sk - P_than - tt.P_khi - P_long     # kW, phần chưa khép kín
-P_skdo = tt.m_kho * (HHV_SK - 2.442 * 9 * Hk / 100) / 3.6
+P_skcp = tt.m_kho * LHV_CP / 3.6             # theo tương quan, để đối chiếu
 LHV_hc = P_long * 3.6 / tt.m_hc
 # cân bằng nguyên tố C, H, O trên chất khô không tro và nhu cầu oxy lý thuyết
 CTPT = {'carbon dioxide': (1, 0, 2), 'carbon monoxide': (1, 0, 1), 'methane': (1, 4, 0), 'ethylene': (2, 4, 0), 'ethane': (2, 6, 0), 'propane': (3, 8, 0), 'hydrogen': (0, 2, 0),
@@ -422,19 +423,13 @@ def nguyen_to(k):
 _g = sum(x * np.array(CTPT[k]) * NT for x, k in zip(tt.xk, tt.KHI)); w_khi = _g / _g.sum()
 w_hco = sum(w * (np.array([.65, .06, .29]) if k == 'oligome' else nguyen_to(k)) for k, w in tt.HC)
 CHO_VAO = tt.m_kho * np.array([Ck, Hk, Ok]) / 100
-CHO = {'than': tt.m_than * (1 - tt.TRO_THAN) * np.array([tt.THAN_CH[k] for k in 'CHO']), 'khi': tt.m_khi * w_khi, 'nuoc': tt.m_npu * np.array([0, 2 * 1.008, 15.999]) / 18.015, 'hc': tt.m_hc * w_hco}
+CHO = {'than': tt.m_than * np.array([tt.THAN_CH[k] for k in 'CHO']), 'khi': tt.m_khi * w_khi, 'nuoc': tt.m_npu * np.array([0, 2 * 1.008, 15.999]) / 18.015, 'hc': tt.m_hc * w_hco}
 CHO_RA = sum(CHO.values())
 KHEP = 100 * CHO_RA / CHO_VAO
 nco = lambda e: 32 * (e[0] / 12.011 + e[1] / 4.032 - e[2] / 31.998)      # kg O2/h
-# gỗ bulô: C 48,52; H 5,88; O 45,4% khô không tro (Li 2019)
-BU = np.array([48.52, 5.88, 45.4]) / 100
-m_ch = tt.m_kho * (1 - tt.TRO)
-KHEP_BU = 100 * CHO_RA / (m_ch * BU)
-LHV_BU = (.3491 * 48.52 + 1.1783 * 5.88 - .1034 * 45.4 - 2.442 * 9 * .0588)    # MJ/kg khô không tro
-KHEP_EBU = 100 * (P_sk - P_du) * 3.6 / (m_ch * LHV_BU)
 KHEP_O2 = 100 * nco(CHO_RA) / nco(CHO_VAO)
 ghi('nguyen_to.dat', 'k than khi nuoc hc', [(i + 1, *(100 * CHO[k][i] / CHO_VAO[i] for k in ('than', 'khi', 'nuoc', 'hc'))) for i in range(3)])
-# kiểm tra pha nước với số liệu gỗ bulô
+# kiểm tra pha nước với số liệu công bố
 _o = {k: tt.L2[tt.ten.index(k)] * tt.MW[tt.ten.index(k)] for k, _ in tt.HC}
 _e = sum(m * (np.array([.65, .06, .29]) if k == 'oligome' else nguyen_to(k)) for k, m in _o.items())
 C_PN = 100 * _e[0] / sum(_o.values()); COD_PN = 1000 * nco(_e) / tt.kg(tt.L2)       # % khô; g/kg
@@ -548,7 +543,7 @@ for a, b, c in [('Qam', Q_am, 2), ('Qnung', Q_nung, 2), ('Qpu', Q_pu, 2), ('Qnth
                 ('Qbdmat', MAT_BD * P_nl / 1000, 2), ('Tkkopt', Topt[0], 0), ('LPGopt', Topt[1], 2), ('etaopt', Topt[2], 0), ('Tksau', Topt[3], 0), ('qkk', Topt[4], 2), ('conopt', Topt[5], 2), ('thAopt', min(Topt[6], Q1k), 2),
                 ('PAk', PA_0, 1), ('PAa', PA_1, 1), ('PAb', PA_2, 1), ('PAc', PA_3, 1), ('PAgiam', 100 * (1 - PA_3 / PA_0), 0), ('thAk', A_kk[0, 6], 2), ('Askk', A_skk, 2), ('Aao', A_ao, 2), ('PLopt', P_LPGopt, 1),
                 ('Exnl', Ex_nl, 1), ('Exv', Ex_v, 2), ('Exr', Ex_r, 2), ('Exhi', Ex_hi, 2), ('Exchay', Ex_chay, 2), ('Extn', Ex_tn, 2), ('exeta', 100 * Ex_hi / Ex_nl, 0), ('exchay', 100 * Ex_chay / Ex_nl, 0), ('extn', 100 * Ex_tn / Ex_nl, 0), ('exr', 100 * Ex_r / Ex_nl, 0),
-                ('Pdn', P_dn, 1), ('Pdu', P_du, 1), ('ptdu', 100 * P_du / P_sk, 0), ('Pskdo', P_skdo, 1), ('Ptongsp', P_sk - P_du, 1), ('LHVthan', LHV_THAN, 1), ('LHVdn', LHV_DN, 1), ('trothan', 100 * tt.TRO_THAN, 1), ('HHVthan', HHV_THAN, 1), ('khepC', KHEP[0], 0), ('khepH', KHEP[1], 0), ('khepO', KHEP[2], 0), ('khepOhai', KHEP_O2, 0), ('CPN', C_PN, 1), ('khepCb', KHEP_BU[0], 0), ('khepHb', KHEP_BU[1], 0), ('khepOb', KHEP_BU[2], 0), ('khepEb', KHEP_EBU, 0), ('LHVbu', LHV_BU, 1), ('LHVch', LHV_CP / (1 - tt.TRO), 1), ('CODPL', COD_PN * 1.03, 0), ('CODPN', COD_PN, 0), ('ptspdo', 100 * (P_sk - P_du) / P_skdo, 0), ('pttong', 100 * (P_sk - P_du) / P_sk, 0), ('Pnt', P_sk + P_lpg / 1000 + P_dien - P_than - P_dn - P_hcn - P_du, 1), ('PAlech', PA_2 - PA_3, 1), ('Extnhai', Ex_n, 2), ('exn', 100 * (Ex_nl - Ex_n) / Ex_nl, 0), ('expl', 100 * (Ex_n - Ex_v) / Ex_nl, 0), ('Phcn', P_hcn, 1), ('etaheLPG', eta_LPG, 0), ('etahethan', eta_than, 0), ('etaheopt', eta_opt, 0), ('etaheoptthan', eta_optthan, 0), ('buthanopt', P_LPGopt / LHV_THAN * 3.6, 2), ('butyleopt', 100 * P_LPGopt / LHV_THAN * 3.6 / tt.m_than, 0),
+                ('Pdn', P_dn, 1), ('Pdu', P_du, 1), ('ptdu', 100 * P_du / P_sk, 0), ('Ptongsp', P_sk - P_du, 1), ('LHVthan', LHV_THAN, 1), ('LHVdn', LHV_DN, 1), ('trothan', 100 * tt.TRO_THAN, 1), ('HHVthan', HHV_THAN, 1), ('khepC', KHEP[0], 0), ('khepH', KHEP[1], 0), ('khepO', KHEP[2], 0), ('khepOhai', KHEP_O2, 0), ('CPN', C_PN, 1), ('CODPL', COD_PN * 1.03, 0), ('CODPN', COD_PN, 0), ('ptspcp', 100 * (P_sk - P_du) / P_skcp, 0), ('HHVcp', HHV_CP, 1), ('HHVlech', 100 * (HHV_CP / HHV_SK - 1), 0), ('pttong', 100 * (P_sk - P_du) / P_sk, 0), ('Pnt', P_sk + P_lpg / 1000 + P_dien - P_than - P_dn - P_hcn - P_du, 1), ('PAlech', PA_2 - PA_3, 1), ('Extnhai', Ex_n, 2), ('exn', 100 * (Ex_nl - Ex_n) / Ex_nl, 0), ('expl', 100 * (Ex_n - Ex_v) / Ex_nl, 0), ('Phcn', P_hcn, 1), ('etaheLPG', eta_LPG, 0), ('etahethan', eta_than, 0), ('etaheopt', eta_opt, 0), ('etaheoptthan', eta_optthan, 0), ('buthanopt', P_LPGopt / LHV_THAN * 3.6, 2), ('butyleopt', 100 * P_LPGopt / LHV_THAN * 3.6 / tt.m_than, 0),
                 ('eLPG', P_lpg / 1000 * 24 / .3, 0), ('eLPGopt', P_LPGopt * 24 / .3, 0), ('gLPGopt', Topt[1] * 24 / .3, 0),
                 ('Lngan', rL[0][5], 0), ('Ldai', rL[-1][5], 0), ('LnganLPG', rL[0][4], 2), ('LdaiLPG', rL[-1][4], 2), ('LnganTw', rL[0][3], 0), ('LdaiTw', rL[-1][3], 0), ('LnganTra', rL[0][2], 0), ('LdaiTra', rL[-1][2], 0), ('LnganX', rL[0][6], 1), ('Lnganznn', rL[0][7], 2),
                 ('Wnam', rW[0][4], 2), ('Whailam', rW[-1][4], 2), ('WhailamTw', rW[-1][3], 0), ('WhailamQ', rW[-1][2], 1), ('Whailamzsay', rW[-1][6], 2),
@@ -571,10 +566,10 @@ for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 100
                 ('Wtr', W_u(d_truc, d_truc - 2 * day_truc) * 1e6, 1), ('Wong', W_u(D_ng, D_tr) * 1e6, 0),
                 ('ncl', n_cl, 1), ('Vvong', V_vong * 1e6, 0), ('Vpheu', V_pheu * 1000, 0), ('Vdem', V_dem * 1000, 0), ('Qng', Q_ng, 2), ('dTlm', dTlm, 0), ('Ang', A_ng, 3), ('Lng', L_ng, 2), ('Lngc', L_ngc, 1), ('mnng', m_nuoc_ng, 0), ('Vthan', V_than_ng * 1000, 0),
                 ('Vbd', V_bd * 1000, 0), ('tbd', t_bd, 1), ('qvbd', qv_bd, 0), ('Vkn', V_kh_nong * 1000, 0), ('klong', kl_ong, 0), ('klvit', kl_vit, 0), ('klao', kl_ao, 0), ('kllo', kl_lo, 0), ('Ekd', E_kd, 0), ('tkd', t_kd, 1),
-                ('HHV', HHV_CP, 1), ('LHVsk', LHV_CP, 1), ('Psk', P_sk, 1), ('Pthan', P_than, 1), ('Plong', P_long, 1), ('LHVhc', LHV_hc, 1), ('Pdat', P_dien_dat, 1), ('Pdien', P_dien, 1), ('Eng', P_dien * 24, 1),
+                ('HHV', HHV_SK, 1), ('LHVsk', LHV_SK, 1), ('Psk', P_sk, 1), ('Pthan', P_than, 1), ('Plong', P_long, 1), ('LHVhc', LHV_hc, 1), ('Pdat', P_dien_dat, 1), ('Pdien', P_dien, 1), ('Eng', P_dien * 24, 1),
                 ('ptthan', 100 * P_than / P_sk, 0), ('ptlong', 100 * P_long / P_sk, 0), ('ptkhi', 100 * tt.P_khi / P_sk, 0)]:
     put(a, b, c)
-put('tylpg', 100 * P_lpg / P_nl, 0); put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)
+put('Ldu', L_gn - z99, 2); put('tylpg', 100 * P_lpg / P_nl, 0); put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)
 for a, b in [('etalob', eta_lo), ('qkhoib', q_khoi), ('qvob', q_vo), ('qbdb', q_bd), ('tykknb', 100 * P_kkn / P_nl), ('tylpgb', 100 * P_lpg / P_nl)]:
     put(a, b, 1)
 put('gtQh', (tt.Q1h + tt.Q2h) / 1000, 2); put('gtQa', (tt.Q1 + tt.Q2 - tt.Q1h - tt.Q2h) / 1000, 2); put('gtQtt', P_nl / 1000 - Q_hd / 1000 - Q_khoira, 1)
@@ -584,8 +579,8 @@ SO = {'ptthan': 100 * tt.m_than / tt.m_bm, 'ptkhi': 100 * tt.m_khi / tt.m_bm, 'p
       'Psk': P_sk, 'Pdien': P_dien, 'Pthan': P_than, 'Pdn': P_dn, 'Phcn': P_hcn, 'Pdu': P_du, 'goc': math.degrees(goc)}
 with open(os.path.join(OUT, 'Du_lieu', 'khi.dat'), 'w') as fo:
     fo.write('k x\n')
-    ti_le = dict(zip(('CO2', 'CO', 'CH4', 'C2H4', 'C2H6', 'C3', 'H2'), tt.xk))
-    for k in ('CO2', 'CO', 'CH4', 'H2', 'C2H6', 'C2H4', 'C3'):      # đúng thứ tự nhãn trục trong báo cáo
+    ti_le = dict(zip(('CO2', 'CO', 'CH4', 'H2'), tt.xk))
+    for k in ('CO2', 'CO', 'CH4', 'H2'):      # đúng thứ tự nhãn trục trong báo cáo
         fo.write(f'{k} {100 * ti_le[k]:.2f}\n')
 with open(os.path.join(OUT, 'Du_lieu', 'co_cau.csv'), 'w', encoding='utf-8') as fo:
     fo.write('k,nuoc,nhe,tg,nang,khi\n')
