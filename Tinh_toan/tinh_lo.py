@@ -333,7 +333,7 @@ RHO_T = 7900.
 W_u = lambda D, d: math.pi * (D ** 4 - d ** 4) / (32 * D)      # m3
 I_ = lambda D, d: math.pi * (D ** 4 - d ** 4) / 64
 L_go = 3.10                                  # m, khoảng cách gối
-E_t = 1.40e11                                # Pa, 310S ở ~650 độC
+E_t = 1.33e11                                # Pa, 310S ở ~730 độC
 q_ong = math.pi * (D_ng - day) * day * RHO_T * g
 q_lieu = FILL * F_tt * RHO_SK * g
 d_canh = math.sqrt((math.pi * D_vit) ** 2 + buoc ** 2)
@@ -543,7 +543,7 @@ for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 100
                 ('Wtr', W_u(d_truc, d_truc - 2 * day_truc) * 1e6, 1), ('Wong', W_u(D_ng, D_tr) * 1e6, 0),
                 ('ncl', n_cl, 1), ('Vvong', V_vong * 1e6, 0), ('Vpheu', V_pheu * 1000, 0), ('Vdem', V_dem * 1000, 0), ('Qng', Q_ng, 2), ('dTlm', dTlm, 0), ('Ang', A_ng, 3), ('Lng', L_ng, 2), ('Lngc', L_ngc, 1), ('mnng', m_nuoc_ng, 0), ('Vthan', V_than_ng * 1000, 0),
                 ('Vbd', V_bd * 1000, 0), ('tbd', t_bd, 1), ('qvbd', qv_bd, 0), ('Vkn', V_kh_nong * 1000, 0), ('klong', kl_ong, 0), ('klvit', kl_vit, 0), ('klao', kl_ao, 0), ('kllo', kl_lo, 0), ('Ekd', E_kd, 0), ('tkd', t_kd, 1),
-                ('HHV', HHV_CP, 1), ('LHVsk', LHV_CP, 1), ('Psk', P_sk, 1), ('Pthan', P_than, 1), ('Plong', P_long, 1), ('LHVhc', LHV_hc, 1), ('Pdat', P_dien_dat, 1), ('Pdien', P_dien, 1), ('Eng', P_dien * 24, 0),
+                ('HHV', HHV_CP, 1), ('LHVsk', LHV_CP, 1), ('Psk', P_sk, 1), ('Pthan', P_than, 1), ('Plong', P_long, 1), ('LHVhc', LHV_hc, 1), ('Pdat', P_dien_dat, 1), ('Pdien', P_dien, 1), ('Eng', P_dien * 24, 1),
                 ('ptthan', 100 * P_than / P_sk, 0), ('ptlong', 100 * P_long / P_sk, 0), ('ptkhi', 100 * tt.P_khi / P_sk, 0)]:
     put(a, b, c)
 put('tylpg', 100 * P_lpg / P_nl, 0); put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)

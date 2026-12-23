@@ -246,7 +246,7 @@ Tổn thất nhiệt trên một mét chiều dài được xác định bởi n
 q'_{tt} = \frac{T_g - T_{mt}}{\dfrac{1}{2\pi\lambda_{cn}}\ln\dfrac{r_2}{r_1} + \dfrac{1}{2\pi r_2 h_{ng}}}
 \label{eq:qtt}
 \end{equation}
-Với bông gốm dày 200\,mm, $\lambda_{cn}=0{,}10$\,W/(m\,K), tổn thất cả lò là \zQmat{}\,kW và nhiệt độ mặt ngoài trung bình khoảng \zcnhaiT{}\doC{}, cao nhất \zTvom{}\doC{} tại cửa khói vào, dưới ngưỡng 60\doC{} thường dùng để tránh bỏng.
+Với bông gốm dày 200\,mm, $\lambda_{cn}=0{,}10$\,W/(m\,K), $h_{ng}=10$\wmk{} và $T_{mt}=30$\doC{}, tổn thất cả lò là \zQmat{}\,kW và nhiệt độ mặt ngoài trung bình khoảng \zcnhaiT{}\doC{}, cao nhất \zTvom{}\doC{} tại cửa khói vào, dưới ngưỡng 60\doC{} thường dùng để tránh bỏng.
 
 Chiều dày cách nhiệt được chọn từ Hình~\ref{fig:cach-nhiet}. Lớp dày 100\,mm làm mất \zcnmuoi{}\,kW và để mặt ngoài nóng tới \zcnmuoiT{}\doC{}, không đạt yêu cầu an toàn. Khi chiều dày tăng lên 200\,mm, tổn thất còn \zcnhai{}\,kW. Tăng tiếp lên 300\,mm chỉ giảm thêm khoảng 0,2\,kW, vì diện tích mặt ngoài của lớp cách nhiệt hình trụ cũng tăng theo chiều dày. Do đó, chiều dày 200\,mm là mức hợp lý giữa tổn thất nhiệt và khối lượng vật liệu.
 
@@ -564,7 +564,7 @@ Khói ra ở \zTra{}\doC{} mang theo \zQkra{}\,kW và là phần tổn thất l�
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{semilogyaxis}[bdo, height=5cm, xlabel={Nhiệt độ ($^\circ$C)}, ylabel={Ứng suất gây đứt (MPa)}, xtick={600,650,...,900}, xmin=600, xmax=900, ymin=1, ymax=300, log ticks with fixed point, legend pos=north east]
+\begin{semilogyaxis}[bdo, height=5cm, xlabel={Nhiệt độ ($^\circ$C)}, ylabel={Ứng suất gây đứt (MPa)}, xtick={600,650,...,900}, xmin=600, xmax=900, ymin=1, ymax=300, log ticks with fixed point, legend style={at={(0.5,1.03)}, anchor=south}, legend columns=3]
 \addplot[mla, mark=triangle*, mark size=1.8pt] coordinates {(600,200) (700,80) (800,35) (900,15)};
 \addplot[mxanh, mark=square*, mark size=1.4pt] coordinates {(600,140) (700,45) (800,20) (900,10)};
 \addplot[mdo, mark=*, mark size=1.5pt] coordinates {(600,80) (700,20) (800,8) (900,5)};
@@ -601,7 +601,7 @@ Mô men chống uốn, ứng suất uốn và ứng suất do áp suất trong c
 W_x &= \frac{\pi\,(D_{ng}^4-D^4)}{32\,D_{ng}} = \zWong{}\ \text{cm}^3, \qquad \sigma_u = \frac{ql^2}{8W_x} = \zsong{}\ \text{MPa} \label{eq:uon}\\
 \sigma_p &= \frac{P_{tk}D}{2\,\delta} = \frac{0{,}01\times\zDtr{}}{2\times8} = \zsap{}\ \text{MPa} \label{eq:ap}
 \end{align}
-Tổng ứng suất nhỏ hơn giới hạn bền rão 100.000\,h ở \zTw{}\doC{} khoảng năm lần. Chiều dày 8\,mm vì vậy được quyết định bởi dự trữ ăn mòn và độ ổn định hình dạng, không phải bởi độ bền.
+Trong đó, $P_{tk}=0{,}01$\,MPa là áp suất tính toán và $\delta=8$\,mm là chiều dày ống. Tổng ứng suất nhỏ hơn giới hạn bền rão 100.000\,h ở \zTw{}\doC{} khoảng năm lần. Chiều dày 8\,mm vì vậy được quyết định bởi dự trữ ăn mòn và độ ổn định hình dạng, không phải bởi độ bền.
 
 Khi được nung từ 25\doC{} tới nhiệt độ làm việc, ống lò dài thêm một đoạn
 \begin{equation}
@@ -623,7 +623,7 @@ trong đó khối lượng liệu trong lò $m_l\approx\zmgiu{}$\,kg và $\mu_f=
 \sigma_{td} &= \sqrt{\sigma_{tr}^2 + 3\tau_{tr}^2} = \zstd{}\ \text{MPa}
 \label{eq:Mises}
 \end{align}
-với $W_{tr}=\zWtr{}$\,cm\textsuperscript{3}. Trục nằm trong lớp liệu nên nhiệt độ không quá khoảng 500--550\doC{}, tại đó thép 310S còn dư bền lớn. Độ võng của trục \zvongtr{}\,mm nhỏ hơn khe hở \zkhe{}\,mm nên cánh vít không chạm ống. Công suất động cơ cần thiết tại mô men giới hạn là
+với $W_{tr}=\zWtr{}$\,cm\textsuperscript{3}. Trục nằm ngay trên mặt lớp liệu và nhận bức xạ từ vách, nên nhiệt độ trục được lấy thiên về an toàn bằng nhiệt độ vách cao nhất \zTw{}\doC{}. Ứng suất uốn thường xuyên \zstr{}\,MPa thấp hơn giới hạn bền rão 100.000\,h, khoảng 15\,MPa. Ứng suất tương đương \zstd{}\,MPa chỉ xuất hiện trong thời gian ngắn khi vít kẹt và thấp hơn giới hạn 10.000\,h, khoảng 35\,MPa (Hình~\ref{fig:rao}). Độ võng của trục \zvongtr{}\,mm nhỏ hơn khe hở \zkhe{}\,mm nên cánh vít không chạm ống. Công suất động cơ cần thiết tại mô men giới hạn là
 \begin{equation}
 P_{dc} = \frac{2\pi n M_{gh}}{60\,\eta} = \zPdc{}\ \text{W} 
 \label{eq:Pdc}
@@ -667,7 +667,7 @@ Than ra lò ở 500\doC{} phải hạ xuống dưới 60\doC{} trước khi ti�
 \Delta T_{lm} &= \frac{(500-37)-(60-32)}{\ln\dfrac{\rule{0pt}{2.4ex}500-37}{60-32}} = \zdTlm{}\ \text{K} \label{eq:lm-than}\\
 A_{ng} &= \frac{\dot Q_{ng}}{U\,\Delta T_{lm}} = \frac{\zQng{}\times10^{3}}{20\times\zdTlm{}} = \zAng{}\ \text{m}^2
 \end{align}}%
-trong đó $\bar c_{than}=\zcpthan{}$\,kJ/(kg\,K) lấy tại nhiệt độ trung bình 280\doC{}. Với ống DN100 và 35\% chu vi tiếp xúc liệu, chiều dài cần thiết là \zLng{}\,m và giá trị được chọn là \zLngc{}\,m. Lượng nước làm mát \zmnng{}\,kg/h được lấy từ vòng tháp giải nhiệt. Do có khối lượng riêng đổ đống thấp, than chiếm thể tích khoảng \zVthan{}\,L mỗi ngày. Than được chứa trong các thùng thép kín có nạp khí nitơ và để lưu 24 giờ trước khi mở.
+trong đó $\bar c_{than}=\zcpthan{}$\,kJ/(kg\,K) lấy tại nhiệt độ trung bình 280\doC{} và $U$ được chọn bằng 20\wmk{}. Với ống DN100 và 35\% chu vi tiếp xúc liệu, chiều dài cần thiết là \zLng{}\,m và giá trị được chọn là \zLngc{}\,m. Lượng nước làm mát \zmnng{}\,kg/h được lấy từ vòng tháp giải nhiệt. Do có khối lượng riêng đổ đống thấp, than chiếm thể tích khoảng \zVthan{}\,L mỗi ngày. Than được chứa trong các thùng thép kín có nạp khí nitơ và để lưu 24 giờ trước khi mở.
 
 \section{Trở lực đường khói và khởi động}
 
