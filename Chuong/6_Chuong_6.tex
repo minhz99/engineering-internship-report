@@ -40,7 +40,7 @@ Mức giảm này quá lớn: lưu lượng khí nhỏ nên nhiệt mất ra dù
 
 \subsection{Xyclon}
 
-Xyclon kiểu Stairmand hiệu suất cao~\cite{Stairmand1951} có các kích thước tỷ lệ với đường kính thân $D_x$ (Hình~\ref{fig:xyclon}). Với $D_x=\sDxy{}$\,mm và lưu lượng \sVxy{}\,L/s ở 470\doC{}, vận tốc vào:
+Xyclon kiểu Stairmand hiệu suất cao~\cite{Stairmand1951,Brar2015} có các kích thước tỷ lệ với đường kính thân $D_x$ (Hình~\ref{fig:xyclon}). Với $D_x=\sDxy{}$\,mm và lưu lượng \sVxy{}\,L/s ở 470\doC{}, vận tốc vào:
 \begin{equation}
 v_i = \frac{\dot V_G}{a\,b} = \frac{\sVxy{}\times10^{-3}}{0{,}0325\times0{,}0130} = \svxy{}\ \text{m/s}
 \label{eq:vi}
@@ -136,7 +136,7 @@ E-101 là thiết bị ống chùm đặt đứng, hơi đi từ trên xuống t
 
 \subsection{Phương pháp tính bộ ngưng có khí không ngưng}
 
-Khi hơi ngưng tụ lẫn nhiều khí không ngưng, nhiệt trở chính nằm ở màng khí (Hình~\ref{fig:mang-khi}). Báo cáo dùng phương pháp Silver~\cite{Silver1947}, được Bell và Ghaly phát triển cho hỗn hợp nhiều cấu tử~\cite{BellGhaly1973}. Hệ số truyền nhiệt tại mỗi điểm, quy về mặt trong ống:
+Khi hơi ngưng tụ lẫn nhiều khí không ngưng, nhiệt trở chính nằm ở màng khí (Hình~\ref{fig:mang-khi}). Báo cáo dùng phương pháp Silver~\cite{Silver1947}, được Bell và Ghaly phát triển cho hỗn hợp nhiều cấu tử~\cite{BellGhaly1973}. Webb và cộng sự đã phân tích quan hệ giữa phương pháp này với phương pháp Colburn~\cite{Webb1996}; Bandyopadhyay và cộng sự áp dụng nó để thiết kế bộ ngưng ống chùm đứng cho hỗn hợp hydrocacbon~\cite{Bandyopadhyay2007}. Hệ số truyền nhiệt tại mỗi điểm, quy về mặt trong ống:
 \begin{equation}
 \frac{1}{U} = \frac{Z}{h_G} + \frac{1}{h_m} + R_{f,G} + \frac{d_i\ln(d_o/d_i)}{2\lambda_t} + \left(R_{f,m}+\frac{1}{h_o}\right)\frac{d_i}{d_o}
 \label{eq:silver}
@@ -349,7 +349,7 @@ Sol khí nhựa có cỡ hạt nhỏ, xyclon và lưới tách không giữ đư
 
 \subsection{Điện áp và hiệu suất}
 
-Cường độ trường bắt đầu phóng điện vầng quang trên dây tính theo công thức Peek, điện áp tương ứng cho cấu hình dây -- ống~\cite{White1963}:
+Cường độ trường bắt đầu phóng điện vầng quang trên dây tính theo công thức Peek, điện áp tương ứng cho cấu hình dây -- ống~\cite{White1963,Turner1999}:
 \begin{align}
 E_c &= 3{,}1\times10^6\,m\,\delta\left(1+\frac{0{,}0308}{\sqrt{\delta\,r_d}}\right) = \sEc{}\ \text{MV/m} \label{eq:peek}\\
 V_c &= r_d\,E_c\ln\frac{r_o}{r_d} = \sVc{}\ \text{kV} \label{eq:Vc}
@@ -371,7 +371,7 @@ Phóng điện trong khí cháy chỉ an toàn khi không có oxy. Nguồn cao �
 
 \subsection{Bình tách giọt}
 
-Vận tốc khí cho phép theo Souders và Brown~\cite{SoudersBrown1934}, với hệ số chọn thận trọng $K_s=0{,}0535$\,m/s như bình không có lưới, dù V-101 có lưới tách:
+Vận tốc khí cho phép theo Souders và Brown~\cite{SoudersBrown1934}, với hệ số $K_s$ chọn thận trọng như bình không có lưới, dù V-101 có lưới tách. Ở áp suất khí quyển, bình có lưới dùng $K_s=0{,}107$\,m/s và bình không lưới lấy một nửa~\cite{Beer2016}, tức $K_s=0{,}0535$\,m/s:
 \begin{equation}
 v_{max} = K_s\sqrt{\frac{\rho_L-\rho_G}{\rho_G}} = 0{,}0535\sqrt{\frac{1.000-\srhoG{}}{\srhoG{}}} = \svko{}\ \text{m/s}
 \label{eq:souders}
@@ -483,7 +483,14 @@ Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3600/(4{,}18\times5)\a
 
 \section{Làm việc ở điều kiện khác thiết kế}
 
-Với diện tích đã chọn, nhiệt độ khí ra và lượng lỏng thu được ở Bảng~\ref{tab:off} và Hình~\ref{fig:off} được tính lại cho các trường hợp: thay đổi tải và thay đổi cơ cấu sản phẩm. Trường hợp B dùng hiệu suất 40/40/20 (than/lỏng/khí) của nhiệt phân trung gian theo Bridgwater~\cite{Bridgwater2018}; trường hợp C dùng cơ cấu nhiều khí của Gracia-Monforte và cộng sự~\cite{Gracia2026}.
+Với diện tích đã chọn, nhiệt độ khí ra và lượng lỏng thu được ở Bảng~\ref{tab:off} và Hình~\ref{fig:off} được tính lại cho các trường hợp: thay đổi tải và thay đổi cơ cấu sản phẩm. Trường hợp B dùng hiệu suất 40/40/20 (than/lỏng/khí) của nhiệt phân trung gian theo Bridgwater~\cite{Bridgwater2018}; trường hợp C dùng cơ cấu nhiều khí của Gracia-Monforte và cộng sự~\cite{Gracia2026}; trường hợp D dùng số liệu viên nén mùn cưa thông trong lò vít của Yang và cộng sự~\cite{Yang2014}.
+
+Ở trường hợp D, hiệu suất được chuẩn hóa rồi quy về chất khô theo \eqref{eq:Y1}--\eqref{eq:Y3} với $W_0=7$\%. Nước trong pha hữu cơ lấy theo số đo 15,4\%, nước trong pha nước lấy \swAP{}\% như phương án cơ sở:
+\begin{equation}
+Y_{than}=\sYDthan{}\%,\qquad Y_{khi}=\sYDkhi{}\%,\qquad Y_{npu}=\sYDnpu{}\%,\qquad Y_{hc}=\sYDhc{}\%
+\label{eq:YD}
+\end{equation}
+So với phương án cơ sở, lượng chất hữu cơ gần như bằng nhau (\sYDhc{} so với \sYhc{}\%), nước phản ứng thấp hơn (\sYDnpu{} so với \sYnpu{}\%) và than nhiều hơn (\sYDthan{} so với \sYthan{}\%).
 
 \begin{table}[!htb]
 \centering
@@ -501,6 +508,7 @@ Tải 100\% & \sKAxTmot{} & \sKAxThai{} & \sKAxmmot{} & \sKAxwmot{} & \sKAxmhai{
 Tải 125\% & \sKAmuoiTmot{} & \sKAmuoiThai{} & \sKAmuoimmot{} & \sKAmuoiwmot{} & \sKAmuoimhai{} & \sKAmuoivao{} & \sKAmuoieta{} \\
 Trường hợp B & \sKBxTmot{} & \sKBxThai{} & \sKBxmmot{} & \sKBxwmot{} & \sKBxmhai{} & \sKBxvao{} & \sKBxeta{} \\
 Trường hợp C & \sKCxTmot{} & \sKCxThai{} & \sKCxmmot{} & \sKCxwmot{} & \sKCxmhai{} & \sKCxvao{} & \sKCxeta{} \\
+Trường hợp D & \sKDxTmot{} & \sKDxThai{} & \sKDxmmot{} & \sKDxwmot{} & \sKDxmhai{} & \sKDxvao{} & \sKDxeta{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -519,7 +527,9 @@ Trường hợp C & \sKCxTmot{} & \sKCxThai{} & \sKCxmmot{} & \sKCxwmot{} & \sKC
 \label{fig:off}
 \end{figure}
 
-Bảng~\ref{tab:off} được tính với nhiệt độ môi chất giữ nguyên như ở chế độ định mức. Khí ra E-102 tiến sát nhiệt độ nước vào 32\doC{} vì diện tích có dư. Mức thu hồi trên 98\% khi thay đổi tải và ở trường hợp B; riêng trường hợp C chỉ đạt \sKCxeta{}\%, thấp hơn mức 95\% đặt ra, vì lượng khí không ngưng lớn mang theo nhiều hơi.
+Bảng~\ref{tab:off} được tính với nhiệt độ môi chất giữ nguyên như ở chế độ định mức. Khí ra E-102 tiến sát nhiệt độ nước vào 32\doC{} vì diện tích có dư. Mức thu hồi trên 98\% khi thay đổi tải và ở các trường hợp B, D; riêng trường hợp C chỉ đạt \sKCxeta{}\%, thấp hơn mức 95\% đặt ra, vì lượng khí không ngưng lớn mang theo nhiều hơi.
+
+Trường hợp D gần với nguyên liệu và kiểu lò của báo cáo nhất. Hệ thống thu được \sKDxmmot{}\,kg/h dầu nặng chứa \sKDxwmot{}\% nước và \sKDxmhai{}\,kg/h pha nước, các chỉ tiêu đều đạt mà không cần đổi diện tích hay nhiệt độ môi chất. Tổng lượng lỏng vào \sKDxvao{}\,kg/h, thấp hơn phương án cơ sở, nên việc chọn diện tích ngưng tụ theo gỗ bulô thiên về an toàn. Riêng dầu nặng nhiều hơn mức \sKAxmmot{}\,kg/h của phương án cơ sở ở cùng điều kiện; lượng chứa 7 ngày khi đó là \sVdnD{}\,L, vẫn nằm trong dung tích 500\,L của T-101.
 
 Hàm lượng nước của dầu nặng nhạy với tải hơn. Nếu vẫn giữ dầu tải nhiệt ở 95\doC{}, khí ra E-101 nguội xuống \sKAbayTmot{}\doC{} ở tải 75\% và \sKAnamTmot{}\doC{} ở tải 50\%, làm dầu nặng chứa tới \sKAbaywmot{} và \sKAnamwmot{}\% nước, vượt giới hạn 10\%. Để giữ khí ra ở 115\doC{}, nhiệt độ dầu cần nâng lên \sTdbay{}\doC{} ở tải 75\% và \sTdnam{}\doC{} ở tải 50\%; khi đó hàm lượng nước còn khoảng \sTdbayw{}\%. Bộ điều khiển vì vậy điều chỉnh theo nhiệt độ khí ra E-101, không theo nhiệt độ dầu.
 

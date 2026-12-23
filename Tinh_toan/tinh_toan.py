@@ -391,15 +391,25 @@ KBS = {
     'B': (.20 * m_kho, m_am + .5 * .40 * m_kho, .5 * .40 * m_kho),
     'C': (.396 * m_bm, m_am + .10 * m_bm, (.299 - .10 - AM) * m_bm),
 }
+# D: viên nén mùn cưa thông, lò vít (Yang 2014): than 28,5; lỏng 54,3 (34,1% là pha hữu cơ chứa 15,4% nước); khí 17,7; ẩm 7%
+s_D, W_D = 28.5 + 54.3 + 17.7, .07
+l_D = 54.3 / s_D
+nuoc_D = l_D * (.341 * .154 + .659 * w_AP)      # nước trong pha nước lấy như phương án cơ sở
+YD = {'than': 28.5 / s_D / (1 - W_D), 'khi': 17.7 / s_D / (1 - W_D), 'npu': (nuoc_D - W_D) / (1 - W_D)}
+YD['hc'] = 1 - sum(YD.values())
+assert abs(YD['hc'] - (l_D - nuoc_D) / (1 - W_D)) < 1e-9
+KBS['D'] = (YD['khi'] * m_kho, m_am + YD['npu'] * m_kho, YD['hc'] * m_kho)
 rows = []
-for k, nm in (('A', 'A'), ('B', 'B'), ('C', 'C')):
+for k, nm in (('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D')):
     r = phuong_an(*KBS[k]); rows.append((k, 100, *r))
 for t in (.5, .75, 1.25):
     rows.append(('A', 100 * t, *phuong_an(*KBS['A'], tai=t)))
 for r in rows:
-    k = {'A': 'KA', 'B': 'KB', 'C': 'KC'}[r[0]] + {100: 'x', 50: 'nam', 75: 'bay', 125: 'muoi'}[int(r[1])]
+    k = {'A': 'KA', 'B': 'KB', 'C': 'KC', 'D': 'KD'}[r[0]] + {100: 'x', 50: 'nam', 75: 'bay', 125: 'muoi'}[int(r[1])]
     put(k + 'Tmot', r[2], 0); put(k + 'Thai', '$<$33' if r[3] < TW1 + .5 else vn(r[3], 0)); put(k + 'wmot', r[7], 1); put(k + 'mmot', r[4], 2); put(k + 'mhai', r[5], 2)
     put(k + 'vao', r[6], 2); put(k + 'eta', 100 * (r[4] + r[5]) / r[6], 1)
+put('VdnD', rows[3][4] * 24 * ngay / 1200 / .8 * 1000, 0)
+assert rows[3][0] == 'D' and rows[3][4] * 24 * ngay / 1200 / .8 < .5      # bồn T-101 500 L đủ cho trường hợp D
 # nâng nhiệt độ dầu để giữ khí ra E-101 ở 115 độC khi tải thấp
 for t, nm in ((.5, 'nam'), (.75, 'bay')):
     Td = brentq(lambda x: phuong_an(*KBS['A'], tai=t, T_DAU=x)[0] - 115., 95., 125., xtol=.1)
@@ -428,6 +438,8 @@ put('ngthan', m_than * 24, 0); put('ngkhi', m_khi * 24, 0); put('nglong', m_long
 put('Ythan', 100 * Y_than); put('Ykhi', 100 * Y_khi); put('Ynpu', 100 * Y_npu); put('Yhc', 100 * Y_hc)
 put('ybthan', y_than); put('ybpn', y_nuoc_pha); put('ybhc', y_huuco); put('ybkhi', y_khi); put('wAP', 100 * w_AP)
 put('tylelong', 100 * m_long / m_bm)
+for k in YD: put('YD' + k, 100 * YD[k])
+put('mDthan', YD['than'] * m_kho, 2)
 for i, nme in enumerate(['xCOhai', 'xCO', 'xCHbon', 'xChaiHbon', 'xChaiHsau', 'xCba', 'xHhai']): put(nme, 100 * xk[i])
 put('MWk', MWk * 1000); put('mtong', kg(F0), 2); put('ntong', F0.sum() / 1000, 3)
 put('Vvao', Vdot(F0, T_VAO + K0) * 3600); put('Vvaol', Vdot(F0, T_VAO + K0) * 1000); put('Vesp', V_esp * 3600); put('Vko', V_ko * 3600, 2); put('Vkol', V_ko * 1000, 2)
