@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{BẢNG SỐ LIỆU TÍNH TOÁN}
+
+Bảng~\ref{tab:doc-truc} và Bảng~\ref{tab:ngung-doan} trích kết quả của chương trình ở công suất định mức. Các ký hiệu theo Chương~\ref{chuong5} và Chương~\ref{chuong6}.
+
+\begin{table}[!htb]
+\centering
+\caption{Kết quả tính dọc trục lò R-101 ở công suất định mức}
+\label{tab:doc-truc}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$z$ (m) & $T_s$ (\doC{}) & $T_w$ (\doC{}) & $T_g$ (\doC{}) & Ẩm bay hơi (\%) & $X$ (\%) & $q'$ (kW/m) \\
+\midrule
+\nhapbang{Du_lieu/bang_lo.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Kết quả tính theo đường ngưng tụ trong hai bộ ngưng}
+\label{tab:ngung-doan}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Thiết bị & $T_G$ (\doC{}) & $T_w$ (\doC{}) & $T_m$ (\doC{}) & $Z$ & $U$ (W/(m\textsuperscript{2}\,K)) & $A$ tích lũy (m\textsuperscript{2}) \\
+\midrule
+\nhapbang{Du_lieu/bang_ngung.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

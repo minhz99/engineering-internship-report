@@ -1,0 +1,560 @@
+% !TeX root = ../main.tex
+
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{THIẾT KẾ HỆ THỐNG TÁCH CHẤT LỎNG}
+\label{chuong6}
+
+Hệ thống tách nhận \smtong{}\,kg/h hơi và khí từ lò, thu hồi chất lỏng ở hai mức nhiệt độ rồi trả khí không ngưng về buồng đốt. Chương này tính lần lượt các thiết bị theo chiều đi của khí.
+
+\section{Tính chất của pha khí}
+
+Khối lượng riêng và lưu lượng thể tích của pha khí tính theo khí lý tưởng:
+\begin{equation}
+\rho_G = \frac{P\,\bar M}{RT}, \qquad \dot V_G = \frac{\dot n\,R\,T}{P}
+\label{eq:rho-G}
+\end{equation}
+Nhiệt dung riêng lấy theo tổng các cấu tử. Độ nhớt và hệ số dẫn nhiệt của hỗn hợp được tính gần đúng bằng quan hệ lũy thừa theo nhiệt độ:
+\begin{equation}
+\mu_G = \mu_0\left(\frac{T}{298}\right)^{0,72}, \qquad \lambda_G = \lambda_0\left(\frac{T}{298}\right)^{0,95}
+\label{eq:mu-G}
+\end{equation}
+với $\mu_0=1{,}44\times10^{-5}$\,Pa\,s và $\lambda_0=0{,}0215$\,W/(m\,K).
+
+\section{Đường ống nóng và xyclon X-101}
+
+\subsection{Đường ống nóng}
+
+Ống nối lò với xyclon và E-101 là ống DN50, đường kính trong 54,5\,mm, vận tốc khí \svnong{}\,m/s. Mất nhiệt của đoạn ống dài $L_o=3$\,m, với khí ở $T_G=470$\doC{} và môi trường $T_{mt}=30$\doC{}:
+\begin{equation}
+\dot Q_{tt} = \frac{T_G-T_{mt}}{\dfrac{\ln(r_2/r_1)}{2\pi\lambda_{cn}L_o}+\dfrac{1}{2\pi r_2L_o h_{ng}}} = \sqong{}\ \text{W}
+\label{eq:Q-ong}
+\end{equation}
+khi bọc 80\,mm bông khoáng, $\lambda_{cn}=0{,}065$\,W/(m\,K). Nhiệt độ khí giảm theo
+\begin{equation}
+\Delta T_G = (T_G-T_{mt})\left[1-\exp\left(-\frac{\dot Q_{tt}}{(T_G-T_{mt})\,\dot m c_p}\right)\right] = \sdTong{}\ \text{K}
+\label{eq:dT-ong}
+\end{equation}
+Mức giảm này quá lớn: lưu lượng khí nhỏ nên nhiệt mất ra dù chỉ vài trăm watt vẫn làm khí nguội nhanh. Khí có thể xuống dưới 450\doC{} và nhựa bám trong ống. Đường ống nóng và xyclon vì vậy phải có dây gia nhiệt điện công suất 0,8\,kW, tức gấp đôi mức mất nhiệt, điều khiển theo nhiệt độ vách. Chiều dài ống cần rút ngắn tối đa khi bố trí mặt bằng.
+
+\subsection{Xyclon}
+
+Xyclon kiểu Stairmand hiệu suất cao~\cite{Stairmand1951} có các kích thước tỷ lệ với đường kính thân $D_x$ (Hình~\ref{fig:xyclon}). Với $D_x=\sDxy{}$\,mm và lưu lượng \sVxy{}\,L/s ở 470\doC{}, vận tốc vào:
+\begin{equation}
+v_i = \frac{\dot V_G}{a\,b} = \frac{\sVxy{}\times10^{-3}}{0{,}0325\times0{,}0130} = \svxy{}\ \text{m/s}
+\label{eq:vi}
+\end{equation}
+Đường kính hạt tách được 50\% theo Lapple và hiệu suất theo cỡ hạt~\cite{Perry2019}:
+\begin{align}
+d_{50} &= \sqrt{\frac{9\,\mu_G\,b}{2\pi N_e v_i(\rho_p-\rho_G)}} = \sdnam{}\ \mu\text{m} \label{eq:d50}\\
+\eta_j &= \frac{1}{1+(d_{50}/d_j)^2} \label{eq:eta-xy}
+\end{align}
+với số vòng xoáy hữu hiệu $N_e=6$ và $\rho_p=1.200$\,kg/m\textsuperscript{3}. Trở lực với $\xi=6{,}4$ của kiểu Stairmand:
+\begin{equation}
+\Delta p_x = \xi\,\frac{\rho_G v_i^2}{2} = \sdpxy{}\ \text{Pa}
+\label{eq:dp-xy}
+\end{equation}
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}{0.46\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, scale=1.45]
+% don vi: 1 = D
+\draw[very thick, fill=black!5] (0,0)--(0,-1.5)--(0.3125,-4)--(0.6875,-4)--(1,-1.5)--(1,0)--cycle;
+\draw[very thick, fill=white] (0.25,0.45)--(0.25,-0.5)--(0.75,-0.5)--(0.75,0.45);
+\draw[thick] (0,0)--(0.25,0) (0.75,0)--(1,0);
+\draw[thick, fill=mcam!15] (-0.6,0)--(0,0)--(0,-0.5)--(-0.6,-0.5)--cycle; \draw[dkhi] (-0.55,-0.25)--(0.1,-0.25);
+\draw[dkhi] (0.5,-0.2)--(0.5,0.85); \draw[dran] (0.5,-4.05)--(0.5,-4.5) node[below]{bụi than};
+\draw[mdo, thin, -{Stealth}] (0.12,-0.6) .. controls (0.5,-0.8) .. (0.88,-0.7); \draw[mdo, thin, -{Stealth}] (0.9,-1.1) .. controls (0.5,-1.3) .. (0.12,-1.2); \draw[mdo, thin, -{Stealth}] (0.15,-1.7) .. controls (0.5,-1.9) .. (0.8,-1.8);
+\draw[kt] (-0.75,0)--(-0.75,-0.5) node[midway, left]{$a=$ \saxy{}};
+\draw[kt] (0,1.15)--(1,1.15) node[midway, above]{$D_x=$ \sDxy{}}; \draw[chi] (0,0)--(0,1.2) (1,0)--(1,1.2);
+\draw[kt] (1.25,0)--(1.25,-1.5) node[midway, right]{$h=$ \shxy{}}; \draw[chi] (1,-1.5)--(1.3,-1.5);
+\draw[kt] (2.55,0)--(2.55,-4) node[midway, right]{$H=$ \sHxy{}}; \draw[chi] (1,0)--(2.6,0) (0.7,-4)--(2.6,-4);
+\draw[kt] (0.3125,-4.15)--(0.6875,-4.15); \node[right] at (0.72,-4.2) {$B=$ \sBxy{}};
+\draw[chi] (0.7,0.3)--(1.35,0.45) node[right]{$D_e=$ \sDexy{}};
+\end{tikzpicture}}
+\caption{Kích thước (mm); $b=\sbxy{}$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.52\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, height=6.6cm, xlabel={Cỡ hạt ($\mu$m)}, ylabel={Hiệu suất tách (\%)}, xmin=0, xmax=15, ymin=0, ymax=100]
+\addplot[mxanh] table[x=d,y=eta]{Du_lieu/xyclon.dat};
+\addplot[black!60, dashed, thin] coordinates {(\giatridnam,0) (\giatridnam,50) (0,50)};
+\node[font=\scriptsize, anchor=west] at (axis cs:2.7,20) {$d_{50}=$ \sdnam{}\,$\mu$m};
+\end{axis}
+\end{tikzpicture}
+\caption{Hiệu suất theo cỡ hạt}
+\end{subfigure}
+\caption{Xyclon nóng X-101}
+\label{fig:xyclon}
+\end{figure}
+
+Hạt than 5\,µm được giữ lại \setanam{}\%, hạt 10\,µm là \setamuoi{}\%. Xyclon nhỏ rất nhạy với tắc cửa xả, nên phía dưới có hộp bụi kín được gia nhiệt và cửa thông rửa. Khi tải giảm còn 50\%, vận tốc vào giảm một nửa và $d_{50}$ tăng $\sqrt{2}$ lần.
+
+\section{Bộ ngưng cấp 1, E-101}
+
+\subsection{Chọn kiểu và bố trí dòng}
+
+E-101 là thiết bị ống chùm đặt đứng, hơi đi từ trên xuống trong ống, dầu tải nhiệt đi ngược chiều ngoài ống. Dầu nặng ngưng thành màng chảy cùng chiều hơi nên được dòng khí hỗ trợ và hơi nóng phía trên giữ cho màng loãng. Hơi đi trong ống thẳng để thông rửa cơ khí bằng chổi. Kết cấu được thể hiện ở Hình~\ref{fig:e101}.
+
+\begin{figure}[!htb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+% than nam doc
+\draw[very thick, fill=mdo!6] (0,0) rectangle (3,6);
+\foreach \x in {0.45,0.97,1.5,2.03,2.55} {\draw[thick, fill=mcam!18] (\x-0.13,-0.12) rectangle (\x+0.13,6.12);}
+\foreach \y/\s in {1.2/0,2.4/1,3.6/0,4.8/1} {\ifnum\s=0 \draw[line width=1.4pt] (0,\y)--(2.3,\y);\else \draw[line width=1.4pt] (0.7,\y)--(3,\y);\fi}
+\draw[thick, fill=black!30] (-0.4,6) rectangle (3.4,6.16); \draw[thick, fill=black!30] (-0.4,-0.16) rectangle (3.4,0);
+\draw[thick, fill=black!15] (-0.4,6.16) rectangle (3.4,6.32); \draw[thick, fill=black!15] (-0.4,-0.32) rectangle (3.4,-0.16);
+\draw[very thick, fill=mcam!8] (0,6.32)--(0,7.0)--(3,7.0)--(3,6.32); \draw[thick, fill=black!30] (-0.25,7.0) rectangle (3.25,7.14);
+\draw[very thick, fill=mnau!10] (0,-0.32)--(0,-1.1)--(1.2,-2.0)--(1.8,-2.0)--(3,-1.1)--(3,-0.32);
+\fill[mnau!70] (0.93,-1.8)--(1.2,-2.0)--(1.8,-2.0)--(2.07,-1.8)--cycle;
+% cua hoi
+\draw[thick, fill=white] (-0.9,6.5) rectangle (0,6.85); \draw[dkhi] (-2.0,6.67)--(-0.2,6.67); \node[left, align=right] at (-2.0,6.67) {Hơi 450\,$^\circ$C};
+\draw[thick, fill=white] (3,-0.85) rectangle (3.9,-0.5); \draw[dkhi] (3.1,-0.67)--(5.0,-0.67) node[right]{Khí 120\,$^\circ$C tới B-101};
+\draw[dlong] (1.5,-2.0)--(1.5,-2.9) node[below]{Dầu nặng \smmot{}\,kg/h tới T-101};
+% dau tai nhiet
+\draw[thick, fill=white] (3,0.35) rectangle (3.7,0.7); \draw[dnuoc] (5.0,0.52)--(3.2,0.52); \node[right] at (5.0,0.52) {Dầu tải nhiệt 92,5\,$^\circ$C};
+\draw[thick, fill=white] (3,5.3) rectangle (3.7,5.65); \draw[dnuoc] (3.2,5.47)--(5.0,5.47); \node[right] at (5.0,5.47) {Dầu tải nhiệt 97,5\,$^\circ$C};
+\draw[kt] (-1.0,0)--(-1.0,6) node[midway, left]{$L=1500$}; \draw[chi] (-0.4,0)--(-1.1,0) (-0.4,6)--(-1.1,6);
+\node[right] at (3.4,7.07) {Nắp tháo được để thông ống}; 
+\draw[chi] (2.9,3.0)--(3.9,3.0) node[right, align=left]{9 vách ngăn, bước 150\\(vẽ rút gọn)}; 
+% mat cat
+\begin{scope}[shift={(10.6,3.2)}, scale=0.0135]
+\draw[very thick, fill=mdo!6] (0,0) circle (136.5); \draw[thick] (0,0) circle (132.5);
+\foreach \q in {-2,...,2} \foreach \r in {-2,...,2} {\pgfmathtruncatemacro{\t}{abs(\q+\r)} \ifnum\t<3 \draw[thick, fill=mcam!18] ({48*(\q+\r/2)},{48*0.8660*\r}) circle (19);\fi}
+\draw[kt] (-136.5,-165)--(136.5,-165) node[midway, below]{Ø273$\times$4}; \draw[chi] (-136.5,0)--(-136.5,-170) (136.5,0)--(136.5,-170);
+\node[above, align=center] at (0,145) {19 ống Ø38$\times$2\\bước 48, tam giác đều};
+\end{scope}
+\end{tikzpicture}}
+\caption{Kết cấu bộ ngưng cấp 1, E-101 (kích thước mm)}
+\label{fig:e101}
+\end{figure}
+
+\subsection{Phương pháp tính bộ ngưng có khí không ngưng}
+
+Khi hơi ngưng tụ lẫn nhiều khí không ngưng, nhiệt trở chính nằm ở màng khí (Hình~\ref{fig:mang-khi}). Báo cáo dùng phương pháp Silver~\cite{Silver1947}, được Bell và Ghaly phát triển cho hỗn hợp nhiều cấu tử~\cite{BellGhaly1973}. Hệ số truyền nhiệt tại mỗi điểm, quy về mặt trong ống:
+\begin{equation}
+\frac{1}{U} = \frac{Z}{h_G} + \frac{1}{h_m} + R_{f,G} + \frac{d_i\ln(d_o/d_i)}{2\lambda_t} + \left(R_{f,m}+\frac{1}{h_o}\right)\frac{d_i}{d_o}
+\label{eq:silver}
+\end{equation}
+trong đó $Z$ là tỷ số giữa nhiệt hiện của pha khí và tổng nhiệt trao đổi trong cùng một bước:
+\begin{equation}
+Z = \frac{\mathrm{d}\dot Q_G}{\mathrm{d}\dot Q} = \dot m_G c_{p,G}\frac{\mathrm{d}T_G}{\mathrm{d}\dot Q}
+\label{eq:Z}
+\end{equation}
+Khi chỉ làm nguội khí, $Z\to1$ và $U$ gần bằng $h_G$. Khi ngưng nhiều, $Z$ nhỏ và $U$ tăng mạnh. Diện tích được tích phân theo đường ngưng tụ của Chương~\ref{chuong4}, chia thành 60 đoạn:
+\begin{equation}
+A = \int_0^{\dot Q}\frac{\mathrm{d}\dot Q}{U\,(T_G-T_m)}
+\label{eq:A-int}
+\end{equation}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\fill[mdo!10] (0,0) rectangle (6,3.8); \fill[mnau!45] (6,0) rectangle (6.7,3.8); \fill[black!30] (6.7,0) rectangle (7.4,3.8); \fill[mla!15] (7.4,0) rectangle (11.6,3.8);
+\foreach \x in {6,6.7,7.4} \draw[thick] (\x,0)--(\x,3.8);
+\draw[mdo, very thick] (0,3.3)--(3.8,3.25) .. controls (5.0,3.2) and (5.5,2.5) .. (6,2.0)--(6.7,1.8)--(7.4,1.7) .. controls (7.9,1.3) and (8.2,1.15) .. (9,1.1)--(11.6,1.1);
+\draw[mxanh, very thick, dashed] (0,2.4)--(3.8,2.35) .. controls (5.0,2.3) and (5.5,1.6) .. (6,1.1);
+\node[mdo, above] at (0.6,3.28) {$T_G$}; \node[mxanh, below] at (1.7,2.35) {$y$ (hơi ngưng được)}; \node[mdo, above] at (10.8,1.1) {$T_m$};
+\node at (1.0,0.35) {Khí, hơi}; \node[rotate=90, font=\scriptsize] at (6.35,0.75) {màng lỏng}; \node[rotate=90, font=\scriptsize] at (7.05,0.75) {vách ống}; \node at (9.6,0.35) {Môi chất làm mát};
+\draw[-{Stealth}, thick, mcam] (2.6,1.15)--(5.7,1.15) node[midway, below, black, font=\scriptsize]{nhiệt hiện, khuếch tán hơi};
+\end{tikzpicture}
+\caption{Phân bố nhiệt độ và nồng độ gần vách ngưng khi có khí không ngưng}
+\label{fig:mang-khi}
+\end{figure}
+
+\subsection{Hệ số tỏa nhiệt trong ống}
+
+Vận tốc khí trung bình trong ống là \svmot{}\,m/s, $Re=\sRemot{}$, chảy tầng. Số Nusselt theo Hausen~\cite{Incropera2007}:
+\begin{equation}
+Nu = 3{,}66 + \frac{0{,}0668\,Gz}{1+0{,}04\,Gz^{2/3}}, \qquad Gz = Re\,Pr\,\frac{d_i}{L}
+\label{eq:hausen}
+\end{equation}
+cho $h_G=\shgmot{}$\wmk{}. Đây là giá trị rất thấp và quyết định kích thước E-101. Bức xạ của \ce{CO2} và hơi nước trong ống nhỏ không được tính, thiên về an toàn.
+
+\subsection{Hệ số tỏa nhiệt phía dầu}
+
+Lưu lượng dầu tải nhiệt để độ chênh vào -- ra là 5\,K:
+\begin{equation}
+\dot m_{d} = \frac{\dot Q_1}{c_{d}\,\Delta T_d} = \frac{\sQmot{}\times3600}{2{,}1\times5} = \smdau{}\ \text{kg/h}
+\label{eq:m-dau}
+\end{equation}
+Phía vỏ tính theo Kern~\cite{Kern1950}:
+\begin{equation}
+D_{td} = \frac{3{,}464\,P_t^2}{\pi d_o}-d_o,\qquad \frac{h_oD_{td}}{\lambda} = 0{,}36\,Re^{0,55}Pr^{1/3}
+\label{eq:kern}
+\end{equation}
+Với $Re=\sRedau{}$, $h_o=\shdau{}$\wmk{}, lớn hơn $h_G$ hơn hai mươi lần. Tăng lưu lượng dầu vì vậy hầu như không làm tăng $U$.
+
+\subsection{Kết quả}
+
+Nhiệt trở bám bẩn phía hơi được chọn cao, $R_{f,G}=2\times10^{-3}$\,m\textsuperscript{2}K/W, vì hắc ín. Kết quả: $\dot Q_1=\sQmot{}$\,kW, $U$ trung bình \sUmot{}\wmk{}, diện tích cần \sAmot{}\mvuong{}. Chọn 19 ống Ø38$\times$2 dài 1,5\,m:
+\begin{equation}
+A_1 = n\,\pi d_i L = 19\times\pi\times0{,}034\times1{,}5 = \sAmotc{}\ \text{m}^2
+\label{eq:A1}
+\end{equation}
+dư \sdumot{}\%.
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, xlabel={Diện tích tích lũy (m$^2$)}, ylabel={Nhiệt độ (\,$^\circ$C)}, xmin=0, xmax=2.8, ymin=0, ymax=460, legend pos=north east, legend style={font=\scriptsize}]
+\addplot[mdo] table[x=A,y=T]{Du_lieu/cap1.dat}; \addplot[black!70] table[x=A,y=Tw]{Du_lieu/cap1.dat}; \addplot[mla, dashed] table[x=A,y=Tm]{Du_lieu/cap1.dat};
+\legend{Hơi -- khí, Mặt trong vách, Dầu tải nhiệt}
+\end{axis}
+\end{tikzpicture}
+\caption{E-101}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, xlabel={Diện tích tích lũy (m$^2$)}, ylabel={Nhiệt độ (\,$^\circ$C)}, xmin=0, xmax=1, ymin=20, ymax=130, legend pos=north east, legend style={font=\scriptsize}]
+\addplot[mdo] table[x=A,y=T]{Du_lieu/cap2.dat}; \addplot[black!70] table[x=A,y=Tw]{Du_lieu/cap2.dat}; \addplot[mxanh, dashed] table[x=A,y=Tm]{Du_lieu/cap2.dat};
+\legend{Hơi -- khí, Mặt trong vách, Nước}
+\end{axis}
+\end{tikzpicture}
+\caption{E-102}
+\end{subfigure}
+\caption{Phân bố nhiệt độ theo diện tích trong hai bộ ngưng}
+\label{fig:T-A}
+\end{figure}
+
+Theo Hình~\ref{fig:T-A}, nhiệt độ mặt trong vách của E-101 nằm trong khoảng \sTwmin{}--\sTwmax{}\doC{}, luôn cao hơn điểm sương \sTdnuoc{}\doC{} của nước. Vì vậy không có pha nước riêng ngưng trên vách. Nước vẫn hòa tan một phần vào màng dầu: hàm lượng \swmot{}\% ở Chương~\ref{chuong4} ứng với cân bằng tại nhiệt độ khí ra 120\doC{}, còn màng dầu nguội hơn khí nên trị số thực có thể cao hơn. Đây là lý do nhiệt độ khí ra được dùng làm đại lượng điều khiển. Số liệu theo từng đoạn được cho ở Bảng~\ref{tab:ngung-doan}, Phụ lục~B.
+
+Ống 316L ở nhiệt độ trung bình \sTong{}\doC{} và vỏ thép cacbon ở 95\doC{} giãn nở khác nhau. So với lúc lắp ở 20\doC{}:
+\begin{equation}
+\begin{aligned}
+\Delta l &= \left[\alpha_{o}(\bar T_o-20)-\alpha_v(T_v-20)\right]L \\
+&= \left[16{,}5\,(\sTong{}-20)-12\,(95-20)\right]\times10^{-6}\times1500 = \sgian{}\ \text{mm}
+\end{aligned}
+\label{eq:gian-e101}
+\end{equation}
+Với hai mặt sàng cố định, độ chênh này gây ứng suất nén dọc ống khoảng
+\begin{equation}
+\sigma_o = E\,\frac{\Delta l}{L}\cdot\frac{F_v}{F_v+F_o} \approx \ssnhiet{}\ \text{MPa}
+\label{eq:ung-suat-nhiet}
+\end{equation}
+trong đó $F_v$, $F_o$ là tiết diện kim loại của vỏ và của 19 ống. Giá trị này thấp hơn ứng suất cho phép 115\,MPa nên không cần khớp giãn nở. Chiều dày vỏ tối thiểu theo áp suất tính toán phía dầu 0,3\,MPa:
+\begin{equation}
+s = \frac{P\,D}{2[\sigma]\varphi_h-P} = \frac{0{,}3\times273}{2\times115\times0{,}7-0{,}3} = \ssmot{}\ \text{mm}
+\label{eq:s-vo}
+\end{equation}
+Chiều dày 4\,mm được chọn theo điều kiện gia công, hàn mặt sàng và ăn mòn.
+
+\section{Bộ ngưng cấp 2, E-102}
+
+E-102 cùng kiểu ống chùm đứng, dùng nước tháp giải nhiệt 32/37\doC{} đi ngược chiều. Lưu lượng nước:
+\begin{equation}
+\dot m_{n} = \frac{\dot Q_2}{c_{n}\,\Delta T_{n}} = \frac{\sQhai{}\times3600}{4{,}18\times5} = \smw{}\ \text{kg/h}
+\label{eq:m-nuoc}
+\end{equation}
+Trong ống, $Re=\sRehai{}$ và $h_G=\shghai{}$\wmk{}. Phía nước, $Re=\sRenuoc{}$ và $h_o=\shnuoc{}$\wmk{}. Khác với cấp 1, phần lớn tải nhiệt là ẩn nhiệt nên $Z$ nhỏ và $U$ tăng nhanh khi nước bắt đầu ngưng (Hình~\ref{fig:UZ}). Giá trị $U$ lớn nhất đạt \sUhaimax{}\wmk{}, trung bình \sUhai{}\wmk{}.
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, xlabel={Nhiệt độ khí (\,$^\circ$C)}, ylabel={$U$ (W/(m$^2$\,K))}, x dir=reverse, xmin=40, xmax=120, ymin=0, ymax=140]
+\addplot[mxanh] table[x=T,y=U]{Du_lieu/cap2.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Hệ số truyền nhiệt}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, xlabel={Nhiệt độ khí (\,$^\circ$C)}, ylabel={Tỷ số $Z$}, x dir=reverse, xmin=40, xmax=120, ymin=0, ymax=1.1]
+\addplot[mdo] table[x=T,y=Z]{Du_lieu/cap2.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Tỷ số nhiệt hiện của pha khí}
+\end{subfigure}
+\caption{Biến thiên của $U$ và $Z$ trong bộ ngưng cấp 2}
+\label{fig:UZ}
+\end{figure}
+
+Diện tích cần \sAhai{}\mvuong{}. Chọn 19 ống Ø25$\times$2 dài 1,2\,m trong vỏ Ø168,3$\times$3,4:
+\begin{equation}
+A_2 = 19\times\pi\times0{,}021\times1{,}2 = \sAhaic{}\ \text{m}^2
+\label{eq:A2}
+\end{equation}
+dư \sduhai{}\%. Mức dư lớn được giữ để bù sai số của phương pháp ở vùng nồng độ khí không ngưng cao và để đáp ứng tải 125\%. Thông số của hai bộ ngưng được đối chiếu ở Bảng~\ref{tab:bo-ngung}; phiếu thông số của E-101 ở Bảng~\ref{tab:phieu-e101}, Phụ lục~C.
+
+\begin{table}[!htb]
+\centering
+\caption{Thông số của hai bộ ngưng}
+\label{tab:bo-ngung}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Thông số} & \textbf{Đơn vị} & \textbf{E-101} & \textbf{E-102} \\
+\midrule
+Tải nhiệt & kW & \sQmot{} & \sQhai{} \\
+Hơi -- khí, vào / ra & \doC{} & 450 / 120 & 120 / 40 \\
+Môi chất, vào / ra & \doC{} & 92,5 / 97,5 (dầu) & 32 / 37 (nước) \\
+Lưu lượng môi chất & kg/h & \smdau{} & \smw{} \\
+$h_G$ / $h_o$ & W/(m\textsuperscript{2}\,K) & \shgmot{} / \shdau{} & \shghai{} / \shnuoc{} \\
+$U$ trung bình & W/(m\textsuperscript{2}\,K) & \sUmot{} & \sUhai{} \\
+Diện tích cần / chọn & m\textsuperscript{2} & \sAmot{} / \sAmotc{} & \sAhai{} / \sAhaic{} \\
+Ống & mm & 19 $\times$ Ø38$\times$2, 1500 & 19 $\times$ Ø25$\times$2, 1200 \\
+Vỏ & mm & Ø273$\times$4 & Ø168,3$\times$3,4 \\
+Khối lượng ước tính & kg & \sklmot{} & \sklhai{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Thiết bị lọc tĩnh điện B-101}
+
+\subsection{Lựa chọn và kích thước}
+
+Sol khí nhựa có cỡ hạt nhỏ, xyclon và lưới tách không giữ được. Bedmutha và cộng sự đã thử nghiệm thiết bị khử sương tĩnh điện một và hai bậc cho hơi nhiệt phân sinh khối~\cite{Bedmutha2009}. B-101 là loại một ống đứng, cực thu là ống Ø108$\times$2, cực phóng là dây 316L đường kính 1\,mm căng bằng quả nặng (Hình~\ref{fig:esp}). ESP giữ ở 120\doC{} để dầu chảy được trên vách.
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}{0.44\textwidth}\centering
+\begin{tikzpicture}[font=\scriptsize]
+\draw[very thick, fill=yellow!10] (0,0) rectangle (1.3,4.8);
+\draw[thick, dashed] (-0.3,0.3) rectangle (1.6,4.5);
+\draw[mdo, thick] (0.65,5.9)--(0.65,0.35); \fill[black!60] (0.55,0.1) rectangle (0.75,0.4);
+\draw[thick, fill=white] (0.4,4.8) rectangle (0.9,5.5); \foreach \y in {4.95,5.1,5.25,5.4} \draw (0.32,\y)--(0.98,\y);
+\draw[thick, fill=mdo!15] (-1.7,5.6) rectangle (-0.5,6.2); \node at (-1.1,5.9) {15\,kV}; \draw[mdo, thick] (-0.5,5.9)--(0.65,5.9);
+\draw[dnuoc] (2.1,5.2)--(0.95,5.2) node[pos=0, right]{\ce{N2} thổi sứ};
+\draw[thick, fill=white] (-0.9,0.45) rectangle (0,0.75); \draw[dkhi] (-1.7,0.6)--(-0.1,0.6) node[pos=0, above]{khí vào};
+\draw[thick, fill=white] (1.3,4.05) rectangle (2.2,4.35); \draw[dkhi] (1.4,4.2)--(2.8,4.2) node[above]{khí ra};
+\foreach \y in {1.4,2.2,3.0,3.8} {\draw[-{Stealth[length=1.3mm]}, mxanh] (0.75,\y)--(1.2,\y); \draw[-{Stealth[length=1.3mm]}, mxanh] (0.55,\y)--(0.1,\y);}
+\draw[very thick] (0,0)--(0.45,-0.5)--(0.85,-0.5)--(1.3,0); \draw[dlong] (0.65,-0.5)--(0.65,-1.2) node[below]{dầu nặng tới T-101};
+\draw[thick] (0.2,0)--(-1.1,-0.35) node[left]{nối đất}; 
+\draw[chi] (1.6,2.6)--(2.2,2.6) node[right, align=left]{áo giữ\\nhiệt\\120\,$^\circ$C};
+\draw[kt] (-0.65,1.0)--(-0.65,4.5) node[midway, left]{1000};
+\end{tikzpicture}
+\caption{Kết cấu}
+\end{subfigure}\hfill
+\begin{subfigure}{0.54\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, height=6.4cm, xlabel={Vận tốc di chuyển $w_e$ (cm/s)}, ylabel={Hiệu suất (\%)}, xmin=0, xmax=8, ymin=0, ymax=105, legend pos=south east, legend style={font=\scriptsize}]
+\addplot[mdo, domain=0:8, samples=60] {100*(1-exp(-x/100*\giatriAesp/(\giatriVesp*0.5)))};
+\addplot[mxanh, domain=0:8, samples=60] {100*(1-exp(-x/100*\giatriAesp/\giatriVesp))};
+\addplot[mla, domain=0:8, samples=60] {100*(1-exp(-x/100*\giatriAesp/(\giatriVesp*1.25)))};
+\legend{Tải 50\%, Tải 100\%, Tải 125\%}
+\end{axis}
+\end{tikzpicture}
+\caption{Hiệu suất theo Deutsch -- Anderson}
+\end{subfigure}
+\caption{Thiết bị lọc tĩnh điện B-101}
+\label{fig:esp}
+\end{figure}
+
+\subsection{Điện áp và hiệu suất}
+
+Cường độ trường bắt đầu phóng điện vầng quang trên dây tính theo công thức Peek, điện áp tương ứng cho cấu hình dây -- ống~\cite{White1963}:
+\begin{align}
+E_c &= 3{,}1\times10^6\,m\,\delta\left(1+\frac{0{,}0308}{\sqrt{\delta\,r_d}}\right) = \sEc{}\ \text{MV/m} \label{eq:peek}\\
+V_c &= r_d\,E_c\ln\frac{r_o}{r_d} = \sVc{}\ \text{kV} \label{eq:Vc}
+\end{align}
+với $r_d=0{,}5$\,mm, $r_o=52$\,mm, hệ số nhám $m=0{,}82$ và $\delta=298/393$. Điện áp làm việc chọn 15\,kV một chiều cực âm, nguồn điều chỉnh 0--20\,kV. Mati và cộng sự dùng 10\,kV cho ống 62\,mm~\cite{Mati2021}, cùng bậc với kết quả này.
+
+Hiệu suất theo Deutsch -- Anderson:
+\begin{equation}
+\eta = 1-\exp\left(-\frac{w_eA_e}{\dot V_G}\right) = 1-\exp\left(-0{,}05\times\sSCA{}\right) = \setaesp{}\%
+\label{eq:deutsch}
+\end{equation}
+với $A_e=\sAesp{}$\mvuong{}, diện tích riêng $A_e/\dot V_G=\sSCA{}$\,s/m và $w_e=5$\,cm/s. Nếu $w_e$ chỉ đạt 2\,cm/s, hiệu suất còn \setaespt{}\%. Vận tốc khí \svesp{}\,m/s, đủ thấp để không cuốn lại màng dầu; thời gian lưu \stesp{}\,s. Phiếu thông số ở Bảng~\ref{tab:phieu-esp}, Phụ lục~C.
+
+\subsection{Điều kiện an toàn điện}
+
+Phóng điện trong khí cháy chỉ an toàn khi không có oxy. Nguồn cao áp chỉ được đóng khi đầu đo oxy báo dưới 2\% thể tích và áp suất nằm trong dải cho phép. Khi oxy vượt 2\%, nguồn bị ngắt tự động kèm báo động; khi vượt 4\%, hệ thống dừng cấp liệu, thổi \ce{N2} và chuyển khí ra đuốc (Bảng~\ref{tab:khoa}).
+
+\section{Bình tách giọt V-101 và bít thủy lực V-102}
+
+\subsection{Bình tách giọt}
+
+Vận tốc khí cho phép theo Souders và Brown~\cite{SoudersBrown1934}, với hệ số chọn thận trọng $K_s=0{,}0535$\,m/s như bình không có lưới, dù V-101 có lưới tách:
+\begin{equation}
+v_{max} = K_s\sqrt{\frac{\rho_L-\rho_G}{\rho_G}} = 0{,}0535\sqrt{\frac{1.000-\srhoG{}}{\srhoG{}}} = \svko{}\ \text{m/s}
+\label{eq:souders}
+\end{equation}
+Đường kính tối thiểu chỉ \sDkomin{}\,mm. Chọn bình DN200 cao 700\,mm vì cần chỗ cho cửa vào, phao mức và lượng lỏng dự trữ (Hình~\ref{fig:v101}). Vận tốc khí thực \svkot{}\,m/s, thấp hơn giới hạn rất nhiều.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+% V-101
+\draw[very thick, fill=mxanh!4] (0,0) .. controls (0,-0.45) and (1.8,-0.45) .. (1.8,0)--(1.8,4) .. controls (1.8,4.45) and (0,4.45) .. (0,4)--cycle;
+\begin{scope}\clip (0,0) .. controls (0,-0.45) and (1.8,-0.45) .. (1.8,0)--(1.8,0.9)--(0,0.9)--cycle; \fill[cyan!35] (0,-0.5) rectangle (1.8,0.9);\end{scope} \draw (0,0.9)--(1.8,0.9);
+\draw[dkhi] (-1.6,2.4)--(0,2.4) node[pos=0, left]{từ E-102}; \draw[thick] (0,2.55)--(0.7,2.35)--(0.7,1.9);
+\draw[dkhi] (0.9,4.34)--(0.9,5.3) node[above]{tới K-101}; \draw[dlong] (0.9,-0.34)--(0.9,-1.2) node[below]{pha nước tới T-102};
+\draw[pattern=crosshatch, pattern color=black!50] (0.05,3.3) rectangle (1.75,3.6); \draw[chi] (1.75,3.45)--(2.3,3.45) node[right]{lưới tách};
+\draw[chi] (1.8,0.9)--(2.3,0.9) node[right]{LT, LSHH}; \node at (0.9,-2.2) {(a) V-101, Ø200$\times$700};
+% V-102
+\begin{scope}[shift={(7.2,0)}]
+\draw[very thick, fill=mxanh!4] (0,0) rectangle (2.6,3.6); \fill[cyan!35] (0.03,0.03) rectangle (2.57,1.9); \draw (0,1.9)--(2.6,1.9);
+\draw[thick, fill=white] (0.75,4.4)--(0.75,1.4)--(1.05,1.4)--(1.05,4.4); \draw[dkhi] (0.9,5.3)--(0.9,3.0) node[pos=0, above, xshift=-5mm]{từ K-101};
+\foreach \p in {(0.7,1.55),(1.15,1.6),(1.3,1.75),(0.55,1.72)} \draw[thin, fill=white] \p circle (0.06);
+\draw[dkhi] (2.0,3.6)--(2.0,5.3) node[above, xshift=5mm]{tới H-101};
+\draw[kt] (1.55,1.4)--(1.55,1.9); \node[right] at (1.55,1.65) {50}; \draw[chi] (1.05,1.4)--(1.6,1.4);
+\draw[thick] (2.6,1.9)--(3.1,1.9)--(3.1,0.9); \draw[dnuoc] (3.1,1.2)--(3.1,0.4) node[right, align=left, black]{chảy\\tràn}; \draw[dnuoc] (-0.9,2.6)--(0.1,2.6) node[pos=0, left, black]{nước bù};
+\node at (1.3,-2.2) {(b) V-102, ống ngập 50\,mm};
+\end{scope}
+\end{tikzpicture}
+\caption{Bình tách giọt và bít thủy lực}
+\label{fig:v101}
+\end{figure}
+
+\subsection{Bít thủy lực}
+
+Bít thủy lực ngăn lửa từ buồng đốt cháy ngược về hệ thống. Ống khí ngập $h_n=50$\,mm:
+\begin{equation}
+\Delta p_{b} = \rho_n\,g\,h_n = 1.000\times9{,}81\times0{,}05 \approx 500\ \text{Pa}
+\label{eq:bit}
+\end{equation}
+Trước vòi đốt có thêm bộ chặn lửa kiểu lưới. Mức nước V-102 được duy trì bằng nước bù chảy tràn liên tục, có đầu đo mức thấp.
+
+\section{Trở lực toàn tuyến và quạt K-101}
+
+Trở lực ma sát và cục bộ của từng đoạn, kết quả ở Hình~\ref{fig:dp}:
+\begin{equation}
+\Delta p_i = \left(\lambda_f\frac{L_i}{d_i}+\sum\xi\right)\frac{\rho_Gv_i^2}{2}, \qquad \lambda_f = \frac{64}{Re}\ (Re<2.300)
+\label{eq:dp}
+\end{equation}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, ybar, height=5.6cm, bar width=17pt, ymode=log, ymin=0.1, ymax=10000, minor tick num=0, log origin=infty, xticklabel style={text height=1.7ex, text depth=0.5ex}, ylabel={Trở lực (Pa)}, symbolic x coords={Ống,X-101,E-101,B-101,E-102,V-101,V-102,Vòi đốt}, xtick=data, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize}, log ticks with fixed point]
+\addplot[fill=mxanh!65, draw=mxanh] coordinates {(Ống,19)[\sdpong{}] (X-101,260)[\sdpxy{}] (E-101,0.3)[\sdpmot{}] (B-101,20)[20] (E-102,0.7)[\sdphai{}] (V-101,30)[30] (V-102,500)[500] (Vòi đốt,1000)[1.000]};
+\end{axis}
+\end{tikzpicture}
+\caption{Trở lực của các đoạn khi thiết bị sạch}
+\label{fig:dp}
+\end{figure}
+
+Tổng trở lực khi sạch là \sdpsach{}\,Pa. Khi thiết kế, trở lực các thiết bị tiếp xúc hắc ín được nhân đôi để kể đến bám bẩn, tổng là \sdpquat{}\,Pa. Hai mục lớn nhất, bít thủy lực và vòi đốt, nằm sau quạt. Phía hút của quạt chỉ khoảng 330\,Pa khi sạch, thuận lợi cho việc giữ lò ở 0--50\,Pa.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, height=5.6cm, ylabel={Áp suất dư (Pa)}, xmin=0.5, xmax=10.5, ymin=-500, ymax=1700, minor tick num=0, xtick={1,...,10}, xticklabels={Lò,Sau ống,X-101,E-101,B-101,E-102,V-101,K-101,V-102,H-101}, xticklabel style={rotate=30, anchor=east, font=\scriptsize}]
+\addplot[mdo, mark=*, mark size=1.5pt] coordinates {(1,20) (2,1) (3,-259) (4,-259.3) (5,-279.3) (6,-280) (7,-310) (8,1500) (9,1000) (10,0)};
+\addplot[black!60, dashed, thin] coordinates {(0.5,0) (10.5,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Phân bố áp suất dọc tuyến khí khi thiết bị sạch, lò giữ ở +20\,Pa}
+\label{fig:P-tuyen}
+\end{figure}
+
+Công suất lý thuyết của quạt:
+\begin{equation}
+N_q = \frac{k\,\dot V_G\,\Delta p}{\eta_q} = \frac{1{,}5\times\sVkol{}\times10^{-3}\times\sdpquat{}}{0{,}30} \approx \sPquat{}\ \text{W}
+\label{eq:quat}
+\end{equation}
+Con số này nhỏ hơn mọi quạt thương mại. Chọn quạt kênh bên (side channel) 0,25\,kW có biến tần và đường hồi lưu khí để làm việc ổn định ở lưu lượng thấp. Vật liệu tiếp xúc khí là inox, phớt trục kín khí, động cơ phòng nổ. Từ Hình~\ref{fig:P-tuyen}, đoạn từ X-101 tới V-101 ở áp suất âm nên mọi mối nối phải kín để không khí không lọt vào. Ngược lại, đoạn từ sau quạt tới buồng đốt có áp suất dư tới khoảng 1.500\,Pa và là nơi dễ rò \ce{CO} nhất: đoạn này cần hàn kín, hạn chế mặt bích và đặt đầu đo \ce{CO} gần quạt.
+
+\section{Bồn chứa và hệ thống phụ trợ}
+
+\subsection{Bồn sản phẩm}
+
+Thể tích bồn chứa cho 7 ngày, hệ số chứa 0,8:
+\begin{align}
+V_{T1} &= \frac{24\times7\,\dot m_{L1}}{0{,}8\,\rho_{L1}} = \frac{168\times\smmot{}}{0{,}8\times1.200} = \sVdn{}\ \text{L}\label{eq:bon}\\
+V_{T2} &= \frac{24\times7\,\dot m_{L2}}{0{,}8\,\rho_{L2}} = \frac{168\times\smhai{}}{0{,}8\times1.030} = \sVpn{}\ \text{L}
+\end{align}
+Chọn T-101 dung tích 500\,L và T-102 dung tích 1.200\,L, inox 316L dày 3\,mm. Bồn \mbox{T-101} có áo nước nóng giữ 60\doC{} và khuấy chậm để dầu nặng bơm được. T-102 để ở nhiệt độ thường, đáy côn để tách phần dầu lắng. Cả hai bồn có đệm \ce{N2} và ống thở qua bộ lọc than hoạt tính.
+
+\subsection{Vòng dầu tải nhiệt}
+
+Vòng dầu gồm bơm P-101, bộ làm nguội E-103 và bình giãn nở V-103 có điện trở 3\,kW để sấy nóng trước khi khởi động. Lưu lượng thể tích \sVdau{}\mkhoi{}/h. Bộ làm nguội dầu -- nước E-103 với $U=250$\wmk{}:
+\begin{equation}
+A_{E103} = \frac{\dot Q_1}{U\,\Delta T_{lm}} = \frac{\sQmot{}\times10^3}{250\times60{,}5} \approx 0{,}13\ \text{m}^2
+\label{eq:E103}
+\end{equation}
+Chọn bộ trao đổi nhiệt dạng tấm hàn 0,3\mvuong{}. Dầu gốc khoáng có nhiệt độ làm việc tới 280\doC{}, vận hành ở áp suất khí quyển.
+
+\subsection{Nước làm mát}
+
+Tháp giải nhiệt CT-101 nhận nhiệt từ E-102, E-103 và vít làm nguội than:
+\begin{equation}
+\dot Q_{CT} = \dot Q_2+\dot Q_1+\dot Q_{ng} = \sQhai{}+\sQmot{}+\zQng{} = \zQct{}\ \text{kW}
+\label{eq:CT}
+\end{equation}
+Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3600/(4{,}18\times5)\approx 910$\,kg/h, tức \zmct{}\mkhoi{}/h. Lượng nước bay hơi xấp xỉ $\zQct{}\times3600/2430\approx\zmbh{}$\,kg/h, cộng xả đáy và cuốn theo thành khoảng 12\,kg/h nước bù. Chọn tháp nhỏ nhất trong dãy sản phẩm thương mại, khoảng 5 tấn lạnh, bơm P-102 lưu lượng 1,5\mkhoi{}/h.
+
+\section{Làm việc ở điều kiện khác thiết kế}
+
+Với diện tích đã chọn, nhiệt độ khí ra và lượng lỏng thu được ở Bảng~\ref{tab:off} và Hình~\ref{fig:off} được tính lại cho các trường hợp: thay đổi tải và thay đổi cơ cấu sản phẩm. Trường hợp B dùng hiệu suất 40/40/20 (than/lỏng/khí) của nhiệt phân trung gian theo Bridgwater~\cite{Bridgwater2018}; trường hợp C dùng cơ cấu nhiều khí của Gracia-Monforte và cộng sự~\cite{Gracia2026}.
+
+\begin{table}[!htb]
+\centering
+\caption{Kết quả tính kiểm tra ở các chế độ khác}
+\label{tab:off}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Chế độ} & \textbf{Khí ra} & \textbf{Khí ra} & \textbf{Dầu nặng} & \textbf{Nước trong} & \textbf{Pha nước} & \textbf{Lỏng vào} & \textbf{Thu hồi} \\
+& \textbf{E-101, \doC{}} & \textbf{E-102, \doC{}} & \textbf{(kg/h)} & \textbf{dầu (\%)} & \textbf{(kg/h)} & \textbf{(kg/h)} & \textbf{(\%)} \\
+\midrule
+Tải 50\% & \sKAnamTmot{} & \sKAnamThai{} & \sKAnammmot{} & \sKAnamwmot{} & \sKAnammhai{} & \sKAnamvao{} & \sKAnameta{} \\
+Tải 75\% & \sKAbayTmot{} & \sKAbayThai{} & \sKAbaymmot{} & \sKAbaywmot{} & \sKAbaymhai{} & \sKAbayvao{} & \sKAbayeta{} \\
+Tải 100\% & \sKAxTmot{} & \sKAxThai{} & \sKAxmmot{} & \sKAxwmot{} & \sKAxmhai{} & \sKAxvao{} & \sKAxeta{} \\
+Tải 125\% & \sKAmuoiTmot{} & \sKAmuoiThai{} & \sKAmuoimmot{} & \sKAmuoiwmot{} & \sKAmuoimhai{} & \sKAmuoivao{} & \sKAmuoieta{} \\
+Trường hợp B & \sKBxTmot{} & \sKBxThai{} & \sKBxmmot{} & \sKBxwmot{} & \sKBxmhai{} & \sKBxvao{} & \sKBxeta{} \\
+Trường hợp C & \sKCxTmot{} & \sKCxThai{} & \sKCxmmot{} & \sKCxwmot{} & \sKCxmhai{} & \sKCxvao{} & \sKCxeta{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, height=5.8cm, xlabel={Tải (\%)}, ylabel={Nhiệt độ khí ra (\,$^\circ$C)}, xmin=45, xmax=130, ymin=20, ymax=140, ytick={20,40,...,140}, legend columns=3, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\addplot[mdo, mark=*, mark size=1.5pt] coordinates {(50,96) (75,103) (100,114) (125,126)};
+\addplot[mxanh, mark=square*, mark size=1.4pt] coordinates {(50,32) (75,32) (100,32) (125,35)};
+\addplot[black!60, dashed, thin] coordinates {(45,88) (130,88)};
+\legend{Ra E-101, Ra E-102, Điểm sương nước}
+\end{axis}
+\end{tikzpicture}
+\caption{Nhiệt độ khí ra hai bộ ngưng theo tải khi giữ nguyên nhiệt độ môi chất}
+\label{fig:off}
+\end{figure}
+
+Bảng~\ref{tab:off} được tính với nhiệt độ môi chất giữ nguyên như ở chế độ định mức. Khí ra E-102 tiến sát nhiệt độ nước vào 32\doC{} vì diện tích có dư. Mức thu hồi trên 98\% khi thay đổi tải và ở trường hợp B; riêng trường hợp C chỉ đạt \sKCxeta{}\%, thấp hơn mức 95\% đặt ra, vì lượng khí không ngưng lớn mang theo nhiều hơi.
+
+Hàm lượng nước của dầu nặng nhạy với tải hơn. Nếu vẫn giữ dầu tải nhiệt ở 95\doC{}, khí ra E-101 nguội xuống \sKAbayTmot{}\doC{} ở tải 75\% và \sKAnamTmot{}\doC{} ở tải 50\%, làm dầu nặng chứa tới \sKAbaywmot{} và \sKAnamwmot{}\% nước, vượt giới hạn 10\%. Để giữ khí ra ở 115\doC{}, nhiệt độ dầu cần nâng lên \sTdbay{}\doC{} ở tải 75\% và \sTdnam{}\doC{} ở tải 50\%; khi đó hàm lượng nước còn khoảng \sTdbayw{}\%. Bộ điều khiển vì vậy điều chỉnh theo nhiệt độ khí ra E-101, không theo nhiệt độ dầu.
+
+\section{Tổng hợp thiết bị}
+
+Bảng~\ref{tab:tb-tach} tổng hợp các thiết bị của cụm tách lỏng.
+
+\begin{table}[!htb]
+\centering
+\caption{Danh mục và thông số các thiết bị tách chất lỏng}
+\label{tab:tb-tach}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xlc@{}}
+\toprule
+\textbf{Ký hiệu} & \textbf{Thông số chính} & \textbf{Vật liệu} & \textbf{SL} \\
+\midrule
+X-101 & Stairmand $D_x=\sDxy{}$\,mm, $H=\sHxy{}$\,mm, gia nhiệt điện & 310S & 1 \\
+E-101 & Ống chùm đứng \sAmotc{}\mvuong{}, dầu 95\doC{} & 316L / thép cacbon (vỏ) & 1 \\
+B-101 & ESP dây -- ống Ø108, dài 1\,m, 0--20\,kV & 316L & 1 \\
+E-102 & Ống chùm đứng \sAhaic{}\mvuong{}, nước 32/37\doC{} & 316L / 304 (vỏ) & 1 \\
+V-101 & Ø200$\times$700, có lưới tách & 316L & 1 \\
+K-101 & Quạt kênh bên 0,25\,kW, biến tần, phòng nổ & Inox & 1 \\
+V-102 & Bít thủy lực, ngập 50\,mm & 304 & 1 \\
+T-101 & 500\,L, áo nước nóng 60\doC{} & 316L & 1 \\
+T-102 & 1.200\,L, đáy côn & 316L & 1 \\
+E-103, P-101, V-103 & Vòng dầu \smdau{}\,kg/h, điện trở 3\,kW & Thép cacbon & 1 bộ \\
+CT-101, P-102 & Tháp giải nhiệt, bơm 1,5\mkhoi{}/h & -- & 1 bộ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tổng khối lượng thép của cụm tách khoảng \skltong{}\,kg, chưa kể khung đỡ và thiết bị phụ trợ.
+
+\FloatBarrier
+\section{Kết luận chương 6}
+
+Cụm tách lỏng gồm hai bộ ngưng ống chùm \sAmotc{} và \sAhaic{}\mvuong{}, một ESP dây -- ống và các thiết bị phụ trợ. Màng khí chảy tầng trong E-101 là nhiệt trở chính, còn E-102 làm việc nhờ ẩn nhiệt của nước. Vách E-101 luôn trên điểm sương nước nên dầu nặng và pha nước được tách riêng. Hệ thống đáp ứng dải tải 50--125\% với mức thu hồi trên 98\%; khi chạy dưới định mức phải nâng nhiệt độ dầu tải nhiệt để dầu nặng giữ dưới 10\% nước.
+\end{document}

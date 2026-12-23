@@ -357,11 +357,14 @@ xc = {k: xk[i] for i, k in enumerate(KHI) if k in LFL}
 lfl = sum(xc.values()) / sum(v / LFL[k] for k, v in xc.items()) / sum(xc.values())
 
 # ===================== 9. CƠ KHÍ =====================
-Pd, S316, E_h = .05, 115.0, .7            # MPa, ứng suất cho phép (chọn, thận trọng), hệ số mối hàn
+Pd, S316, E_h = .30, 115.0, .7            # MPa (áp suất phía vỏ), ứng suất cho phép (chọn, thận trọng), hệ số mối hàn
 s1 = Pd * 273 / (2 * S316 * E_h - Pd)
 Ds1 = .273 - .008
 tw_max = max(r[1] for r in tr1)
-gian = 16.5e-6 * (np.mean([r[1] for r in tr1]) - T_DAU) * Lg1 * 1000
+T_ong = np.mean([r[1] for r in tr1])
+gian = (16.5e-6 * (T_ong - 20) - 12e-6 * (T_DAU - 20)) * Lg1 * 1000        # ống 316L, vỏ thép cacbon; lắp ở 20 độC
+F_vo, F_ong = math.pi * .269 * .004, n1 * math.pi * (do1 - .002) * .002
+s_nhiet = 195e3 * gian / (Lg1 * 1000) * F_vo / (F_vo + F_ong)              # MPa, nén dọc trục trong ống
 rs = 7950.
 kl = lambda do, t, L: math.pi * (do - t) * t * L * rs
 kl1 = n1 * kl(do1, .002, Lg1) + kl(.273, .004, Lg1 + .5) + 2 * math.pi / 4 * .34 ** 2 * .012 * rs + 2 * math.pi / 4 * .34 ** 2 * .012 * rs + 8
@@ -371,7 +374,7 @@ klko = kl(.2, .003, .7) + 5
 tamV = lambda V, t: 1.15 * 5.54 * V ** (2 / 3) * t * rs    # bồn trụ đứng H = D
 
 # ===================== 10. KỊCH BẢN =====================
-def phuong_an(mk, mw_, mhc, tai=1.0, A1c=A1c, A2c=A2c):
+def phuong_an(mk, mw_, mhc, tai=1.0, A1c=A1c, A2c=A2c, T_DAU=T_DAU):
     F = dong(mk * tai, mw_ * tai, mhc * tai)
     try:
         t1 = ra_nhiet(F, T_VAO, A1c, T_DAU - 2.0, lambda s: T_DAU + 2.5 - 5 * s, h_dau, .18e-3, di1, do1, Lg1, n1, 300.)
@@ -380,7 +383,7 @@ def phuong_an(mk, mw_, mhc, tai=1.0, A1c=A1c, A2c=A2c):
     V, L = flash(F, t1 + K0)
     t2 = ra_nhiet(V, t1, A2c, TW1 + .3, lambda s: TW2 - (TW2 - TW1) * s, h_nuoc, RF_N, di2, do2, Lg2, n2, 1500.)
     Vb, Lb = flash(V, t2 + K0)
-    return t1, t2, kg(L), kg(Lb), kg(F, nK)
+    return t1, t2, kg(L), kg(Lb), kg(F, nK), 100 * L[iW] * MW[iW] / kg(L)
 
 
 KBS = {
@@ -395,8 +398,13 @@ for t in (.5, .75, 1.25):
     rows.append(('A', 100 * t, *phuong_an(*KBS['A'], tai=t)))
 for r in rows:
     k = {'A': 'KA', 'B': 'KB', 'C': 'KC'}[r[0]] + {100: 'x', 50: 'nam', 75: 'bay', 125: 'muoi'}[int(r[1])]
-    put(k + 'Tmot', r[2], 0); put(k + 'Thai', r[3], 0); put(k + 'mmot', r[4], 2); put(k + 'mhai', r[5], 2)
+    put(k + 'Tmot', r[2], 0); put(k + 'Thai', '$<$33' if r[3] < TW1 + .5 else vn(r[3], 0)); put(k + 'wmot', r[7], 1); put(k + 'mmot', r[4], 2); put(k + 'mhai', r[5], 2)
     put(k + 'vao', r[6], 2); put(k + 'eta', 100 * (r[4] + r[5]) / r[6], 1)
+# nâng nhiệt độ dầu để giữ khí ra E-101 ở 115 độC khi tải thấp
+for t, nm in ((.5, 'nam'), (.75, 'bay')):
+    Td = brentq(lambda x: phuong_an(*KBS['A'], tai=t, T_DAU=x)[0] - 115., 95., 125., xtol=.1)
+    r = phuong_an(*KBS['A'], tai=t, T_DAU=Td)
+    put('Td' + nm, Td, 0); put('Td' + nm + 'w', r[5], 1)
 with open(os.path.join(OUT, 'Du_lieu', 'thu_hoi.dat'), 'w') as fo:
     fo.write('T eta matnuoc\n')
     for T in range(20, 71, 5):
@@ -435,7 +443,7 @@ put('Amot', A1, 2); put('Amotc', A1c, 2); put('dumot', 100 * (A1c / A1 - 1), 0);
 put('Umotd', tr1[0][2]); put('Umotc', tr1[-1][2]); put('Uhaid', tr2[0][2]); put('Uhaic', tr2[-1][2]); put('Uhaimax', max(r[2] for r in tr2))
 put('nmot', str(n1)); put('nhai', str(n2)); put('vmot', v1, 2); put('Remot', Re1, 0); put('vhai', v2, 2); put('Rehai', Re2, 0)
 put('hgmot', h_khi(F0, 560., di1, Lg1, n1)[0]); put('hghai', h_khi(V1, 345., di2, Lg2, n2)[0])
-put('Twmin', min(r[1] for r in tr1), 0); put('Twmax', tw_max, 0); put('gian', gian, 2)
+put('Twmin', min(r[1] for r in tr1), 0); put('Twmax', tw_max, 0); put('gian', gian, 2); put('snhiet', s_nhiet, 0); put('Tong', T_ong, 0)
 put('Dxy', D_xy * 1000, 0); put('axy', axy * 1000); put('bxy', bxy * 1000); put('Hxy', 4 * D_xy * 1000, 0); put('hxy', 1.5 * D_xy * 1000); put('Dexy', D_xy * 500); put('Bxy', .375 * D_xy * 1000)
 put('vxy', v_xy); put('dnam', d50 * 1e6, 1); put('dpxy', dp_xy, 0); put('etamuoi', 100 / (1 + (d50 * 1e6 / 10) ** 2)); put('etanam', 100 / (1 + (d50 * 1e6 / 5) ** 2)); put('Vxy', Vc * 1000, 2); put('rhoxy', rhoc, 3); put('muxy', muc * 1e5, 2)
 put('Aesp', A_esp, 3); put('etaesp', 100 * eta_esp, 1); put('etaespt', 100 * eta_esp2, 1); put('vesp', v_esp, 2); put('SCA', A_esp / V_esp, 0); put('Ec', E_c / 1e6, 2); put('Vc', V_c / 1000, 1); put('tesp', L_esp / v_esp)

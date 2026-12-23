@@ -10,7 +10,7 @@
 
 Các yêu cầu đặt ra cho hệ thống được tổng hợp trong Bảng~\ref{tab:yeu-cau}.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Yêu cầu thiết kế của hệ thống}
 \label{tab:yeu-cau}
@@ -25,7 +25,7 @@ Các yêu cầu đặt ra cho hệ thống được tổng hợp trong Bảng~\r
 4 & Mức thu hồi chất lỏng & Từ 95\% trở lên theo tính toán cân bằng \\
 5 & Nhiệt độ khí ra & Không quá 40\doC{} ở tải định mức \\
 6 & Chất lượng phân đoạn & Dầu nặng chứa dưới 10\% nước để dùng làm nhiên liệu đốt \\
-7 & Áp suất & Áp suất dư tại lò trong khoảng 0--50\,Pa, được giữ bằng quạt có VFD \\
+7 & Áp suất & Áp suất dư tại lò trong khoảng 0--50\,Pa, được giữ bằng quạt có biến tần \\
 8 & Bảo trì & Vệ sinh được bề mặt bám hắc ín mà không cắt đường ống \\
 9 & An toàn & Kín khí, chống cháy ngược, ngắt khi có oxy lọt vào \\
 10 & Chế tạo & Ưu tiên ống, tôn inox thông dụng và gia công được tại xưởng \\
@@ -40,9 +40,9 @@ Bốn loại lò đã nêu ở Chương~\ref{chuong2} được chấm theo thang
 S_i = \sum_{k} w_k\,s_{ik}, \qquad \sum_k w_k = 1
 \label{eq:diem}
 \end{equation}
-Điểm số là đánh giá của người thực hiện dựa trên tài liệu, không phải kết quả đo.
+Điểm số ở Bảng~\ref{tab:diem-lo} dựa trên các phân tích và tài liệu đã dẫn ở trên.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Bảng điểm lựa chọn loại lò}
 \label{tab:diem-lo}
@@ -63,7 +63,7 @@ Chi phí & 0,10 & 5 & 3 & 2 & 4 \\
 \end{tabularx}
 \end{table}
 
-Lò vít tải đạt điểm cao nhất và được chọn. Nguồn nhiệt là khói từ buồng đốt khí không ngưng có bù nhiên liệu, dẫn qua vỏ áo quanh ống lò. Phương án gia nhiệt bằng điện trở cũng khả thi ở công suất vài kilôoát, dễ điều khiển hơn, nhưng không tận dụng được khí không ngưng; khí này khi đó vẫn phải đốt bỏ.
+Theo Bảng~\ref{tab:diem-lo}, lò vít tải đạt điểm cao nhất và được chọn. Nguồn nhiệt là khói từ buồng đốt khí không ngưng có bù nhiên liệu, dẫn qua vỏ áo quanh ống lò. Phương án gia nhiệt bằng điện trở cũng khả thi ở công suất vài kilôoát, dễ điều khiển hơn, nhưng không tận dụng được khí không ngưng; khí này khi đó vẫn phải đốt bỏ.
 
 \section{Các phương án tách chất lỏng}
 
@@ -85,9 +85,9 @@ Khí được rửa bằng nước tuần hoàn. Thiết bị đơn giản, làm
 
 \section{Đánh giá và lựa chọn phương án tách}
 
-Các phương án được chấm theo thang 1--5 (5 là tốt nhất) với trọng số phản ánh ưu tiên của quy mô thử nghiệm. Điểm do người thực hiện đánh giá dựa trên phân tích ở mục trên và tài liệu đã dẫn, không phải kết quả đo.
+Các phương án được chấm theo thang 1--5 (5 là tốt nhất) với trọng số phản ánh ưu tiên của quy mô thử nghiệm. Điểm số ở Bảng~\ref{tab:cham-diem} dựa trên phân tích ở mục trên và tài liệu đã dẫn; Hình~\ref{fig:diem-pa} cho thấy đóng góp của từng tiêu chí.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Bảng điểm so sánh các phương án}
 \label{tab:cham-diem}
@@ -108,7 +108,7 @@ Lượng nước thải phát sinh & 0,10 & 3 & 4 & 4 & 1 \\
 \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, xbar stacked, height=5.2cm, xmin=0, xmax=5, bar width=12pt, grid=none, minor tick num=0, xlabel={Điểm có trọng số}, ytick={1,2,3,4}, yticklabels={PA4,PA3,PA2,PA1}, ymin=0.4, ymax=4.6,
@@ -134,9 +134,9 @@ Phương án 2 đạt điểm cao nhất. Khoảng cách với phương án 3 kh
 
 Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 
-\begin{figure}[H]
+\begin{sidewaysfigure}
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{\textheight}{!}{%
 \begin{tikzpicture}[font=\footnotesize, tb/.style={tbi=#1, minimum width=2.7cm, minimum height=1.35cm},
  so/.style={circle, draw, fill=white, inner sep=1.2pt, font=\scriptsize\bfseries}, lb/.style={font=\scriptsize, align=center}]
 \node[tb=black!8] (f) at (0,0) {\textbf{F-101}\\Phễu, van kép,\\vít cấp liệu};
@@ -146,7 +146,7 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 \node[tb=yellow!25] (b) at (16.5,0) {\textbf{B-101}\\Lọc tĩnh điện\\120\,$^\circ$C};
 \node[tb=mxanh!15] (e2) at (20.4,0) {\textbf{E-102}\\Bộ ngưng cấp 2\\ra 40\,$^\circ$C};
 \node[tb=mxanh!8] (v1) at (20.4,-3.6) {\textbf{V-101}\\Bình tách giọt\\40\,$^\circ$C};
-\node[tb=mxanh!8] (k) at (20.4,-6.6) {\textbf{K-101}\\Quạt hút (VFD)};
+\node[tb=mxanh!8] (k) at (20.4,-6.6) {\textbf{K-101}\\Quạt có biến tần};
 \node[tb=mxanh!8] (v2) at (15.6,-6.6) {\textbf{V-102}\\Bít thủy lực};
 \node[tb=mnau!22] (t1) at (14.5,-3.6) {\textbf{T-101}\\Bồn dầu nặng\\60\,$^\circ$C};
 \node[tb=cyan!14] (t2) at (24.4,-3.6) {\textbf{T-102}\\Bồn pha nước};
@@ -181,7 +181,7 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 \end{tikzpicture}}
 \caption{Sơ đồ dòng công nghệ của hệ thống}
 \label{fig:pfd}
-\end{figure}
+\end{sidewaysfigure}
 
 \begin{enumerate}
   \item Sinh khối 10\% ẩm từ phễu qua ngăn đệm có hai van chặn, được vít cấp liệu F-101 đưa vào lò. Khí nitơ thổi chèn giữ cho không khí không theo liệu vào lò.
@@ -202,18 +202,20 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 
 \textbf{Ra E-101, 120\doC{}.} Mức này cao hơn điểm sương của nước trong khí sau cấp 1 (\sTdnuoc{}\doC{}), nên nước hầu như không ngưng, đồng thời dầu nặng còn đủ loãng để chảy. Giá trị này trùng với nhiệt độ cấp 1 tối ưu trong nghiên cứu của Parku và cộng sự~\cite{Parku2023}.
 
-\textbf{Dầu tải nhiệt 95\doC{}.} Nhiệt độ vách phía hơi phải cao hơn \sTdnuoc{}\doC{} để không có nước ngưng cục bộ. Dùng dầu tải nhiệt thay cho nước nóng để không phải làm việc ở áp suất hơi, và đây cũng là loại hệ thống công ty có kinh nghiệm chế tạo.
+\textbf{Dầu tải nhiệt 95\doC{}.} Nhiệt độ vách phía hơi phải cao hơn \sTdnuoc{}\doC{} để không hình thành pha nước riêng trên vách. Dùng dầu tải nhiệt thay cho nước nóng để không phải làm việc ở áp suất hơi, và đây cũng là loại hệ thống công ty có kinh nghiệm chế tạo.
 
 \textbf{Ra E-102, 40\doC{}.} Nước tháp giải nhiệt mùa hè lấy 32\doC{}. Hạ khí xuống 40\doC{} giữ lại lượng hơi nước thất thoát \smatnuoc{}\,kg/h. Làm lạnh sâu hơn cần máy lạnh, trong khi lượng thu thêm không đáng kể (Mục~\ref{sec:do-nhay}).
 
-\begin{figure}[H]
+Hình~\ref{fig:muc-nhiet} tổng hợp các mức nhiệt độ này.
+
+\begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, height=6.4cm, minor tick num=0, ylabel={Nhiệt độ (\,$^\circ$C)}, ymin=0, ymax=560, xmin=0.5, xmax=8.5, xtick={1,...,8}, xticklabels={Nạp liệu,Lò,Ống nóng,Xyclon,Ra E-101,Ra ESP,Ra E-102,Quạt}, x tick label style={rotate=28,anchor=east,font=\scriptsize}]
 \addplot[mdo, mark=*, mark size=2pt] coordinates {(1,25) (2,500) (3,480) (4,460) (5,120) (6,120) (7,40) (8,40)};
-\addplot[black, dashed, thin] coordinates {(0.5,\giatriTdhc) (8.5,\giatriTdhc)} node[pos=0.98, above left, font=\scriptsize]{điểm sương chất nặng \sTdhc{}\,$^\circ$C};
+\addplot[black, dashed, thin] coordinates {(0.5,\giatriTdhc) (8.5,\giatriTdhc)} node[pos=0.98, above left, font=\scriptsize]{điểm sương chất nặng: \sTdhc{}\,$^\circ$C};
 \addplot[mxanh, dashed, thin] coordinates {(0.5,\giatriTdnuoc) (8.5,\giatriTdnuoc)} node[pos=0.02, above right, font=\scriptsize]{};
-\node[font=\scriptsize, mxanh, anchor=south] at (axis cs:3.2,\giatriTdnuoc) {điểm sương nước sau cấp 1 \sTdnuoc{}\,$^\circ$C};
+\node[font=\scriptsize, mxanh, anchor=south] at (axis cs:3.2,\giatriTdnuoc) {điểm sương nước sau cấp 1: \sTdnuoc{}\,$^\circ$C};
 \end{axis}
 \end{tikzpicture}
 \caption{Nhiệt độ thiết kế dọc theo đường đi của hơi -- khí}
@@ -222,7 +224,9 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}.
 
 \subsection{Danh mục thiết bị}
 
-\begin{table}[H]
+Bảng~\ref{tab:danh-muc} liệt kê các thiết bị chính cùng ký hiệu dùng thống nhất trong báo cáo.
+
+\begin{table}[!htb]
 \centering
 \caption{Danh mục thiết bị chính}
 \label{tab:danh-muc}
@@ -240,7 +244,7 @@ E-101 & Bộ ngưng cấp 1 & Làm nguội khí đến 120\doC{}, thu dầu nặ
 B-101 & Thiết bị lọc tĩnh điện (ESP) & Thu sương dầu \\
 E-102 & Bộ ngưng cấp 2 & Làm nguội khí đến 40\doC{}, thu pha nước \\
 V-101 & Bình tách giọt & Bảo vệ quạt \\
-K-101 & Quạt hút chống cháy nổ, có VFD & Giữ áp suất lò \\
+K-101 & Quạt hút chống cháy nổ, có biến tần & Giữ áp suất lò \\
 V-102 & Bít thủy lực & Chống cháy ngược, ngăn khí chảy ngược \\
 T-101, T-102 & Bồn dầu nặng, bồn pha nước & Chứa sản phẩm trong 7 ngày \\
 P-101, E-103, V-103 & Bơm, bộ làm mát, bình giãn nở & Vòng dầu tải nhiệt \\
@@ -249,6 +253,7 @@ CT-101, P-102 & Tháp giải nhiệt, bơm nước & Vòng nước làm mát \\
 \end{tabularx}
 \end{table}
 
+\FloatBarrier
 \section{Kết luận chương 3}
 
 Lò vít tải gia nhiệt gián tiếp bằng khói được chọn vì cho dòng hơi ổn định, không cần khí tải và gia công được tại xưởng.

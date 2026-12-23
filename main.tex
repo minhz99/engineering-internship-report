@@ -47,7 +47,7 @@
 \usepackage{pdflscape} % Đưa các bảng có kích thước đặt theo chiều ngang giấy
 \usepackage{afterpage}
 \usepackage{placeins}
-% \usepackage{rotating}
+\usepackage{rotating}
 \usepackage[ruled,vlined]{algorithm2e}  % Hỗ trợ viết các giải thuật
 % \usepackage{capt-of} % Cho phép sử dụng caption lớn đối với landscape page
 \usepackage{multirow} % Merge cells
@@ -88,6 +88,7 @@
 \usepackage[T5]{fontenc}
 
 % ==== LISTINGS & MÀU SẮC ====
+\usepackage{fancyvrb}
 \usepackage{listings}
 
 % Bảng màu nhẹ, phù hợp in ấn
@@ -207,12 +208,17 @@
 
 \renewcommand{\bibname}{Danh_sach_tai_lieu_tham_khao} 
 % \usepackage[backend=bibtex,style=ieee]{biblatex}  %backend=biber is 'better'
-\usepackage[natbib,backend=biber,style=ieee]{biblatex} % Giúp chèn tài liệu tham khảo
+\usepackage[natbib,backend=biber,style=ieee,urldate=terse,dateabbrev=false]{biblatex} % Giúp chèn tài liệu tham khảo
 % \usepackage[backend=biber,style=authoryear,maxnames=99,uniquename=false]{biblatex}
 \DefineBibliographyStrings{english}{%
     and = {và},
-    volume = {tập},
+    andothers = {và cộng sự},
+    urlseen = {truy cập},
+    urlfrom = {Địa chỉ},
+    url = {Địa chỉ},
 }
+\DefineBibliographyExtras{english}{\protected\def\mkbibdateshort#1#2#3{\mkdayzeros{\thefield{#3}}/\mkmonthzeros{\thefield{#2}}/\thefield{#1}}}
+\AtBeginBibliography{\emergencystretch=3em}
 
 \renewcommand\appendixname{PHỤ LỤC}
 \renewcommand\appendixpagename{PHỤ LỤC}
@@ -319,9 +325,12 @@
 %Lùi đầu dòng
 \setlength{\parindent}{15pt}
 
-\setlength{\textfloatsep}{6pt}
-\setlength{\floatsep}{6pt}
-\setlength{\intextsep}{6pt}
+\raggedbottom
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\floatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother % trang chỉ có hình, bảng: dồn lên đầu trang
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
 
 % Khoảng cách phương trình
 \setlength{\abovedisplayskip}{6pt}
@@ -353,6 +362,7 @@
 \newcommand{\mkhoi}{\,m\textsuperscript{3}}
 \newcommand{\wmk}{\,W/(m\textsuperscript{2}\,K)}
 \newcommand{\nguon}[1]{\par\vspace{2pt}{\footnotesize\itshape Nguồn: #1}}
+\makeatletter\newcommand{\nhapbang}[1]{\@@input #1 }\makeatother % \input dùng được trong bảng
 
 % ----- Kiểu dùng chung cho đồ thị và hình vẽ -----
 \pgfplotsset{
@@ -360,7 +370,7 @@
     tick label style={font=\footnotesize, /pgf/number format/use comma, /pgf/number format/1000 sep={.}}, label style={font=\small},
     legend style={font=\footnotesize, draw=gray!50, fill=white, fill opacity=0.92, text opacity=1, legend cell align=left},
     every axis plot/.append style={line width=1.1pt}, axis line style={gray!70}},
-  bdonho/.style={bdo, width=\linewidth, height=5.6cm},
+  bdonho/.style={bdo, width=0.935\linewidth, height=5.6cm},
 }
 \definecolor{mdo}{RGB}{192,57,43}
 \definecolor{mxanh}{RGB}{31,97,141}
@@ -523,12 +533,13 @@
 
 \appendixpage
 \appendices
+\renewcommand{\chaptermark}[1]{\markboth{PHỤ LỤC \thechapter.\ #1}{}}
 \addappheadtotoc
 
 \titleformat{\chapter}[hang]{\centering\bfseries}{ \thechapter.\ }{0pt}{}[]
 \titlespacing*{\chapter}{0pt}{-20pt}{20pt}
 
-\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{{\bfseries{\scshape} \thecontentslabel.\ }}{}{}
+\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{{\bfseries{\scshape} \thecontentslabel.\ }}{}{\titlerule*[0.3pc]{.}\contentspage}
 
 \subfile{Chuong/Phu_luc_A}
 

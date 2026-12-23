@@ -1,0 +1,56 @@
+% !TeX root = ../main.tex
+
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{CHƯƠNG TRÌNH TÍNH TOÁN}
+
+Các phép tính được lập trình bằng Python, gồm hai tệp (thư mục \texttt{Tinh\_toan}): \texttt{tinh\_toan.py} (cân bằng vật chất, ngưng tụ, thiết bị tách) và \texttt{tinh\_lo.py} (lò, buồng đốt, cơ khí). Kết quả được ghi ra tệp số liệu và tệp đồ thị mà báo cáo đọc trực tiếp, nên số trong bảng, trong hình và trong lời văn luôn khớp với chương trình.
+
+\section{Cân bằng lỏng -- hơi}
+
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=2mm,samepage=true]
+def flash(F, T):
+    """F: mol/h từng cấu tử; T: K. Trả về (hơi, lỏng)."""
+    K = [1e12 với khí không ngưng; Psat_i(T)/P với cấu tử ngưng]
+    z = F / sum(F)
+    g(b) = sum(z*(K - 1) / (1 + b*(K - 1)))
+    nếu g(1) >= 0: toàn bộ ở thể hơi
+    b = brentq(g, 0.5*z_khí, 1)          # nghiệm Rachford-Rice
+    L = z / (1 + b*(K - 1)) * (1 - b) * sum(F)
+    return F - L, L
+\end{Verbatim}
+
+\section{Diện tích bộ ngưng}
+
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=2mm,samepage=true]
+def ngung(F, T_vao, T_ra, ...):
+    chia [T_vao, T_ra] thành N = 60 đoạn, flash tại mỗi điểm
+    q[i] = H(T_vao) - H(T[i])             # đường cong ngưng tụ
+    với mỗi đoạn:
+        Z  = m_G*cp_G*dT / dq
+        U  = 1/(Z/h_G + 1/h_m + R_G + R_vách + R_m + 1/h_o)
+        A += dq / (U*(T_G - T_m))
+    return A, q[N]
+\end{Verbatim}
+
+\section{Mô hình dọc trục của lò}
+
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=2mm,samepage=true]
+def vung(z0, z1, Ts, Tg, m_g, chieu):
+    với mỗi đoạn dz:
+        tìm T_w từ  h_k*pi*D_ng*(T_g - T_w) =
+                    (h_w*D*theta + h_r*D*sin(theta))*(T_w - T_s)
+        q = h_k*pi*D_ng*(T_g - T_w)*dz
+        nếu T_s = 100 độ C và còn ẩm: ẩm -= q/dh_am
+        ngược lại: dX = sum(phi_j*k_j*(1 - X_j))*dt
+                   T_s += (q - m_v*dh_b*dX)/(m_s*c_s)
+        T_g += chieu*(q + q_tt)/(m_g*c_g)
+# vùng A: dò T_rA, m_A sao cho T_g(L_A) = 850, T_s(L_A) = 470
+# vùng B: dò m_B sao cho T_s(L) = 500
+\end{Verbatim}
+
+\section{Kiểm tra trong chương trình}
+
+Chương trình tự dừng khi vi phạm một trong các điều kiện: tổng khối lượng ra khác tổng vào quá $10^{-9}$\,kg/h; nhiệt tích phân theo đoạn khác nhiệt tính từ entanpi quá $10^{-6}$; nhiệt hữu ích của lò lệch quá 5\% so với \eqref{eq:Qnp}; diện tích chọn nhỏ hơn diện tích cần; độ chuyển hóa dưới 98\%.
+\end{document}

@@ -104,7 +104,7 @@ def khoi(T):
 def h_khoi(m, Tg, Tw):
     rho, mu, k, cp = khoi(Tg)
     Re = m / A_k * D_h / mu; Pr = mu * cp / k
-    Nu = max(4.36, .023 * Re ** .8 * Pr ** .4 if Re > 4000 else 4.36 + (0.023 * 4000 ** .8 * Pr ** .4 - 4.36) * max(0, (Re - 1000) / 3000))
+    Nu = max(4.36, .023 * Re ** .8 * Pr ** .3 if Re > 4000 else 4.36 + (0.023 * 4000 ** .8 * Pr ** .3 - 4.36) * max(0, (Re - 1000) / 3000))   # khói bị làm nguội: Pr^0,3
     Nu *= 1 + 3.5 * D_h / ((D_vo + D_ng) / 2)
     hc = Nu * k / D_h
     hg = EPS_K * SB * (Tg ** 2 + Tw ** 2) * (Tg + Tw)
@@ -263,7 +263,7 @@ Q_khoira = hkhoi(sp, Tra0) / 1000            # kW, nhiệt vật lý khói ra kh
 yk = 100 * sp / sp.sum()
 O2_kho = 100 * sp[2] / (sp.sum() - sp[1])
 eta_lo = Q_hd / P_nl * 100
-V_khoi = sp.sum() * .022414 * 3600           # Nm3/h
+V_khoi = sp.sum() * .024465 * 3600           # Nm3/h ở 25 độC, 101,3 kPa (QCVN 19:2024)
 # sấy nguyên liệu bằng khói thải
 W1, W2 = .3391, .10
 m_w_say = m_kho * (W1 / (1 - W1) - W2 / (1 - W2))
@@ -271,7 +271,7 @@ Q_say_lt = (m_w_say * (4.19 * 60 + 2360) + m_kho * 1.5 * 60 + m_am * 4.19 * 60) 
 Q_khoi_dung = (hkhoi(sp, Tra0) - hkhoi(sp, 120 + K0)) / 1000
 eta_can_say = 100 * Q_say_lt / Q_khoi_dung
 # các phương án bù nhiệt
-LHV_THAN, LHV_DN = 30.0, 22.0                # MJ/kg (than: Gracia 32-33, trừ dự phòng tro; dầu nặng: giả thiết)
+LHV_THAN, LHV_DN = 30.0, 22.0                # MJ/kg (than: Gracia 32-33, trừ dự phòng tro; dầu nặng: chọn)
 bu_than = P_lpg / 1e6 / LHV_THAN * 3600
 bu_dau = P_lpg / 1e6 / LHV_DN * 3600
 
@@ -366,14 +366,15 @@ V_dem = tt.m_bm * .5 / RHO_SK / .7           # m3, ngăn đệm 30 phút giữa 
 t_moc = 15.                                  # phút, chu kỳ van kép
 # làm nguội than
 T_tr = 60.
-Q_ng = tt.m_than / 3600 * 1.45 * (T_LO - T_tr)                 # kW
+CP_THAN = 1.39 + .36e-3 * ((T_LO + T_tr) / 2 + K0)              # kJ/(kg K), Basu
+Q_ng = tt.m_than / 3600 * CP_THAN * (T_LO - T_tr)                 # kW
 U_ng = 20.
 dTa, dTb = T_LO - 37, T_tr - 32
 dTlm = (dTa - dTb) / math.log(dTa / dTb)
 D_ng2 = .1023
 A_ng = Q_ng * 1000 / (U_ng * dTlm)
 L_ng = A_ng / (math.pi * D_ng2 * .35)
-L_ngc = 1.6
+L_ngc = 1.8
 m_nuoc_ng = Q_ng / (4.18 * 5) * 3600
 V_than_ng = tt.m_than * 24 / RHO_THAN
 # buồng đốt
@@ -386,6 +387,7 @@ v_k = G0['mA'] / khoi((T_KV + Tra0 - K0) / 2 + K0)[0] / A_k
 Rek = h_khoi(G0['mA'], (T_KV + K0 + Tra0) / 2, 900)
 dp_k = (.04 * L_xoan / D_h + 5) * khoi((T_KV + K0 + Tra0) / 2)[0] * v_k ** 2 / 2
 T_vo = 30 + qmat((T_KV + K0 + Tra0) / 2) / (HO * 2 * math.pi * (D_vo / 2 + .003 + DAY_CN))
+T_vom = 30 + qmat(T_KV + K0) / (HO * 2 * math.pi * (D_vo / 2 + .003 + DAY_CN))   # tại cửa khói vào
 # khối lượng và khởi động
 kl_ong = q_ong / g * 3.3; kl_vit = q_truc / g * 3.5
 kl_ao = math.pi * D_vo * .003 * RHO_T * (L_gn + .2) + math.pi / 4 * (D_vo ** 2 - D_ng ** 2) * .003 * RHO_T * L_gn / B_xoan
@@ -403,7 +405,7 @@ P_sk = tt.m_kho * LHV_CP / 3.6
 P_than = tt.m_than * LHV_THAN / 3.6
 P_long = P_sk - P_than - tt.P_khi            # kW, phần còn lại (kể cả sai số khép kín)
 LHV_hc = P_long * 3.6 / tt.m_hc
-dien = {'vit': .37, 'cap': .18, 'ng': .18, 'quat': .25, 'khoi': .37, 'esp': .15, 'bomdau': .37, 'bomnuoc': .37, 'thap': .18, 'sayong': .60, 'dk': .20}
+dien = {'vit': .37, 'cap': .18, 'ng': .18, 'quat': .25, 'khoi': .37, 'esp': .15, 'bomdau': .37, 'bomnuoc': .37, 'thap': .18, 'sayong': .80, 'sayesp': .10, 'dk': .20}
 P_dien_dat = sum(dien.values()); P_dien = P_dien_dat * .6
 
 # ===================== XUẤT =====================
@@ -411,7 +413,7 @@ for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 100
                 ('goc', math.degrees(goc) * 2, 0), ('cung', cung * 1000, 0), ('dcung', day_cung * 1000, 0), ('khe', khe * 1000, 1), ('Lgn', L_gn, 2), ('qhien', q_hien / 1e6, 2), ('Hboc', H_BOC / 1e6, 2),
                 ('mk', mk0 * 3600, 1), ('Tra', Tra0 - K0, 0), ('TrA', G0['TrA'] - K0, 0), ('TrB', G0['TrB'] - K0, 0), ('mA', G0['mA'] * 3600, 1), ('mB', G0['mB'] * 3600, 1), ('LA', L_A, 2), ('LB', L_B, 2), ('XA', 100 * G0['XA'], 0), ('QB', G0['QB'] / 1000, 2), ('QA', (Q_hd - G0['QB']) / 1000, 2), ('Tw', Tw_max, 0), ('Qhd', Q_hd / 1000, 2), ('Qlt', Q_lt, 2), ('Qmat', Q_mat / 1000, 2), ('X', 100 * Xc, 2), ('zsay', z_say, 2), ('znn', z99, 2), ('zmot', z_nua, 2), ('vgn', v_gn, 0),
                 ('qrmax', p[:, 6].max(), 2), ('hsd', p[len(p) // 10, 10], 1), ('hsc', p[-1, 10], 1), ('hwd', p[len(p) // 2, 12], 1), ('hbd', p[len(p) // 10, 13], 1), ('hbc', p[-1, 13], 1), ('hk', p[len(p) // 2, 11], 1),
-                ('hc', Rek[1], 1), ('hg', Rek[2], 1), ('hhai', Rek[3], 1), ('Rek', Rek[4], 0), ('vk', v_k, 1), ('Dh', D_h * 1000, 0), ('Lxoan', L_xoan, 1), ('dpk', dp_k, 0), ('Tvo', T_vo, 0), ('tcx', t_cx, 0),
+                ('hc', Rek[1], 1), ('hg', Rek[2], 1), ('hhai', Rek[3], 1), ('Rek', Rek[4], 0), ('vk', v_k, 1), ('Dh', D_h * 1000, 0), ('Lxoan', L_xoan, 1), ('dpk', dp_k, 0), ('Tvo', T_vo, 0), ('Tvom', T_vom, 0), ('cpthan', CP_THAN, 2), ('hbmax', p[:, 13].max(), 0), ('hbdau', p[0, 13], 0), ('ed', P_dien * 24 / .3, 0), ('gLPG', m_lpg * 3600 * 24 / .3, 0), ('Tsmax', p[:, 1].max(), 0), ('zTsmax', p[p[:, 1].argmax(), 0], 1), ('Qct', (tt.Q1 + tt.Q2) / 1000 + Q_ng, 2), ('mct', ((tt.Q1 + tt.Q2) / 1000 + Q_ng) * 3.6 / (4.18 * 5), 2), ('mbh', ((tt.Q1 + tt.Q2) / 1000 + Q_ng) * 3600 / 2430, 1), ('kquydoi', (20.9 - 4) / (20.9 - O2_kho), 2), ('tcx', t_cx, 0),
                 ('Lkk', L0_k, 1), ('LPG', m_lpg * 3600, 2), ('LPGng', m_lpg * 3600 * 24, 1), ('Plpg', P_lpg / 1000, 1), ('Pkkn', P_kkn / 1000, 1), ('Pnl', P_nl / 1000, 1), ('mkk', m_kk * 3600, 1), ('lam', lam, 2), ('Tad', T_ad, 0),
                 ('yCOhai', yk[0], 1), ('yHhaiO', yk[1], 1), ('yOhai', yk[2], 1), ('yNhai', yk[3], 1), ('Okho', O2_kho, 1), ('Vkhoi', V_khoi, 0), ('Qkra', Q_khoira, 1), ('etalo', eta_lo, 0), ('tykkn', 100 * P_kkn / P_nl, 0),
                 ('mwsay', m_w_say, 2), ('Qsay', Q_say_lt, 1), ('Qkd', Q_khoi_dung, 1), ('etasay', eta_can_say, 0), ('buthan', bu_than, 2), ('butyle', 100 * bu_than / tt.m_than, 0), ('budau', bu_dau, 2), ('budautyle', 100 * bu_dau / tt.kg(tt.L1), 0),
@@ -430,8 +432,9 @@ SO = {'ptthan': 100 * tt.m_than / tt.m_bm, 'ptkhi': 100 * tt.m_khi / tt.m_bm, 'p
       'Qhd': Q_hd / 1000, 'Qkra': Q_khoira, 'zLA': L_A, 'n': n_vit, 'zL': L_gn, 'goc': math.degrees(goc)}
 with open(os.path.join(OUT, 'Du_lieu', 'khi.dat'), 'w') as fo:
     fo.write('k x\n')
-    for k, a in zip(('CO2', 'CO', 'CH4', 'C2H4', 'C2H6', 'C3', 'H2'), tt.xk):
-        fo.write(f'{k} {100 * a:.2f}\n')
+    ti_le = dict(zip(('CO2', 'CO', 'CH4', 'C2H4', 'C2H6', 'C3', 'H2'), tt.xk))
+    for k in ('CO2', 'CO', 'CH4', 'H2', 'C2H6', 'C2H4', 'C3'):      # đúng thứ tự nhãn trục trong báo cáo
+        fo.write(f'{k} {100 * ti_le[k]:.2f}\n')
 with open(os.path.join(OUT, 'Du_lieu', 'co_cau.csv'), 'w', encoding='utf-8') as fo:
     fo.write('k,nuoc,nhe,tg,nang,khi\n')
     w = lambda a, *ks: sum(a[tt.ten.index(k)] * tt.MW[tt.ten.index(k)] for k in ks)
@@ -455,3 +458,21 @@ if __name__ == '__main__':
     print()
     for r in rows: print([round(x, 2) for x in r])
     for r in rt: print([round(x, 2) for x in r])
+
+# ===================== BẢNG PHỤ LỤC B =====================
+def bang(ten_tep, hang):
+    with open(os.path.join(OUT, 'Du_lieu', ten_tep), 'w', encoding='utf-8') as fo:
+        fo.writelines(' & '.join(h) + r' \\' + '\n' for h in hang)
+
+
+dau_phay = lambda x, n: f'${x:.{n}f}$'.replace('.', '{,}')
+doc = np.loadtxt(os.path.join(OUT, 'Du_lieu', 'lo_doc_truc.dat'), skiprows=1)     # z T Tw Tg X W q ...
+bang('bang_lo.tex', [(dau_phay(r[0], 2), *(dau_phay(r[i], 0) for i in (1, 2, 3)), dau_phay(r[5], 0), dau_phay(r[4], 1), dau_phay(r[6], 2))
+                     for r in (doc[np.argmin(abs(doc[:, 0] - z))] for z in np.arange(.2, 3.01, .2))])
+h = []
+for nm, tep in (('E-101', 'cap1.dat'), ('E-102', 'cap2.dat')):
+    c = np.loadtxt(os.path.join(OUT, 'Du_lieu', tep), skiprows=1)                 # T Tw U A Tm Z
+    for i in (0, 9, 19, 29, 39, 49, 59):
+        r = c[i]
+        h.append((nm, dau_phay(r[0], 0), dau_phay(r[1], 0), dau_phay(r[4], 1), dau_phay(r[5], 2), dau_phay(r[2], 1), dau_phay(r[3], 2)))
+bang('bang_ngung.tex', h)
