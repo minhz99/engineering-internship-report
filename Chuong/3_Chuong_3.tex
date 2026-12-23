@@ -183,11 +183,11 @@ Sơ đồ dòng công nghệ được trình bày ở Hình~\ref{fig:pfd}, trong
 \label{fig:pfd}
 \end{sidewaysfigure}
 
-Sinh khối có độ ẩm 10\% đi từ phễu qua ngăn đệm có hai van chặn và được vít cấp liệu F-101 đưa vào lò. Khí nitơ được thổi chèn vào ngăn đệm để không khí không theo liệu vào lò. Trong lò R-101, vít đẩy liệu đi qua ống được khói nóng bao quanh, nhờ đó liệu lần lượt được sấy, nung nóng và phân hủy tới 500\doC{}. Than rơi xuống vít làm nguội S-102 rồi được chứa trong thùng kín T-103.
+Sinh khối có độ ẩm 10\% đi từ phễu qua ngăn đệm có hai van chặn và được vít cấp liệu F-101 đưa vào lò. Khí nitơ được thổi chèn vào ngăn đệm để không khí không theo liệu vào lò. Trong lò R-101, vít đẩy liệu đi qua ống được khói nóng bao quanh, nhờ đó liệu lần lượt được sấy, nung nóng và phân hủy tới 500\doC{}. Than rơi xuống vít làm nguội S-102, qua hai van chặn làm việc luân phiên rồi được chứa trong thùng kín T-103.
 
 Hỗn hợp hơi -- khí rời lò ở khoảng 500\doC{} và được dẫn qua đoạn ống có gia nhiệt bù tới xyclon X-101. Toàn bộ đoạn này được giữ trên 450\doC{} để hắc ín chưa ngưng, còn bụi than được tách trước khi dòng khí gặp bề mặt ướt. Trong E-101, hơi đi từ trên xuống trong các ống thẳng đứng, dầu tải nhiệt 95\doC{} đi phía vỏ. Dầu nặng ngưng trên vách ống và chảy cùng chiều với khí xuống hộp góp dưới. Khí ra ở 120\doC{} mang theo sương dầu đi vào ESP B-101, tại đó các giọt dầu bám lên vách ống, chảy xuống và nhập chung về bồn T-101.
 
-Sau ESP, khí được làm nguội xuống 40\doC{} trong E-102 bằng nước tuần hoàn, nước cùng các chất hữu cơ nhẹ ngưng lại và chảy về bồn T-102. Bình V-101 tách các giọt cuốn theo, còn quạt K-101 tạo sức hút để giữ áp suất trong lò dương nhẹ. Khí không ngưng đi qua bít thủy lực V-102, có nhiệm vụ chống cháy ngược, rồi vào buồng đốt H-101. Tại đây, nhiên liệu bù và không khí được cấp thêm để khói đạt khoảng 850\doC{}. Khói sau khi qua áo lò còn khoảng \zTra{}\doC{} và được dẫn tới cụm sấy nguyên liệu.
+Sau ESP, khí được làm nguội xuống 40\doC{} trong E-102 bằng nước tuần hoàn, nước cùng các chất hữu cơ nhẹ ngưng lại và chảy về bồn T-102. Bình V-101 tách các giọt cuốn theo, còn quạt K-101 tạo sức hút để giữ áp suất trong lò dương nhẹ. Khí không ngưng đi qua bít thủy lực V-102, có nhiệm vụ chống cháy ngược, rồi vào buồng đốt H-101. Tại đây, nhiên liệu bù và không khí được cấp thêm để khói đạt khoảng 850\doC{}. Khói sau khi qua áo lò còn khoảng \zTra{}\doC{} và được dẫn tới cụm sấy nguyên liệu. Ngoài các dòng làm việc thường xuyên trên Hình~\ref{fig:pfd}, hệ thống có nhánh xả ra đuốc, chỉ dùng khi khởi động hoặc khi có sự cố (Chương~\ref{chuong8}).
 
 \subsection{Lý do chọn các mức nhiệt độ}
 
@@ -204,7 +204,7 @@ Hình~\ref{fig:muc-nhiet} tổng hợp các mức nhiệt độ này dọc theo 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=6.4cm, minor tick num=0, ylabel={Nhiệt độ ($^\circ$C)}, ymin=0, ymax=560, xmin=0.5, xmax=8.5, xtick={1,...,8}, xticklabels={Nạp liệu,Lò,Ống nóng,Xyclon,Ra E-101,Ra ESP,Ra E-102,Quạt}, x tick label style={rotate=28,anchor=east,font=\scriptsize}]
+\begin{axis}[bdo, height=5.4cm, minor tick num=0, ylabel={Nhiệt độ ($^\circ$C)}, ymin=0, ymax=560, xmin=0.5, xmax=8.5, xtick={1,...,8}, xticklabels={Nạp liệu,Lò,Ống nóng,Xyclon,Ra E-101,Ra ESP,Ra E-102,Quạt}, x tick label style={rotate=28,anchor=east,font=\scriptsize}]
 \addplot[mdo, mark=*, mark size=2pt] coordinates {(1,25) (2,500) (3,480) (4,460) (5,120) (6,120) (7,40) (8,40)};
 \addplot[black, dashed, thin] coordinates {(0.5,\giatriTdhc) (8.5,\giatriTdhc)} node[pos=0.98, above left, font=\scriptsize]{điểm sương chất nặng: \sTdhc{}\,$^\circ$C};
 \addplot[mxanh, dashed, thin] coordinates {(0.5,\giatriTdnuoc) (8.5,\giatriTdnuoc)} node[pos=0.02, above right, font=\scriptsize]{};
@@ -234,12 +234,12 @@ H-101 & Buồng đốt khí & Đốt khí không ngưng và nhiên liệu bù, c
 S-102, T-103 & Vít làm nguội, thùng than & Hạ than xuống 60\doC{}, chứa kín \\
 X-101 & Xyclon nóng & Tách bụi than \\
 E-101 & Bộ ngưng cấp 1 & Làm nguội khí đến 120\doC{}, thu dầu nặng \\
-B-101 & Thiết bị lọc tĩnh điện (ESP) & Thu sương dầu \\
+B-101 & Lọc tĩnh điện (ESP) & Thu sương dầu \\
 E-102 & Bộ ngưng cấp 2 & Làm nguội khí đến 40\doC{}, thu pha nước \\
 V-101 & Bình tách giọt & Bảo vệ quạt \\
 K-101 & Quạt hút phòng nổ & Giữ áp suất lò \\
-V-102 & Bít thủy lực & Chống cháy ngược, ngăn khí chảy ngược \\
-T-101, T-102 & Bồn dầu nặng, bồn pha nước & Chứa sản phẩm trong 7 ngày \\
+V-102 & Bít thủy lực & Chống cháy và chảy ngược \\
+T-101, T-102 & Bồn dầu, bồn pha nước & Chứa sản phẩm trong 7 ngày \\
 P-101, E-103, V-103 & Bơm, bộ làm nguội dầu, bình giãn nở & Vòng dầu tải nhiệt \\
 CT-101, P-102 & Tháp giải nhiệt, bơm nước & Vòng nước làm mát \\
 \bottomrule
