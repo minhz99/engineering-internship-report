@@ -155,9 +155,21 @@ iW = nK
 C_sk = m_kho * (1 - TRO) * UC
 nC = np.array([1, 1, 1, 2, 2, 3, 0])
 C_khi = float((m_khi / MWk * xk * nC).sum() * .012011)
-C_than = m_than * .80
-C_hc = C_sk - C_khi - C_than
-put('Ccan', 100 * C_hc / m_hc, 1); put('Csk', C_sk, 2); put('Ckhi', C_khi, 2); put('Cthan', C_than, 2); put('Chc', C_hc, 2)
+C_than = m_than * .756                 # Yang 2014
+# cacbon và nhiệt trị thấp (MJ/kg) của cấu tử hữu cơ: C, H, O từ công thức phân tử; oligome lấy C65 H6 O29 (% khối lượng)
+_ct = {'acetic acid': (2, 4, 2, 13.1), 'hydroxyacetone': (3, 6, 2, None), 'methanol': (1, 4, 1, 19.9), 'furfural': (5, 4, 2, 23.4), 'phenol': (6, 6, 1, 31.0),
+       'm-cresol': (7, 8, 1, 32.6), 'guaiacol': (7, 8, 2, None), 'levoglucosan': (6, 10, 5, None)}
+LHV_CT, C_CT = {}, {}
+for k_, (c_, h_, o_, q_) in _ct.items():
+    mm = 12.011 * c_ + 1.008 * h_ + 15.999 * o_
+    c, h, o = 1201.1 * c_ / mm, 100.8 * h_ / mm, 1599.9 * o_ / mm
+    C_CT[k_] = c / 100
+    LHV_CT[k_] = q_ if q_ else .3491 * c + 1.1783 * h - .1034 * o - 2.442 * 9 * h / 100   # Channiwala - Parikh
+C_CT['oligome'] = .65
+LHV_CT['oligome'] = .3491 * 65 + 1.1783 * 6 - .1034 * 29 - 2.442 * 9 * 6 / 100
+C_hc = m_hc * sum(w * C_CT[k_] for k_, w in HC)
+put('Cong', C_than + C_khi + C_hc, 2); put('Ckhep', 100 * (C_than + C_khi + C_hc) / C_sk, 0); put('Cvao', 100 * sum(w * C_CT[k_] for k_, w in HC), 0)
+put('Csk', C_sk, 2); put('Ckhi', C_khi, 2); put('Cthan', C_than, 2); put('Chc', C_hc, 2)
 
 # ===================== 2. NGƯNG TỤ PHÂN ĐOẠN =====================
 V1, L1 = flash(F0, T_1 + K0)
@@ -298,8 +310,8 @@ A_esp = 2 * math.pi * b_esp * L_esp
 eta_esp = 1 - math.exp(-w_esp * A_esp / V_esp)
 eta_esp2 = 1 - math.exp(-.02 * A_esp / V_esp)
 v_esp = V_esp / (math.pi * b_esp ** 2)
-dl = 298.15 / (T_1 + K0)
-E_c = 3.1e6 * .82 * dl * (1 + .0308 / math.sqrt(dl * a_day))
+dl = 293.15 / (T_1 + K0)
+E_c = 3.126e6 * .82 * dl * (1 + .0301 / math.sqrt(dl * a_day))
 V_c = a_day * E_c * math.log(b_esp / a_day)
 
 # ===================== 6. BÌNH TÁCH GIỌT, BÍT THỦY LỰC, QUẠT =====================

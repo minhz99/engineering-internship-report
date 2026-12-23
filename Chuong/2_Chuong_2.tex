@@ -4,6 +4,7 @@
 \begin{document}
 
 \chapter{TỔNG QUAN VỀ NHIỆT PHÂN SINH KHỐI, THIẾT BỊ VÀ CHẤT LỎNG NHIỆT PHÂN}
+\chaptermark{TỔNG QUAN VỀ NHIỆT PHÂN SINH KHỐI}
 \label{chuong2}
 
 \section{Nguyên liệu sinh khối}
@@ -80,7 +81,7 @@ Chậm & Khoảng 400\doC{}; hơi và rắn lưu lâu & 30 (hai pha) & 35 & 35 \
 
 Theo Basu, quá trình nhiệt phân một hạt sinh khối gồm bốn giai đoạn chồng lấn nhau~\cite{Basu2013}. Hạt được sấy ở khoảng 100\doC{}, sau đó bắt đầu tách nước và giải phóng \ce{CO2}, \ce{CO} trong khoảng 100--300\doC{}. Giai đoạn nhiệt phân sơ cấp ở 200--600\doC{} tạo ra phần lớn hơi ngưng được, còn ở giai đoạn cuối, trên 300\doC{}, các phản ứng cracking thứ cấp tiếp tục phân hủy một phần hơi này. Phương trình tổng quát có dạng
 \begin{equation}
-\ce{C_nH_mO_p} \xrightarrow{\ \text{nhiệt}\ } \underbrace{\textstyle\sum \ce{C_xH_yO_z}}_{\text{hơi ngưng được}} + \underbrace{\ce{CO2} + \ce{CO} + \ce{CH4} + \ce{H2} + \ldots}_{\text{khí không ngưng}} + \ce{H2O} + \underbrace{\ce{C}}_{\text{than}}
+\ce{C_nH_mO_p} \xrightarrow{\ \text{nhiệt}\ } {\underbrace{\textstyle\sum \ce{C_xH_yO_z}}_{\text{hơi ngưng được}}} + {\underbrace{\ce{CO2} + \ce{CO} + \ce{CH4} + \ce{H2} + \ldots}_{\text{khí không ngưng}}} + \ce{H2O} + \underbrace{\ce{C}}_{\text{than}}
 \label{eq:np-tong}
 \end{equation}
 
@@ -112,7 +113,7 @@ Lignin & 141,3 & $1{,}2\times10^{8}$ & 0,20 & \zThL{}\doC{} \\
 \centering
 \begin{subfigure}{0.49\textwidth}\centering
 \begin{tikzpicture}
-\begin{axis}[bdonho, xlabel={Nhiệt độ (\,$^\circ$C)}, ylabel={Tốc độ thoát chất bốc (\%/$^\circ$C)}, xmin=150, xmax=600, ymin=0, ymax=1.2, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\begin{axis}[bdonho, xlabel={Nhiệt độ ($^\circ$C)}, ylabel={Tốc độ thoát chất bốc (\%/$^\circ$C)}, xmin=150, xmax=600, ymin=0, ymax=1.2, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
 \addplot[mla, dashed] table[x=T,y=rh]{Du_lieu/lo_dtg.dat};
 \addplot[mxanh, dashed] table[x=T,y=rc]{Du_lieu/lo_dtg.dat};
 \addplot[mnau, dashed] table[x=T,y=rl]{Du_lieu/lo_dtg.dat};
@@ -187,7 +188,7 @@ Lò quay có thân là ống trụ đặt hơi nghiêng và quay chậm, nhờ �
 
 \subsection{Lò tầng sôi}
 
-Trong lò tầng sôi, cát nóng được tạo sôi bằng khí trơ và truyền nhiệt rất nhanh cho các hạt sinh khối mịn. Theo bài giảng Công nghệ biến đổi nhiệt hóa sinh khối, lò tầng sôi bọt cho 70--75\% chất lỏng~\cite{BaiGiangCh4}. Đổi lại, nguyên liệu phải được nghiền nhỏ và lò cần nhiều khí tải. Lượng khí tải này làm loãng hơi, làm tăng tải của hệ thống ngưng tụ và kéo theo nhiều chất lỏng thất thoát.
+Trong lò tầng sôi, cát nóng được tạo sôi bằng khí trơ và truyền nhiệt rất nhanh cho các hạt sinh khối mịn. Lò tầng sôi bọt cho 70--75\% chất lỏng tính theo gỗ khô~\cite{Basu2013,Bridgwater2018}. Đổi lại, nguyên liệu phải được nghiền nhỏ và lò cần nhiều khí tải. Lượng khí tải này làm loãng hơi, làm tăng tải của hệ thống ngưng tụ và kéo theo nhiều chất lỏng thất thoát.
 
 \subsection{Lò vít tải}
 
@@ -196,7 +197,7 @@ Lò vít tải gồm một vít quay trong ống cố định được gia nhi�
 \begin{figure}[!htb]
 \centering
 \begin{subfigure}{0.48\textwidth}\centering
-\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\begin{tikzpicture}[scale=0.82, font=\scriptsize]
 \draw[thick, fill=gray!8] (0,0) rectangle (2.4,3);
 \fill[pattern=crosshatch dots, pattern color=mnau] (0.05,0.05) rectangle (2.35,1.9);
 \draw[thick] (-0.35,-0.25) rectangle (2.75,3.2);
@@ -208,7 +209,7 @@ Lò vít tải gồm một vít quay trong ống cố định được gia nhi�
 \caption{Tầng cố định}
 \end{subfigure}\hfill
 \begin{subfigure}{0.48\textwidth}\centering
-\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\begin{tikzpicture}[scale=0.82, font=\scriptsize]
 \begin{scope}[rotate=-5]
 \draw[thick, fill=gray!8] (0,0) rectangle (5,1.3);
 \fill[pattern=crosshatch dots, pattern color=mnau] (0.03,0.03) rectangle (4.97,0.33);
@@ -225,7 +226,7 @@ Lò vít tải gồm một vít quay trong ống cố định được gia nhi�
 \caption{Lò quay}
 \end{subfigure}\\[8pt]
 \begin{subfigure}{0.48\textwidth}\centering
-\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\begin{tikzpicture}[scale=0.82, font=\scriptsize]
 \draw[thick, fill=gray!8] (0,0)--(0,3)--(1.9,3)--(1.9,0)--(1.2,-0.6)--(0.7,-0.6)--cycle;
 \foreach \i in {1,...,70} {\pgfmathsetmacro{\xx}{0.12+1.66*rnd}\pgfmathsetmacro{\yy}{0.05+1.55*rnd}\fill[mnau] (\xx,\yy) circle (0.035);}
 \draw[dashed, thick] (0,0)--(1.9,0);
@@ -236,7 +237,7 @@ Lò vít tải gồm một vít quay trong ống cố định được gia nhi�
 \caption{Tầng sôi}
 \end{subfigure}\hfill
 \begin{subfigure}{0.48\textwidth}\centering
-\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\begin{tikzpicture}[scale=0.82, font=\scriptsize]
 \draw[thick, fill=gray!8] (0,0) rectangle (5.2,1.1);
 \fill[pattern=crosshatch dots, pattern color=mnau] (0.03,0.03) rectangle (5.17,0.4);
 \draw[thick, fill=black!35] (-0.4,0.47) rectangle (5.6,0.63);
@@ -254,7 +255,7 @@ Lò vít tải gồm một vít quay trong ống cố định được gia nhi�
 \label{fig:cac-lo}
 \end{figure}
 
-Nam và cộng sự so sánh ba loại lò trên cùng nguyên liệu rơm ở 500\doC{}. Lò tầng sôi cho hiệu suất dầu cao nhất là 43\%, lò mẻ cho hiệu suất than cao nhất là 48\%, còn lò vít tải cho hiệu suất dầu tương đương lò mẻ~\cite{Nam2015}. Kết quả này phù hợp với xu hướng ở Hình~\ref{fig:che-do}, theo đó tốc độ gia nhiệt càng nhanh và thời gian lưu của hơi càng ngắn thì lượng chất lỏng càng nhiều.
+Nam và cộng sự so sánh ba loại lò trên cùng nguyên liệu rơm ở 500\doC{}. Lò tầng sôi cho hiệu suất dầu cao nhất là 43\%, lò mẻ cho hiệu suất than cao nhất là 48\%, còn lò vít tải cho hiệu suất dầu tương đương lò mẻ~\cite{Nam2015}.
 
 \begin{table}[!htb]
 \centering
@@ -266,7 +267,7 @@ Nam và cộng sự so sánh ba loại lò trên cùng nguyên liệu rơm ở 5
 \textbf{Loại lò} & \textbf{Ưu điểm} & \textbf{Nhược điểm} & \textbf{Ảnh hưởng tới cụm tách lỏng} \\
 \midrule
 Tầng cố định & Đơn giản, rẻ & Gián đoạn, gia nhiệt chậm & Tải hơi dao động lớn \\
-Lò quay & Liên tục, dễ tính với nguyên liệu & Khó làm kín, cồng kềnh & Khí lọt làm loãng hơi, nguy cơ cháy \\
+Lò quay & Liên tục, thích ứng tốt với nguyên liệu & Khó làm kín, cồng kềnh & Khí lọt làm loãng hơi, nguy cơ cháy \\
 Tầng sôi & Hiệu suất lỏng cao nhất & Cần nghiền mịn, khí tải & Lưu lượng khí lớn, nhiều bụi than \\
 Vít tải & Liên tục, không cần khí tải, dễ điều chỉnh & Vít làm việc ở nhiệt độ cao, giới hạn công suất & Dòng hơi nhỏ, đậm đặc, ổn định \\
 \bottomrule
@@ -285,7 +286,7 @@ Báo cáo lấy $q_{kho}=1{,}6$\,MJ/kg, cận trên của dải công bố, đ�
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.8cm, xlabel={Độ ẩm nguyên liệu vào lò (\%)}, ylabel={Nhiệt hữu ích của lò (kW)}, xmin=0, xmax=40, ymin=0, legend pos=north west]
+\begin{axis}[bdo, height=5.0cm, xlabel={Độ ẩm nguyên liệu vào lò (\%)}, ylabel={Nhiệt hữu ích của lò (kW)}, xmin=0, xmax=40, ymin=0, legend pos=south east]
 \addplot[mdo] table[x=W,y=Qb]{Du_lieu/lo_am.dat};
 \addplot[mxanh] table[x=W,y=Qa]{Du_lieu/lo_am.dat};
 \addplot[black, dashed, thin, forget plot] coordinates {(10,0) (10,12)};
@@ -301,7 +302,7 @@ Báo cáo lấy $q_{kho}=1{,}6$\,MJ/kg, cận trên của dải công bố, đ�
 
 \subsection{Thành phần}
 
-Chất lỏng nhiệt phân là hỗn hợp của nước với hàng trăm hợp chất chứa oxy. Các nhóm chất chính gồm axit cacboxylic, chủ yếu là axit axetic, cùng với xeton, andehit, furan, phenol, đường khử nước như levoglucosan và các oligome có nguồn gốc lignin. Trong pha nước của nhiệt phân gỗ dẻ gai ở pilot 3\,kg/h, các chất có tỷ lệ diện tích pic lớn nhất trên sắc ký đồ là axeton, axit axetic, phenol và \textit{p}-cresol~\cite{Gracia2026}. 
+Chất lỏng nhiệt phân là hỗn hợp của nước với hàng trăm hợp chất chứa oxy. Các nhóm chất chính gồm axit cacboxylic, chủ yếu là axit axetic, cùng với xeton, andehit, furan, phenol, đường khử nước như levoglucosan và các oligome có nguồn gốc lignin.
 
 Theo khả năng ngưng tụ, các chất này được chia thành ba nhóm. Nhóm nặng gồm oligome lignin và levoglucosan, ngưng hoặc tạo sương ngay khi khí nguội xuống dưới khoảng 250--300\doC{} và gây bám dính mạnh. Nhóm trung gian gồm phenol, cresol, guaiacol và furfural, ngưng dần trong khoảng 60--150\doC{} tùy nồng độ. Nhóm nhẹ gồm nước, axit axetic và metanol, ngưng chủ yếu ở dưới 90\doC{}. Khoảng cách nhiệt độ giữa nhóm nặng và nhóm nhẹ, được thể hiện ở Hình~\ref{fig:vung-ngung}, là cơ sở để tách chất lỏng thành các phân đoạn khác nhau.
 
@@ -356,7 +357,7 @@ Trong phương pháp này, hơi tiếp xúc trực tiếp với chất lỏng ph
 
 \subsection{Ngưng tụ phân đoạn}
 
-Nhiều thiết bị ngưng được đặt nối tiếp ở nhiệt độ giảm dần để thu riêng các phần có nhiệt độ sôi khác nhau. Hiệu quả của cách làm này đã được nhiều nhóm nghiên cứu kiểm chứng. Mati và cộng sự giữ bộ ngưng thứ nhất ở 100--170\doC{} và bộ thứ hai ở 70\doC{}. Nhóm tác giả không phát hiện nước trong dầu của cấp đầu, trong khi dầu ở cấp 70\doC{} chứa 6,85\% nước và phần thu ở cấp cuối chứa trung bình 69,5\% nước~\cite{Mati2021}. Với thiết bị 10\,kg/h, Parku và cộng sự xác định cặp nhiệt độ 120\doC{} và 50\doC{} là tối ưu để thu pha nước giàu chất dễ phân hủy sinh học, đồng thời nhận thấy sản phẩm lỏng dễ tách thành hai pha khi cấp 1 xuống dưới 80\doC{}~\cite{Parku2023}. Charis và cộng sự mô phỏng quá trình nhiệt phân bụi gỗ thông và đề xuất giữ cấp 1 ở 96--110\doC{} để dầu chỉ chứa 2,4--4,4\% nước~\cite{Charis2021}. Các nghiên cứu này thống nhất rằng khi cấp đầu được giữ ở khoảng 100--120\doC{}, phần dầu nặng ít nước được tách khỏi phần lớn nước và axit.
+Nhiều thiết bị ngưng được đặt nối tiếp ở nhiệt độ giảm dần để thu riêng các phần có nhiệt độ sôi khác nhau. Hiệu quả của cách làm này đã được nhiều nhóm nghiên cứu kiểm chứng. Mati và cộng sự giữ bộ ngưng thứ nhất ở 100--170\doC{} và bộ thứ hai ở 70\doC{}. Nhóm tác giả không phát hiện nước trong dầu của cấp đầu, trong khi dầu ở cấp 70\doC{} chứa 6,85\% nước và phần thu ở cấp cuối chứa trung bình 69,5\% nước~\cite{Mati2021}. Với thiết bị 10\,kg/h, Parku và cộng sự xác định cặp nhiệt độ 120\doC{} và 50\doC{} là tối ưu để thu pha nước giàu chất dễ phân hủy sinh học, đồng thời nhận thấy sản phẩm lỏng dễ tách thành hai pha khi cấp 1 xuống dưới 80\doC{}~\cite{Parku2023}. Charis và cộng sự mô phỏng quá trình nhiệt phân bụi gỗ thông và đề xuất giữ cấp 1 ở 96--110\doC{} để dầu chỉ chứa 2,4--4,4\% nước~\cite{Charis2021}. Dù chọn các dải nhiệt độ khác nhau, các nghiên cứu này đều cho thấy khi cấp đầu được giữ ở khoảng 100\doC{} trở lên, phần dầu nặng ít nước được tách khỏi phần lớn nước và axit.
 
 \subsection{Tách sol khí}
 

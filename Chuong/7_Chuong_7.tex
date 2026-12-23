@@ -6,7 +6,7 @@
 \chapter{PHÂN TÍCH NĂNG LƯỢNG CỦA HỆ THỐNG}
 \label{chuong7}
 
-Chương~\ref{chuong5} đã xác định nhiệt hữu ích của lò và lượng nhiên liệu của buồng đốt ở công suất định mức. Chương này phân tích nhiệt lượng đó được dùng vào việc gì, bị mất ở đâu và có thể thu hồi đến mức nào. Phép phân tích đi từ cụm lò -- buồng đốt, qua các phương án tận dụng nhiệt khói và nguồn nhiên liệu bù, tới cân bằng năng lượng của toàn hệ thống.
+Chương~\ref{chuong5} đã xác định nhiệt hữu ích của lò và lượng nhiên liệu của buồng đốt ở công suất định mức. Chương này phân tích cơ cấu sử dụng nhiệt, các tổn thất và mức nhiệt có thể thu hồi. Phép phân tích đi từ cụm lò -- buồng đốt, qua các phương án tận dụng nhiệt khói và nguồn nhiên liệu bù, tới cân bằng năng lượng của toàn hệ thống.
 
 \section{Cân bằng nhiệt của cụm lò -- buồng đốt}
 
@@ -15,17 +15,17 @@ Chương~\ref{chuong5} đã xác định nhiệt hữu ích của lò và lượ
 Nhiệt hữu ích cấp cho liệu được chia thành bốn phần, gồm nhiệt dùng cho ẩm, nhiệt nung chất khô tới nhiệt độ quy ước của phản ứng $T_{pu}=330$\doC{}, nhiệt của phản ứng cùng quá trình hóa hơi, và nhiệt nung phần than còn lại tới 500\doC{}. Tổng của chúng được viết dưới dạng
 \begin{equation}
 \begin{aligned}
-\dot Q_{np} ={}& \underbrace{\dot m_{am}\,q_{H_2O}}_{\dot Q_{am}} + \underbrace{\dot m_{kho}\,c_{go}(T_{pu}-T_0)}_{\dot Q_{nung}} + \underbrace{\dot m_{kho}(1-Y_{than})\,\Delta h_b}_{\dot Q_{pu}} \\
-&+ \underbrace{\dot m_{kho}\,Y_{than}\,\bar c_{than}(500-T_{pu})}_{\dot Q_{than}}
+\dot Q_{np} ={}& {\underbrace{\dot m_{am}\,q_{H_2O}}_{\dot Q_{am}}} + {\underbrace{\dot m_{kho}\,c_{go}(T_{pu}-T_0)}_{\dot Q_{nung}}} + {\underbrace{\dot m_{kho}(1-Y_{than})\,\Delta h_b}_{\dot Q_{pu}}} \\
+&+ {\underbrace{\dot m_{kho}\,Y_{than}\,\bar c_{than}(500-T_{pu})}_{\dot Q_{than}}}
 \end{aligned}
 \label{eq:co-cau-nhiet}
 \end{equation}
-Thay số vào \eqref{eq:co-cau-nhiet}, bốn thành phần lần lượt bằng \zQam{}, \zQnung{}, \zQpu{} và \zQnthan{}\,kW, cộng lại thành \zQlt{}\,kW, đúng bằng nhu cầu tính theo \eqref{eq:Qnp}. Hình~\ref{fig:co-cau-nhiet} cho thấy phản ứng và hóa hơi sản phẩm chiếm hơn một nửa nhiệt hữu ích. Phần này gắn với bản chất của nguyên liệu nên không thể cắt giảm bằng giải pháp thiết bị. Ngược lại, nhiệt dành cho ẩm chiếm gần một phần năm dù độ ẩm vào lò chỉ là 10\%, vì vậy khâu sấy trước khi nạp có ảnh hưởng rõ rệt tới tiêu hao nhiên liệu.
+Thay số vào \eqref{eq:co-cau-nhiet}, bốn thành phần lần lượt bằng \zQam{}, \zQnung{}, \zQpu{} và \zQnthan{}\,kW, cộng lại thành \zQlt{}\,kW. Tổng này trùng với \eqref{eq:Qnp} vì $\Delta h_b$ đã được xác định từ điều kiện khép kín nhiệt ở Chương~\ref{chuong5}. Hình~\ref{fig:co-cau-nhiet} cho thấy phản ứng và hóa hơi sản phẩm chiếm hơn một nửa nhiệt hữu ích. Phần này gắn với bản chất của nguyên liệu nên không thể cắt giảm bằng giải pháp thiết bị. Ngược lại, nhiệt dành cho ẩm chiếm gần một phần năm dù độ ẩm vào lò chỉ là 10\%, vì vậy khâu sấy trước khi nạp có ảnh hưởng rõ rệt tới tiêu hao nhiên liệu.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, ybar, height=5.6cm, bar width=30pt, ymin=0, ymax=4.2, minor tick num=0, xmajorgrids=false, ylabel={Công suất nhiệt (kW)}, xmin=0.4, xmax=4.6, xtick={1,2,3,4}, xticklabels={Ẩm,Nung chất khô,{Phản ứng, hóa hơi},Nung than}, xticklabel style={text height=1.7ex, text depth=0.5ex, font=\footnotesize}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\footnotesize}]
+\begin{axis}[bdo, ybar, height=4.9cm, bar width=30pt, ymin=0, ymax=4.2, minor tick num=0, xmajorgrids=false, ylabel={Công suất nhiệt (kW)}, xmin=0.4, xmax=4.6, xtick={1,2,3,4}, xticklabels={Ẩm,Nung chất khô,{Phản ứng, hóa hơi},Nung than}, xticklabel style={text height=1.7ex, text depth=0.5ex, font=\footnotesize}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\footnotesize}]
 \addplot[fill=mcam!65, draw=mcam!80!black] coordinates {(1,\giatriQam)[\zQam] (2,\giatriQnung)[\zQnung] (3,\giatriQpu)[\zQpu] (4,\giatriQnthan)[\zQnthan]};
 \end{axis}
 \end{tikzpicture}
@@ -64,7 +64,7 @@ Sai số khép kín & -- & \zqdu{} \\
 \end{tabular}
 \end{table}
 
-Hiệu suất tính theo phương pháp nghịch khớp với giá trị \zetalo{}\% ở \eqref{eq:eta-lo}, sai số khép kín chỉ \zqdu{}\%. Tổn thất lớn nhất là nhiệt theo khói ra, chiếm \zqkhoi{}\% công suất nhiên liệu. Nguyên nhân nằm ở lượng không khí pha loãng: để hạ khói xuống 850\doC{} trước khi vào áo lò, hệ số không khí thừa chung phải bằng \zlam{}, nên lưu lượng khói lớn hơn nhiều so với lượng sinh ra khi cháy vừa đủ. Tổn thất này vì vậy không thể giảm bằng cách bớt không khí mà chỉ có thể thu hồi ở phía sau lò.
+Hiệu suất tính theo phương pháp nghịch khớp với giá trị \zetalo{}\% ở \eqref{eq:eta-lo}, sai số khép kín chỉ \zqdu{}\%. Tổn thất lớn nhất là nhiệt theo khói ra, chiếm \zqkhoi{}\% công suất nhiên liệu. Nguyên nhân nằm ở lượng không khí pha loãng: để hạ khói xuống 850\doC{} trước khi vào áo lò, hệ số không khí thừa chung phải bằng \zlam{}, nên lưu lượng khói lớn hơn nhiều so với lượng sinh ra khi cháy vừa đủ. Khi nhiệt độ khói vào và chiều dài lò đã được ấn định, tổn thất này không thể giảm bằng cách bớt không khí mà phải thu hồi ở phía sau lò.
 
 \subsection{Ảnh hưởng của chiều dài lò và nhiệt độ khói}
 
@@ -74,7 +74,7 @@ Theo \eqref{eq:cb-nghich}, hiệu suất tăng khi khói rời lò nguội hơn 
 \centering
 \begin{subfigure}{0.49\textwidth}\centering
 \begin{tikzpicture}
-\begin{axis}[bdonho, xlabel={Nhiệt độ khói vào (\,$^\circ$C)}, ylabel={Hiệu suất cụm lò (\%)}, xmin=775, xmax=950, ymin=40, ymax=65]
+\begin{axis}[bdonho, xlabel={Nhiệt độ khói vào ($^\circ$C)}, ylabel={Hiệu suất cụm lò (\%)}, xmin=775, xmax=950, ymin=40, ymax=65]
 \addplot[mdo, mark=*, mark size=1.4pt] table[x=T,y=eta]{Du_lieu/lo_Tkhoi.dat};
 \addplot[black!60, dashed, thin] coordinates {(850,40) (850,65)}; \node[font=\scriptsize, anchor=west] at (axis cs:852,43) {điểm thiết kế};
 \end{axis}
@@ -96,15 +96,15 @@ Theo \eqref{eq:cb-nghich}, hiệu suất tăng khi khói rời lò nguội hơn 
 
 \section{Ảnh hưởng của độ ẩm nguyên liệu}
 
-Độ ẩm tác động tới năng lượng của hệ thống ở hai nơi. Trong lò, mỗi kilôgam nước cần 3,39\,MJ để đi từ thể lỏng tới hơi ở 500\doC{}, gấp hơn hai lần nhiệt nhiệt phân của một kilôgam chất khô. Ngoài ra, nhiệt này được cấp bằng khói ở nhiệt độ cao nên chịu thêm toàn bộ tổn thất của cụm lò. Mô hình ở Chương~\ref{chuong5} được giải lại với độ ẩm từ 5 đến 25\% và cùng lưu lượng chất khô, kết quả được vẽ ở Hình~\ref{fig:am-lpg}.
+Độ ẩm tác động tới năng lượng của hệ thống ở hai nơi. Trong lò, mỗi kilôgam nước cần 3,39\,MJ để đi từ thể lỏng tới hơi ở 500\doC{}, gấp hơn hai lần nhu cầu nhiệt để nhiệt phân một kilôgam chất khô. Ngoài ra, nhiệt này được cấp bằng khói ở nhiệt độ cao nên chịu thêm toàn bộ tổn thất của cụm lò. Mô hình ở Chương~\ref{chuong5} được giải lại với độ ẩm từ 5 đến 25\% và cùng lưu lượng chất khô, kết quả được vẽ ở Hình~\ref{fig:am-lpg}.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.8cm, axis y line*=left, xlabel={Độ ẩm nguyên liệu vào lò (\%)}, ylabel={LPG bù (kg/h)}, xmin=5, xmax=25, ymin=0, ymax=1.2, ylabel style={mxanh}]
+\begin{axis}[bdo, height=5.1cm, axis y line*=left, xlabel={Độ ẩm nguyên liệu vào lò (\%)}, ylabel={LPG bù (kg/h)}, xmin=5, xmax=25, ymin=0, ymax=1.2, ylabel style={mxanh}]
 \addplot[mxanh, mark=*, mark size=1.4pt] table[x=W,y=LPG]{Du_lieu/lo_amlpg.dat};
 \end{axis}
-\begin{axis}[bdo, height=5.8cm, axis y line*=right, axis x line=none, grid=none, ylabel={Nhiệt hữu ích (kW)}, xmin=5, xmax=25, ymin=0, ymax=12, ylabel style={mdo}]
+\begin{axis}[bdo, height=5.1cm, axis y line*=right, axis x line=none, grid=none, ylabel={Nhiệt hữu ích (kW)}, xmin=5, xmax=25, ymin=0, ymax=12, ylabel style={mdo}]
 \addplot[mdo, mark=square*, mark size=1.4pt] table[x=W,y=Q]{Du_lieu/lo_amlpg.dat};
 \end{axis}
 \end{tikzpicture}
@@ -125,14 +125,16 @@ Nguyên liệu thu gom có độ ẩm $W_1=33{,}9$\% và cần được sấy xu
 \end{equation}
 Nhiệt cần cho khâu sấy gồm nhiệt nung nóng và hóa hơi lượng nước này cùng nhiệt nung phần liệu còn lại từ 25 tới 85\doC{}:
 \begin{equation}
-\dot Q_{say} = \frac{\dot m_{bh}\left(c_n\,\Delta T + r\right) + \left(\dot m_{kho}\,c_{go} + \dot m_{am}\,c_n\right)\Delta T}{3600} = \zQsay{}\ \text{kW}
+\dot Q_{say} = 1{,}1\times\frac{\dot m_{bh}\left(c_n\,\Delta T + r\right) + \left(\dot m_{kho}\,c_{go} + \dot m_{am}\,c_n\right)\Delta T}{3600} = \zQsay{}\ \text{kW}
 \label{eq:Qsay}
 \end{equation}
-với $\Delta T=60$\,K, $c_n=4{,}19$\,kJ/(kg\,K), $c_{go}=1{,}5$\,kJ/(kg\,K) và ẩn nhiệt $r=2.360$\,kJ/kg. Giá trị này bằng hơn một nửa nhiệt hữu ích của lò, nên khâu sấy phải được xét cùng với lò khi đánh giá năng lượng.
+với $\Delta T=60$\,K, $c_n=4{,}19$\,kJ/(kg\,K), $c_{go}=1{,}5$\,kJ/(kg\,K) và ẩn nhiệt $r=2.296$\,kJ/kg. Hệ số 1,1 kể đến tổn thất nhiệt của máy sấy. Giá trị này bằng hơn một nửa nhiệt hữu ích của lò, nên khâu sấy phải được xét cùng với lò khi đánh giá năng lượng.
 
 \subsection{Các nguồn nhiệt có thể thu hồi}
 
-Hệ thống có ba nguồn nhiệt thải đáng kể. Nguồn thứ nhất là khói ra khỏi áo lò ở \zTra{}\doC{}. Khi hạ khói xuống 120\doC{}, mức còn đủ cao để tránh ngưng ẩm trong ống khói, nhiệt thu được bằng \zQkd{}\,kW. Nguồn thứ hai là vòng dầu tải nhiệt của bộ ngưng E-101, mang \sQmot{}\,kW ở 92--97\doC{}. Nguồn thứ ba là nước làm mát của E-102, mang \sQhai{}\,kW nhưng chỉ ở 37\doC{} nên không có giá trị sử dụng cho khâu sấy. Bộ làm nguội than có tải \zQng{}\,kW và cũng thải nhiệt vào vòng nước ở nhiệt độ thấp này.
+Hệ thống có ba nguồn nhiệt thải đáng kể. Nguồn thứ nhất là khói ra khỏi áo lò ở \zTra{}\doC{}. Khi hạ khói xuống 120\doC{}, mức còn đủ cao để tránh ngưng ẩm trong ống khói, nhiệt thu được bằng \zQkd{}\,kW. Nguồn thứ hai là vòng dầu tải nhiệt của bộ ngưng E-101, mang \sQmot{}\,kW ở 92,5--97,5\doC{}. Nguồn thứ ba là nước làm mát của E-102, mang \sQhai{}\,kW nhưng chỉ ở 37\doC{} nên không có giá trị sử dụng cho khâu sấy. Bộ làm nguội than có tải \zQng{}\,kW và cũng thải nhiệt vào vòng nước ở nhiệt độ thấp này.
+
+Khói ở nhiệt độ trên 250\doC{} và còn chứa oxy có thể làm mùn cưa bắt cháy. Vì vậy, khói phải được trộn với một phần khí thải tuần hoàn của máy sấy để hạ xuống khoảng 150--200\doC{} trước khi tiếp xúc với nguyên liệu. Việc tuần hoàn không làm thay đổi cân bằng nhiệt vì khí vẫn rời máy sấy ở 120\doC{}.
 
 Khói có thể được dùng theo hai hướng, đó là sấy nóng không khí cấp cho buồng đốt và sấy nguyên liệu. Khi không khí được sấy nóng tới $T_{kk}$, cân bằng năng lượng của buồng đốt \eqref{eq:chay2} có thêm thành phần nhiệt vật lý của không khí:
 \begin{equation}
@@ -153,7 +155,7 @@ Hình~\ref{fig:thu-hoi-nhiet} cho kết quả tính $P_{ng}$ theo nhiệt độ 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=6.4cm, xlabel={Nhiệt độ không khí cấp cho buồng đốt (\,$^\circ$C)}, ylabel={Nhiên liệu mua ngoài $P_{ng}$ (kW)}, xmin=25, xmax=250, ymin=4, ymax=10, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ không khí cấp cho buồng đốt ($^\circ$C)}, ylabel={Nhiên liệu mua ngoài $P_{ng}$ (kW)}, xmin=25, xmax=250, ymin=4, ymax=10, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
 \addplot[mdo] table[x=T,y=PA]{Du_lieu/nl_kk.dat};
 \addplot[mxanh] table[x=T,y=PB]{Du_lieu/nl_kk.dat};
 \addplot[black!60, dashed, thin] coordinates {(\giatriTkkopt,4) (\giatriTkkopt,10)};
@@ -195,11 +197,11 @@ A_{kk} = \frac{\dot Q_{kk}}{U\,\Delta T_{lm}} = \zAskk{}\ \text{m}^2, \qquad \De
 A_{ao} = \frac{\zthAopt{}\times10^3}{40\times(95-70)} \approx \zAao{}\ \text{m}^2
 \label{eq:Aao}
 \end{equation}
-Cả hai bề mặt đều nhỏ và gia công được bằng thép tấm thông thường. Khi áo dầu nhận hết nhiệt của E-101, bộ làm nguội E-103 chỉ còn làm việc lúc máy sấy dừng, đồng thời tải của tháp giải nhiệt giảm hơn một phần ba. Hệ thống nên được chế tạo trước theo sơ đồ khói sấy nguyên liệu có áo dầu. Bộ sấy không khí có thể bổ sung sau, vì mức tiết kiệm thêm chỉ khoảng 1\,kW và phụ thuộc vào nhiệt độ khói đo được khi chạy thử.
+Cả hai bề mặt đều nhỏ và gia công được bằng thép tấm thông thường. Khi áo dầu nhận hết nhiệt của E-101, bộ làm nguội E-103 chỉ còn làm việc lúc máy sấy dừng, đồng thời tải của tháp giải nhiệt giảm hơn một phần ba. Hệ thống nên được chế tạo trước theo sơ đồ khói sấy nguyên liệu có áo dầu. Bộ sấy không khí có thể bổ sung sau, vì mức tiết kiệm thêm chỉ khoảng \zPAlech{}\,kW và phụ thuộc vào nhiệt độ khói đo được khi chạy thử.
 
 \section{Nguồn nhiên liệu bù và khả năng tự cấp nhiệt}
 
-Khí không ngưng chỉ đáp ứng \ztykkn{}\% công suất đốt nên cụm lò luôn cần nhiên liệu bù. Bảng~\ref{tab:bu-nhiet} so sánh ba nguồn có thể cấp \zPlpg{}\,kW này ở cấu hình cơ sở. Lượng dùng của mỗi loại được tính theo $\dot m = 3{,}6\,P_{LPG}/Q_t$, trong đó nhiệt trị thấp của than lấy 30\,MJ/kg và của dầu nặng lấy 22\,MJ/kg.
+Khí không ngưng chỉ đáp ứng \ztykkn{}\% công suất đốt nên cụm lò luôn cần nhiên liệu bù. Bảng~\ref{tab:bu-nhiet} so sánh ba nguồn có thể cấp \zPlpg{}\,kW này ở cấu hình cơ sở. Lượng dùng của mỗi loại được tính theo $\dot m = 3{,}6\,P_{LPG}/Q_t$, trong đó nhiệt trị thấp của than là \zLHVthan{}\,MJ/kg và của dầu nặng, tính từ thành phần ở Bảng~\ref{tab:dong}, là \zLHVdn{}\,MJ/kg.
 
 \begin{table}[!htb]
 \centering
@@ -231,15 +233,15 @@ với $T_0=298$\,K. Exergy hóa học của nhiên liệu khí được lấy b�
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, width=0.72\textwidth, xbar, height=5.8cm, bar width=13pt, xmin=0, xmax=60, minor tick num=0, ymajorgrids=false, xlabel={Tỷ lệ so với exergy của nhiên liệu (\%)}, ymin=0.4, ymax=4.6, ytick={1,2,3,4}, yticklabels={Theo khói ra,Truyền nhiệt và tổn thất vỏ,Exergy hữu ích,Cháy và pha loãng}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\footnotesize, anchor=west}]
-\addplot[fill=mtim!50, draw=mtim] coordinates {(\giatriexr,1)[\zexr\%] (\giatriextn,2)[\zextn\%] (\giatriexeta,3)[\zexeta\%] (\giatriexchay,4)[\zexchay\%]};
+\begin{axis}[bdo, width=0.72\textwidth, xbar, height=5.6cm, bar width=13pt, xmin=0, xmax=50, minor tick num=0, ymajorgrids=false, xlabel={Tỷ lệ so với exergy của nhiên liệu (\%)}, ymin=0.4, ymax=5.6, ytick={1,2,3,4,5}, yticklabels={Theo khói ra,Pha loãng khói,Truyền nhiệt và tổn thất vỏ,Exergy hữu ích,Quá trình cháy}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\footnotesize, anchor=west}]
+\addplot[fill=mtim!50, draw=mtim] coordinates {(\giatriexr,1)[\zexr\%] (\giatriexpl,2)[\zexpl\%] (\giatriextn,3)[\zextn\%] (\giatriexeta,4)[\zexeta\%] (\giatriexn,5)[\zexn\%]};
 \end{axis}
 \end{tikzpicture}
 \caption{Phân bố exergy của nhiên liệu trong cụm lò -- buồng đốt}
 \label{fig:exergy}
 \end{figure}
 
-Trong \zExnl{}\,kW exergy của nhiên liệu, khói vào áo lò chỉ còn mang \zExv{}\,kW, liệu nhận \zExhi{}\,kW và khói ra mang đi \zExr{}\,kW. Hiệu suất exergy của cụm lò là \zexeta{}\%, thấp hơn nhiều so với hiệu suất nhiệt \zetalo{}\%. Theo Hình~\ref{fig:exergy}, phần mất lớn nhất nằm ở quá trình cháy và pha loãng khói từ trên 1.700\doC{} xuống 850\doC{}, chứ không phải ở khói ra như kết luận của cân bằng nhiệt. Mức pha loãng này do giới hạn nhiệt độ vách quy định. Vì vậy, dùng vật liệu chịu nhiệt cao hơn hoặc tuần hoàn khói thay cho không khí lạnh là hướng cải thiện có cơ sở nhất về lâu dài.
+Trong \zExnl{}\,kW exergy của nhiên liệu, khói vào áo lò chỉ còn mang \zExv{}\,kW, liệu nhận \zExhi{}\,kW và khói ra mang đi \zExr{}\,kW. Hiệu suất exergy của cụm lò là \zexeta{}\%, thấp hơn nhiều so với hiệu suất nhiệt \zetalo{}\%. Theo Hình~\ref{fig:exergy}, phần mất lớn nhất nằm ở quá trình cháy với \zexn{}\%, chứ không phải ở khói ra như kết luận của cân bằng nhiệt. Phần này gắn với bản chất của phản ứng cháy nên khó giảm. Việc pha loãng khói từ khoảng 1.700\doC{} xuống 850\doC{} làm mất thêm \zexpl{}\%, và mức pha loãng này do giới hạn nhiệt độ vách quy định. Vì vậy, dùng vật liệu chịu nhiệt cao hơn hoặc tuần hoàn khói thay cho không khí lạnh có thể giảm được phần tổn thất do pha loãng.
 
 \section{Cân bằng năng lượng của toàn hệ thống}
 
@@ -250,21 +252,20 @@ Công suất điện lắp đặt của các thiết bị chạy liên tục đ�
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, width=0.76\textwidth, xbar, height=7.6cm, bar width=9pt, xmin=0, xmax=0.95, grid=none, minor tick num=0, xlabel={Công suất lắp đặt (kW)}, symbolic y coords={Giữ nhiệt ESP,ESP,Tháp giải nhiệt,Vít than,Vít cấp liệu,Đo lường và chiếu sáng,Quạt K-101,Bơm nước,Bơm dầu,Quạt khói,Vít lò,Gia nhiệt ống}, ytick=data, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize, anchor=west}]
-\addplot[fill=mxanh!60, draw=mxanh] coordinates {(0.20,Đo lường và chiếu sáng)[0{,}20] (0.15,ESP)[0{,}15] (0.18,Tháp giải nhiệt)[0{,}18] (0.18,Vít than)[0{,}18] (0.18,Vít cấp liệu)[0{,}18] (0.25,Quạt K-101)[0{,}25] (0.37,Bơm nước)[0{,}37] (0.37,Bơm dầu)[0{,}37] (0.37,Quạt khói)[0{,}37] (0.37,Vít lò)[0{,}37] (0.80,Gia nhiệt ống)[0{,}80] (0.10,Giữ nhiệt ESP)[0{,}10]};
+\begin{axis}[bdo, width=0.76\textwidth, xbar, height=7.4cm, bar width=8pt, xmin=0, xmax=0.95, grid=none, minor tick num=0, xlabel={Công suất lắp đặt (kW)}, symbolic y coords={Giữ nhiệt ESP,ESP,Tháp giải nhiệt,Vít than,Vít cấp liệu,Đo lường và chiếu sáng,Quạt K-101,Bồn T-101,Bơm nước,Bơm dầu,Quạt thông gió,Máy sấy,Quạt khói,Vít lò,Gia nhiệt ống}, ytick=data, yticklabel style={font=\scriptsize}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize, anchor=west}]
+\addplot[fill=mxanh!60, draw=mxanh] coordinates {(0.20,Đo lường và chiếu sáng)[0{,}20] (0.15,ESP)[0{,}15] (0.18,Tháp giải nhiệt)[0{,}18] (0.18,Vít than)[0{,}18] (0.18,Vít cấp liệu)[0{,}18] (0.25,Quạt K-101)[0{,}25] (0.30,Bồn T-101)[0{,}30] (0.37,Quạt thông gió)[0{,}37] (0.37,Máy sấy)[0{,}37] (0.37,Bơm nước)[0{,}37] (0.37,Bơm dầu)[0{,}37] (0.37,Quạt khói)[0{,}37] (0.37,Vít lò)[0{,}37] (0.80,Gia nhiệt ống)[0{,}80] (0.10,Giữ nhiệt ESP)[0{,}10]};
 \end{axis}
 \end{tikzpicture}
 \caption{Công suất điện lắp đặt của các thiết bị chạy liên tục}
 \label{fig:dien}
 \end{figure}
 
-Tổng công suất lắp đặt là \zPdat{}\,kW. Với hệ số sử dụng 0,6, công suất trung bình bằng khoảng \zPdien{}\,kW. Suất tiêu hao điện, LPG và khí nitơ cho một tấn nguyên liệu được tính theo
+Phần điện của bồn T-101 dùng cho cánh khuấy và giữ ấm. Tổng công suất lắp đặt là \zPdat{}\,kW. Với hệ số sử dụng 0,6, công suất trung bình bằng khoảng \zPdien{}\,kW. Suất tiêu hao điện và LPG cho một tấn nguyên liệu được tính theo
 \begin{align}
 e_d &= \frac{24\,\bar N}{G} = \frac{\zEng{}}{0{,}3} \approx \zed{}\ \text{kWh/tấn} \label{eq:tieu-hao}\\
-g_{LPG} &= \frac{24\,\dot m_{LPG}}{G} = \frac{\zLPGng{}}{0{,}3} \approx \zgLPG{}\ \text{kg/tấn} \label{eq:tieu-hao-lpg}\\
-g_{N_2} &= \frac{24\,\dot m_{N_2}}{G} = \frac{24\times0{,}30}{0{,}3} = 24\ \text{kg/tấn}
+g_{LPG} &= \frac{24\,\dot m_{LPG}}{G} = \frac{\zLPGng{}}{0{,}3} \approx \zgLPG{}\ \text{kg/tấn} \label{eq:tieu-hao-lpg}
 \end{align}
-Khi áp dụng sơ đồ thu hồi nhiệt đầy đủ, suất tiêu hao LPG giảm còn \zgLPGopt{}\,kg/tấn. Lượng khí nitơ thổi chèn bằng 7,2\,kg/ngày, xấp xỉ 6\,Nm\textsuperscript{3}, tương đương một chai 40\,L mỗi ngày. Khi chạy dài ngày, máy tạo nitơ tại chỗ là phương án nên được xem xét để thay cho khí chai.
+Khi áp dụng sơ đồ thu hồi nhiệt đầy đủ, suất tiêu hao LPG giảm còn \zgLPGopt{}\,kg/tấn. Lượng khí nitơ thổi chèn ở cửa nạp bằng 7,2\,kg/ngày, tức 24\,kg/tấn nguyên liệu, xấp xỉ 6\,Nm\textsuperscript{3}, tương đương một chai 40\,L mỗi ngày. Khi chạy dài ngày, máy tạo nitơ tại chỗ là phương án nên được xem xét để thay cho khí chai.
 
 \subsection{Hiệu suất năng lượng toàn hệ thống}
 
@@ -278,20 +279,21 @@ Pha nước không được tính là sản phẩm, dù chất hữu cơ hòa ta
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}[font=\footnotesize]
-\pgfmathsetmacro{\k}{0.075}
+\pgfmathsetmacro{\k}{0.055}
 \pgfmathsetmacro{\vA}{\giatriPsk*\k} \pgfmathsetmacro{\vB}{\giatriPlpg*\k} \pgfmathsetmacro{\vC}{\giatriPdien*\k} \pgfmathsetmacro{\vT}{\vA+\vB+\vC}
-\pgfmathsetmacro{\rA}{\giatriPthan*\k} \pgfmathsetmacro{\rB}{\giatriPdn*\k} \pgfmathsetmacro{\rC}{\giatriPhcn*\k} \pgfmathsetmacro{\rD}{\vT-\rA-\rB-\rC}
+\pgfmathsetmacro{\rA}{\giatriPthan*\k} \pgfmathsetmacro{\rB}{\giatriPdn*\k} \pgfmathsetmacro{\rC}{\giatriPhcn*\k} \pgfmathsetmacro{\rE}{\giatriPdu*\k} \pgfmathsetmacro{\rD}{\vT-\rA-\rB-\rC}
 \fill[mla!45] (0,{\vB+\vC}) rectangle (3.3,\vT); \node[align=center] at (1.65,{\vB+\vC+\vA/2}) {\textbf{Sinh khối khô}\\\zPsk{}\,kW};
 \fill[mtim!35] (0,\vC) rectangle (3.3,{\vB+\vC}); \node at (1.65,{\vC+\vB/2}) {LPG \zPlpg{}\,kW};
 \fill[mxanh!45] (0,0) rectangle (3.3,\vC); \node[left] at (0,{\vC/2}) {Điện \zPdien{}\,kW};
 \fill[black!12] (3.3,0) rectangle (4.7,\vT); \node[rotate=90] at (4.0,{\vT/2}) {\textbf{Hệ thống nhiệt phân}};
 \pgfmathsetmacro{\sB}{\vT-\rA} \pgfmathsetmacro{\sC}{\sB-\rB}
-\fill[black!60] (4.7,\vT) .. controls (5.9,\vT) and (6.3,6.3) .. (7.5,6.3)--(7.5,{6.3-\rA}) .. controls (6.3,{6.3-\rA}) and (5.9,\sB) .. (4.7,\sB)--cycle;
-\fill[mnau!70] (4.7,\sB) .. controls (5.9,\sB) and (6.3,3.7) .. (7.5,3.7)--(7.5,{3.7-\rB}) .. controls (6.3,{3.7-\rB}) and (5.9,\sC) .. (4.7,\sC)--cycle;
-\fill[cyan!45] (4.7,\sC) .. controls (5.9,\sC) and (6.3,2.2) .. (7.5,2.2)--(7.5,{2.2-\rC}) .. controls (6.3,{2.2-\rC}) and (5.9,\rD) .. (4.7,\rD)--cycle;
-\fill[mcam!45] (4.7,\rD) .. controls (5.9,\rD) and (6.3,0.2) .. (7.5,0.2)--(7.5,{0.2-\rD}) .. controls (6.3,{0.2-\rD}) and (5.9,0) .. (4.7,0)--cycle;
-\node[right] at (7.6,{6.3-\rA/2}) {Than: \zPthan{}\,kW}; \node[right] at (7.6,{3.7-\rB/2}) {Dầu nặng: \zPdn{}\,kW};
-\node[right, align=left] at (7.6,{2.2-\rC/2}) {Hữu cơ trong pha nước\\và theo khí: \zPhcn{}\,kW}; \node[right, align=left] at (7.6,{0.2-\rD/2}) {Nhiệt thải: khói, nước\\làm mát, vỏ thiết bị};
+\fill[black!60] (4.7,\vT) .. controls (5.9,\vT) and (6.3,4.9) .. (7.5,4.9)--(7.5,{4.9-\rA}) .. controls (6.3,{4.9-\rA}) and (5.9,\sB) .. (4.7,\sB)--cycle;
+\fill[mnau!70] (4.7,\sB) .. controls (5.9,\sB) and (6.3,3.05) .. (7.5,3.05)--(7.5,{3.05-\rB}) .. controls (6.3,{3.05-\rB}) and (5.9,\sC) .. (4.7,\sC)--cycle;
+\fill[cyan!45] (4.7,\sC) .. controls (5.9,\sC) and (6.3,1.95) .. (7.5,1.95)--(7.5,{1.95-\rC}) .. controls (6.3,{1.95-\rC}) and (5.9,\rD) .. (4.7,\rD)--cycle;
+\fill[mcam!45] (4.7,\rD) .. controls (5.9,\rD) and (6.3,0.65) .. (7.5,0.65)--(7.5,{0.65-\rD+\rE}) .. controls (6.3,{0.65-\rD+\rE}) and (5.9,\rE) .. (4.7,\rE)--cycle;
+\fill[black!25] (4.7,\rE) .. controls (5.9,\rE) and (6.3,-0.8) .. (7.5,-0.8)--(7.5,{-0.8-\rE}) .. controls (6.3,{-0.8-\rE}) and (5.9,0) .. (4.7,0)--cycle;
+\node[right] at (7.6,{4.9-\rA/2}) {Than: \zPthan{}\,kW}; \node[right] at (7.6,{3.05-\rB/2}) {Dầu nặng: \zPdn{}\,kW};
+\node[right, align=left] at (7.6,{1.95-\rC/2}) {Hữu cơ trong pha nước\\và theo khí: \zPhcn{}\,kW}; \node[right, align=left] at (7.6,{0.65-(\rD-\rE)/2}) {Nhiệt thải: khói, nước\\làm mát, vỏ: \zPnt{}\,kW}; \node[right] at (7.6,{-0.8-\rE/2}) {Chưa khép kín: \zPdu{}\,kW};
 \end{tikzpicture}
 \caption{Sơ đồ dòng năng lượng của toàn hệ thống, bù nhiệt bằng LPG}
 \label{fig:sankey-he}
@@ -304,22 +306,21 @@ Pha nước không được tính là sản phẩm, dù chất hữu cơ hòa ta
 \small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
 \toprule
-& \multicolumn{2}{c}{\textbf{Cấu hình cơ sở}} & \multicolumn{2}{c}{\textbf{Có sấy không khí}} \\
+& \multicolumn{2}{c}{\textbf{Khói và áo dầu}} & \multicolumn{2}{c}{\textbf{Thêm sấy không khí}} \\
 \textbf{Chỉ tiêu} & \textbf{Bù LPG} & \textbf{Bù than} & \textbf{Bù LPG} & \textbf{Bù than} \\
 \midrule
 Hiệu suất cụm lò (\%) & \zetalo{} & \zetalo{} & \zetaopt{} & \zetaopt{} \\
 Nhiên liệu bù (kg/h) & \zLPG{} & \zbuthan{} & \zLPGopt{} & \zbuthanopt{} \\
 Nhiệt nhiên liệu bù (kWh/tấn) & \zeLPG{} & \zeLPG{} & \zeLPGopt{} & \zeLPGopt{} \\
-Điện (kWh/tấn) & \zed{} & \zed{} & \zed{} & \zed{} \\
 Hiệu suất toàn hệ thống (\%) & \zetaheLPG{} & \zetahethan{} & \zetaheopt{} & \zetaheoptthan{} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Bảng~\ref{tab:chi-tieu-nl} cho thấy khoảng một nửa năng lượng đưa vào được giữ lại trong than và dầu nặng. Phương án bù bằng than có hiệu suất thấp hơn vài điểm phần trăm vì một phần sản phẩm bị đốt, bù lại hệ thống không còn phụ thuộc vào nhiên liệu mua ngoài. Phần thất thoát lớn nhất ở cấp hệ thống là chất hữu cơ trong pha nước, lớn hơn cả năng lượng của dầu nặng. Do đó, việc thu hồi năng lượng từ pha nước, chẳng hạn bằng phân hủy kỵ khí, có tiềm năng cao hơn so với tiếp tục cải thiện hiệu suất của lò.
+Các cấu hình ở Bảng~\ref{tab:chi-tieu-nl} đều dùng khói và áo dầu để cấp đủ nhiệt cho khâu sấy. Khoảng một nửa năng lượng đưa vào được giữ lại trong than và dầu nặng. Phương án bù bằng than có hiệu suất thấp hơn vài điểm phần trăm vì một phần sản phẩm bị đốt, bù lại hệ thống không phải mua nhiên liệu ngoài. Chất hữu cơ trong pha nước mang năng lượng xấp xỉ dầu nặng nhưng chưa được sử dụng. Do đó, việc thu hồi năng lượng từ pha nước, chẳng hạn bằng phân hủy kỵ khí, là hướng nâng hiệu suất có tiềm năng lớn ở cấp hệ thống.
 
 \FloatBarrier
 \section{Kết luận chương 7}
 
-Cụm lò -- buồng đốt có hiệu suất nhiệt \zetalo{}\% và hiệu suất exergy \zexeta{}\%. Khi khói và vòng dầu của E-101 được dùng để sấy nguyên liệu và không khí, nhiên liệu mua ngoài giảm \zPAgiam{}\%. Hệ thống có thể tự cấp nhiệt bằng cách đốt \zbutyleopt{}--\zbutyle{}\% lượng than sản phẩm.
+Cụm lò -- buồng đốt có hiệu suất nhiệt \zetalo{}\% và hiệu suất exergy \zexeta{}\%. Khi khói và vòng dầu của E-101 được dùng để sấy nguyên liệu và không khí, nhiên liệu mua ngoài giảm \zPAgiam{}\%. Cụm lò có thể tự cấp nhiệt bằng cách đốt \zbutyleopt{}--\zbutyle{}\% lượng than sản phẩm.
 \end{document}

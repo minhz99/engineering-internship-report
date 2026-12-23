@@ -121,14 +121,14 @@ Cacbon trong nguyên liệu được đối chiếu với cacbon trong các sả
 \dot m_{kho}(1-A^{k})\,C^{ch} = \dot m_{C,than} + \dot m_{C,khi} + \dot m_{C,hc}
 \label{eq:cacbon}
 \end{equation}
-Vế trái của \eqref{eq:cacbon} bằng \sCsk{}\,kg/h. Khi than chứa 80\% cacbon, phần cacbon theo than là \sCthan{}\,kg/h, còn phần theo khí, tính từ thành phần khí, là \sCkhi{}\,kg/h. Phần còn lại \sChc{}\,kg/h phải nằm trong chất hữu cơ, tương ứng hàm lượng cacbon \sCcan{}\%. Giá trị này nằm trong khoảng hợp lý của dầu nhiệt phân đã loại nước, cho thấy bộ hiệu suất được chọn không mâu thuẫn với thành phần nguyên liệu.
+Vế trái của \eqref{eq:cacbon} bằng \sCsk{}\,kg/h. Khi hàm lượng cacbon của than lấy bằng 75,6\% theo số liệu của than từ viên nén mùn cưa~\cite{Yang2014}, phần cacbon theo than là \sCthan{}\,kg/h, còn phần theo khí, tính từ thành phần khí, là \sCkhi{}\,kg/h. Hỗn hợp đại diện của chất hữu cơ ở Bảng~\ref{tab:dai-dien} chứa \sCvao{}\% cacbon, tương ứng \sChc{}\,kg/h. Tổng cacbon trong sản phẩm là \sCong{}\,kg/h, bằng \sCkhep{}\% cacbon trong nguyên liệu. Phần chênh lệch còn lại xuất phát từ việc ghép hiệu suất đo trên gỗ bulô ít tro với thành phần của mùn cưa nhiều tro hơn, và ở mức chấp nhận được đối với thiết kế cơ sở.
 
 \section{Thành phần khí không ngưng}
 
 Thành phần khí cũng nội suy từ số liệu gỗ bulô~\cite{Wijst2021} và được vẽ ở Hình~\ref{fig:tp-khi}. Từ đó, khối lượng mol trung bình và nhiệt trị thấp của khí được xác định theo
 \begin{align}
 M_k &= \sum_i x_i M_i = \sMWk{}\ \text{g/mol} \label{eq:Mk}\\
-Q_{t}^{k} &= \frac{\sum_i x_i\,\Delta H_{c,i}}{M_k} = \sLHVkg{}\ \text{MJ/kg} \;(\sLHVm{}\ \text{MJ/m}^3\text{ ở }25\,^\circ\text{C})
+Q_{t}^{khi} &= \frac{\sum_i x_i\,\Delta H_{c,i}}{M_k} = \sLHVkg{}\ \text{MJ/kg} \;(\sLHVm{}\ \text{MJ/m}^3\text{ ở }25\,^\circ\text{C})
 \label{eq:LHV}
 \end{align}
 
@@ -201,9 +201,9 @@ x_i = \frac{z_i}{1+\beta(K_i-1)}, \quad y_i = K_i x_i
 \end{equation}
 Trong đó, $K_i\to\infty$ đối với khí không ngưng và $K_i\to 0$ đối với oligome lignin. Phương trình~\eqref{eq:RR} đơn điệu theo $\beta$ nên được giải bằng phương pháp Brent. Áp suất hơi bão hòa lấy từ thư viện tính chất nhiệt động \texttt{thermo}.
 
-Điểm sương $T_s$ của một hỗn hợp là nghiệm của
+Điểm sương $T_{ds}$ của một hỗn hợp là nghiệm của
 \begin{equation}
-\sum_i \frac{y_i P}{P_i^{s}(T_s)} = 1
+\sum_i \frac{y_i P}{P_i^{s}(T_{ds})} = 1
 \label{eq:suong}
 \end{equation}
 Phép tính cho thấy levoglucosan là chất bay hơi ngưng sớm nhất, bắt đầu từ \sTdhc{}\doC{}, còn oligome được coi là không bay hơi và tồn tại ở dạng giọt sương ngay từ khi rời lò. Nếu bỏ nhóm nặng, hỗn hợp còn lại có điểm sương \sTdnhe{}\doC{}. Sau cấp 1, điểm sương của nước là \sTdnuoc{}\doC{} do nước chiếm \syW{}\% mol trong khí.
@@ -215,7 +215,7 @@ Phép tính cho thấy levoglucosan là chất bay hơi ngưng sớm nhất, b�
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, xlabel={Nhiệt độ khí (\,$^\circ$C)}, ylabel={Lượng ngưng tích lũy (kg/h)}, xmin=28, xmax=200, ymin=0, ymax=8, x dir=reverse, legend pos=north west]
+\begin{axis}[bdo, xlabel={Nhiệt độ khí ($^\circ$C)}, ylabel={Lượng ngưng tích lũy (kg/h)}, xmin=28, xmax=200, ymin=0, ymax=8, x dir=reverse, legend pos=north west]
 \addplot[black] table[x=T,y=tong]{Du_lieu/duong_ngung.dat};
 \addplot[mxanh] table[x=T,y=nuoc]{Du_lieu/duong_ngung.dat};
 \addplot[mnau] table[x=T,y=huuco]{Du_lieu/duong_ngung.dat};
@@ -234,7 +234,7 @@ Quá trình ngưng tụ gồm hai giai đoạn rõ rệt. Từ nhiệt độ cao
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, xlabel={Nhiệt độ khí ra cấp 1 (\,$^\circ$C)}, ylabel={Hàm lượng nước (\%)}, xmin=70, xmax=170, ymin=0, ymax=90, ytick={0,20,40,60,80}, legend columns=3, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
+\begin{axis}[bdo, xlabel={Nhiệt độ khí ra cấp 1 ($^\circ$C)}, ylabel={Hàm lượng nước (\%)}, xmin=70, xmax=170, ymin=0, ymax=90, ytick={0,20,40,60,80}, legend columns=3, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
 \addplot[mnau, mark=*, mark size=1.4pt] table[x=T,y=nuocL1]{Du_lieu/nhiet_do_cap1.dat};
 \addplot[mxanh, mark=square*, mark size=1.4pt] table[x=T,y=nuocL2]{Du_lieu/nhiet_do_cap1.dat};
 \addplot[mdo, dashed, thin] coordinates {(70,10) (170,10)};
@@ -245,7 +245,7 @@ Quá trình ngưng tụ gồm hai giai đoạn rõ rệt. Từ nhiệt độ cao
 \label{fig:T-cap1}
 \end{figure}
 
-Theo Hình~\ref{fig:T-cap1}, khi khí ra cấp 1 thấp hơn khoảng 110\doC{}, hàm lượng nước trong dầu nặng tăng nhanh và vượt 10\% ở khoảng 108\doC{}. Ở 120\doC{}, dầu nặng chứa \swmot{}\% nước. Westerhof và cộng sự cũng dùng nhiệt độ bộ ngưng đầu để điều chỉnh hàm lượng nước của dầu~\cite{Westerhof2007}, còn Charis và cộng sự tính được 2,4--4,4\% khi cấp 1 ở 96--110\doC{}~\cite{Charis2021}, cùng bậc với kết quả này. Mati và cộng sự không phát hiện nước trong dầu của cấp đầu 100--170\doC{}~\cite{Mati2021}, tức mô hình cân bằng cho giá trị cao hơn thực nghiệm đó.
+Theo Hình~\ref{fig:T-cap1}, khi khí ra cấp 1 thấp hơn khoảng 110\doC{}, hàm lượng nước trong dầu nặng tăng nhanh và vượt 10\% ở khoảng 108\doC{}. Ở 120\doC{}, dầu nặng chứa \swmot{}\% nước. Westerhof và cộng sự cũng dùng nhiệt độ bộ ngưng đầu để điều chỉnh hàm lượng nước của dầu~\cite{Westerhof2007}, còn Charis và cộng sự tính được 2,4--4,4\% khi cấp 1 ở 96--110\doC{}~\cite{Charis2021}, thấp hơn kết quả của mô hình này trong cùng dải nhiệt độ. Mati và cộng sự không phát hiện nước trong dầu của cấp đầu 100--170\doC{}~\cite{Mati2021}, tức mô hình cân bằng cho giá trị cao hơn thực nghiệm đó.
 
 \subsection{Bảng dòng}
 
@@ -278,11 +278,11 @@ Phần mất theo khí gồm \smatnuoc{}\,kg/h hơi nước và \smathc{}\,kg/h 
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, ybar stacked, height=6.2cm, bar width=34pt, ymin=0, ymax=6, minor tick num=0, ylabel={Lưu lượng (kg/h)}, xticklabel style={text height=1.7ex, text depth=0.5ex}, symbolic x coords={Dầu nặng,Pha nước,Khí tới buồng đốt}, xtick=data, enlarge x limits=0.3, xmajorgrids=false, legend style={at={(0.02,0.97)},anchor=north west}]
-\addplot[fill=mxanh!60] table[x=k,y=nuoc, col sep=comma]{Du_lieu/co_cau.csv};
-\addplot[fill=mcam!70] table[x=k,y=nhe, col sep=comma]{Du_lieu/co_cau.csv};
-\addplot[fill=mtim!55] table[x=k,y=tg, col sep=comma]{Du_lieu/co_cau.csv};
-\addplot[fill=mnau!80] table[x=k,y=nang, col sep=comma]{Du_lieu/co_cau.csv};
-\addplot[fill=black!25] table[x=k,y=khi, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mxanh!60, draw=white, line width=0.3pt] table[x=k,y=nuoc, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mcam!70, draw=white, line width=0.3pt] table[x=k,y=nhe, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mtim!55, draw=white, line width=0.3pt] table[x=k,y=tg, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mnau!80, draw=white, line width=0.3pt] table[x=k,y=nang, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=black!25, draw=white, line width=0.3pt] table[x=k,y=khi, col sep=comma]{Du_lieu/co_cau.csv};
 \legend{Nước, Hữu cơ nhẹ, Nhóm trung gian, Nhóm nặng, Khí không ngưng và \ce{N2}}
 \end{axis}
 \end{tikzpicture}
@@ -295,12 +295,12 @@ Phần mất theo khí gồm \smatnuoc{}\,kg/h hơi nước và \smathc{}\,kg/h 
 
 Tỷ lệ nhóm nặng trong hỗn hợp đại diện ảnh hưởng mạnh nhất tới lượng dầu nặng. Khi tổng tỷ lệ levoglucosan và oligome thay đổi từ 27\% đến 47\% (giá trị cơ sở 37\%), lượng dầu nặng thay đổi từ \sNhayThap{} đến \sNhayCao{}\,kg/h. Bồn T-101 vì vậy cần dự trữ dung tích.
 
-Nhiệt độ cấp 2 ảnh hưởng tới tổng thu hồi theo Hình~\ref{fig:thu-hoi}. Từ 40 xuống 20\doC{}, mức thu hồi chỉ tăng thêm khoảng một điểm phần trăm, không đủ bù chi phí máy lạnh.
+Nhiệt độ cấp 2 ảnh hưởng tới tổng thu hồi theo Hình~\ref{fig:thu-hoi}. Từ 40 xuống 20\doC{}, mức thu hồi chỉ tăng thêm khoảng 1,3 điểm phần trăm, không đủ bù chi phí máy lạnh.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ khí ra cấp 2 (\,$^\circ$C)}, ylabel={Mức thu hồi (\%)}, xmin=20, xmax=70, ymin=80, ymax=100]
+\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ khí ra cấp 2 ($^\circ$C)}, ylabel={Mức thu hồi (\%)}, xmin=20, xmax=70, ymin=80, ymax=100]
 \addplot[mxanh, mark=*, mark size=1.5pt] table[x=T,y=eta]{Du_lieu/thu_hoi.dat};
 \addplot[mdo, dashed, thin] coordinates {(40,80) (40,100)};
 \node[font=\scriptsize, anchor=west] at (axis cs:40.5,83) {điểm thiết kế};
@@ -336,13 +336,13 @@ Tổng & \sQmot{} & \sQhai{} & \sQtong{} \\
 \end{tabular}
 \end{table}
 
-Theo Bảng~\ref{tab:tai-nhiet}, hai cấp có bản chất khác nhau. Cấp 1 chủ yếu làm nguội khí nên bị giới hạn bởi hệ số tỏa nhiệt rất thấp phía khí. Cấp 2 có \styan{}\% tải là nhiệt ẩn. Tổng tải riêng là \sQrieng{}\,kJ/kg chất lỏng. Atsonios và cộng sự tính được 3.909\,kJ/kg cho thiết bị 1\,kg/h có nhiều khí nitơ tải~\cite{Atsonios2015}. Lò vít tải không dùng khí tải nên tải riêng nhỏ hơn là hợp lý.
+Theo Bảng~\ref{tab:tai-nhiet}, hai cấp có bản chất khác nhau. Cấp 1 chủ yếu làm nguội khí nên bị giới hạn bởi hệ số tỏa nhiệt rất thấp phía khí. Ở cấp 2, phần ngưng tụ chiếm \styan{}\% tải nhiệt. Tổng tải riêng là \sQrieng{}\,kJ/kg chất lỏng. Atsonios và cộng sự tính được 3.909\,kJ/kg cho thiết bị 1\,kg/h có nhiều khí nitơ tải~\cite{Atsonios2015}. Lò vít tải không dùng khí tải nên tải riêng nhỏ hơn là hợp lý.
 
 \section{Cân bằng năng lượng toàn hệ thống}
 
 \subsection{Năng lượng hóa học của các dòng}
 
-Nhiệt trị cao của nguyên liệu khô theo tương quan Channiwala -- Parikh~\cite{Channiwala2002}, với thành phần tính theo \% khối lượng khô:
+Nhiệt trị cao của nguyên liệu khô được tính theo tương quan Channiwala -- Parikh~\cite{Channiwala2002}, trong đó thành phần lấy theo \% khối lượng khô:
 \begin{equation}
 Q_c^{k} = 0{,}3491\,C + 1{,}1783\,H + 0{,}1005\,S - 0{,}1034\,O - 0{,}0151\,N - 0{,}0211\,A
 \label{eq:HHV}
@@ -354,7 +354,7 @@ Q_t^{k} = Q_c^{k} - 2{,}442\times 9\times\frac{H}{100} = \zLHVsk{}\ \text{MJ/kg 
 \end{equation}
 Giá trị này cao hơn nhiệt trị đo bằng bom nhiệt lượng 15,93\,MJ/kg trong \cite{NguyenHongNam2020}. Báo cáo dùng giá trị tính từ thành phần nguyên tố để nhất quán với cân bằng cacbon ở \eqref{eq:cacbon}.
 
-Công suất hóa học của mỗi dòng là $P_i = \dot m_i\,Q_{t,i}$. Nhiệt trị thấp của than lấy 30\,MJ/kg, nhỏ hơn mức 32--33\,MJ/kg đo được ở nhiệt phân gỗ dẻ gai 600\doC{}~\cite{Gracia2026} và xấp xỉ nhiệt trị cao 30,1\,MJ/kg của than từ viên nén mùn cưa~\cite{Yang2014}. Phần năng lượng trong chất lỏng được suy ra từ hiệu số. Kết quả ở Bảng~\ref{tab:nang-luong}.
+Công suất hóa học của mỗi dòng là $P_i = \dot m_i\,Q_{t,i}$. Than từ gỗ dẻ gai ít tro có nhiệt trị 32--33\,MJ/kg~\cite{Gracia2026}. Vì toàn bộ tro của mùn cưa nằm lại trong than và chiếm \ztrothan{}\% khối lượng, nhiệt trị thấp của than được lấy giảm tương ứng còn \zLHVthan{}\,MJ/kg. Nhiệt trị của chất hữu cơ được tính theo từng cấu tử của Bảng~\ref{tab:dai-dien}. Kết quả được trình bày ở Bảng~\ref{tab:nang-luong}.
 
 \begin{table}[!htb]
 \centering
@@ -370,11 +370,12 @@ Sinh khối (chất khô) & \smkho{} & \zPsk{} & 100 \\
 Than & \smthan{} & \zPthan{} & \zptthan{} \\
 Chất hữu cơ trong hai pha lỏng & \smhc{} & \zPlong{} & \zptlong{} \\
 Khí không ngưng & \smkhi{} & \zPkkn{} & \zptkhi{} \\
+Phần chưa khép kín & -- & \zPdu{} & \zptdu{} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Than và chất lỏng giữ khoảng 90\% năng lượng của nguyên liệu. Khí không ngưng chỉ chiếm \zptkhi{}\%, và con số này quyết định khả năng tự cấp nhiệt của lò.
+Tổng năng lượng của các sản phẩm là \zPtongsp{}\,kW, nằm giữa mức \zPsk{}\,kW của nguyên liệu tính theo tương quan và mức \zPskdo{}\,kW tính theo nhiệt trị đo. Phần chưa khép kín vì vậy chủ yếu phản ánh độ bất định của nhiệt trị nguyên liệu. Than và chất hữu cơ giữ khoảng ba phần tư năng lượng của nguyên liệu, trong khi khí không ngưng chỉ chiếm \zptkhi{}\%, và con số này quyết định khả năng tự cấp nhiệt của lò.
 
 \subsection{Cân bằng nhiệt của cụm lò -- buồng đốt}
 
@@ -418,16 +419,15 @@ Bảng~\ref{tab:doi-chieu} đối chiếu các kết quả chính với số li�
 \toprule
 \textbf{Đại lượng} & \textbf{Kết quả tính} & \textbf{Số liệu công bố} \\
 \midrule
-Hàm lượng nước của dầu nặng & \swmot{}\% & 2,4--4,4\% \cite{Charis2021}; 0--6,85\% \cite{Mati2021} \\
+Hàm lượng nước của dầu nặng & \swmot{}\% & 2,4--4,4\% ở 96--110\doC{} \cite{Charis2021} \\
 Hàm lượng nước của pha nước & \swhai{}\% & 57,1\% ở 550\doC{} \cite{Wijst2021}; 69,5\% \cite{Mati2021} \\
-Hàm lượng cacbon của phần hữu cơ (theo cân bằng) & \sCcan{}\% & -- \\
 Điểm sương của chất nặng & \sTdhc{}\doC{} & 303\doC{} \cite{Atsonios2015} \\
-Nhiệt nhiệt phân dùng để tính & 1,6\,MJ/kg khô & 1,1--1,6 \cite{Yang2013} \\
+Nhu cầu nhiệt để nhiệt phân & 1,6\,MJ/kg khô & 1,1--1,6 \cite{Yang2013} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Các kết quả chính nằm trong hoặc sát khoảng số liệu thực nghiệm. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102, đồng thời mô hình cũng không xét sol khí. Vì vậy, thiết kế có thêm ESP để thu sol khí và có dự trữ dung tích ở các bồn chứa.
+Hàm lượng nước của pha nước và nhu cầu nhiệt nằm trong khoảng số liệu công bố. Hàm lượng nước của dầu nặng cao hơn một ít, còn điểm sương của chất nặng thấp hơn khoảng 38\,K do hỗn hợp đại diện khác với tài liệu. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102, đồng thời mô hình cũng không xét sol khí. Vì vậy, thiết kế có thêm ESP để thu sol khí và có dự trữ dung tích ở các bồn chứa.
 
 \FloatBarrier
 \section{Kết luận chương 4}

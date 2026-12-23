@@ -28,7 +28,7 @@
 \usepackage{amsmath} % Hỗ trợ một số biểu thức toán học
 \usepackage{amssymb} % Bổ sung thêm kí hiệu về toán học
 \usepackage{amsbsy} % Hỗ trợ các kí hiệu in đậm
-\usepackage{times} % Chọn font Time New Romans
+\usepackage{mathptmx}
 \usepackage{array} % Tạo bảng array
 \usepackage{tabularx}
 \usepackage{xltabular}
@@ -216,7 +216,7 @@
 }
 \DefineBibliographyExtras{english}{\protected\def\mkbibdateshort#1#2#3{\mkdayzeros{\thefield{#3}}/\mkmonthzeros{\thefield{#2}}/\thefield{#1}}}
 \urlstyle{same} % DOI và địa chỉ web dùng cùng phông chữ với phần còn lại
-\DeclareFieldFormat{pages}{\mkcomprange[{\mkpageprefix[bookpagination]}]{#1}}
+
 \AtBeginBibliography{\emergencystretch=3em}
 
 \renewcommand\appendixname{PHỤ LỤC}
@@ -354,7 +354,7 @@
 
 \input{So_lieu_lo.tex}
 
-\newcommand{\doC}{\,\ensuremath{^\circ\mathrm{C}}}
+\newcommand{\doC}{\,\textdegree C}
 \newcommand{\mvuong}{\,m\textsuperscript{2}}
 \newcommand{\mkhoi}{\,m\textsuperscript{3}}
 \newcommand{\wmk}{\,W/(m\textsuperscript{2}\,K)}
@@ -363,9 +363,9 @@
 
 % ----- Kiểu dùng chung cho đồ thị và hình vẽ -----
 \pgfplotsset{
-  bdo/.style={width=0.86\textwidth, height=6.6cm, grid=both, grid style={gray!22}, minor tick num=1, minor grid style={gray!10},
+  bdo/.style={x tick label style={yshift=-2pt}, width=0.86\textwidth, height=6.6cm, grid=both, grid style={gray!22}, minor tick num=1, minor grid style={gray!10},
     tick label style={font=\footnotesize, /pgf/number format/use comma, /pgf/number format/1000 sep={.}}, label style={font=\small},
-    legend style={font=\footnotesize, draw=gray!50, fill=white, fill opacity=0.92, text opacity=1, legend cell align=left},
+    legend style={font=\footnotesize, draw=gray!50, fill=white, fill opacity=0.92, text opacity=1, legend cell align=left, /tikz/every even column/.append style={column sep=6pt}},
     every axis plot/.append style={line width=1.1pt}, axis line style={gray!70}},
   bdonho/.style={bdo, width=0.935\linewidth, height=5.6cm},
 }
@@ -385,6 +385,7 @@
 
 % =========================== BODY ===============
 \emergencystretch=1.5em
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000 \setlength{\extrarowheight}{0.8pt}\renewcommand\tabularxcolumn[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
 
 \pagenumbering{gobble}
@@ -409,13 +410,12 @@
 % ===================================================
 % \pagestyle{empty} % Header và footer rỗng
 \cleardoublepage
-\renewcommand*\contentsname{MỤC LỤC}
+\makeatletter\renewcommand\@pnumwidth{2.2em}\renewcommand\@tocrmarg{3em}\makeatother\renewcommand*\contentsname{MỤC LỤC}
 
 \titlecontents{chapter}
     [0.0cm]             % left margin
     {\bfseries\vspace{0.3cm}}                  % above code
-    {{\bfseries{\scshape}
-    CHƯƠNG \thecontentslabel.\ }}
+    {CHƯƠNG \thecontentslabel.\ }
     % numbered format
     {}         % unnumbered format
     {\titlerule*[0.3pc]{.}\contentspage}         % filler-page-format, e.g dots
@@ -446,6 +446,7 @@
 \renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
 {\let\oldnumberline\numberline
 \renewcommand{\numberline}{Hình~\oldnumberline}
+\makeatletter\renewcommand*\l@figure{\@dottedtocline{1}{0em}{5.6em}}\renewcommand\numberline[1]{\hb@xt@\@tempdima{Hình~#1\hfil}}\makeatother
 \listoffigures} 
 \thispagestyle{plain}
 % \phantomsection\addcontentsline{toc}{section}{\numberline {} DANH MỤC HÌNH VẼ}
@@ -457,6 +458,7 @@
 \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
 {\let\oldnumberline\numberline
 \renewcommand{\numberline}{Bảng~\oldnumberline}
+\makeatletter\renewcommand*\l@table{\@dottedtocline{1}{0em}{5.6em}}\renewcommand\numberline[1]{\hb@xt@\@tempdima{Bảng~#1\hfil}}\makeatother
 \listoftables}
 \thispagestyle{plain}
 % \phantomsection\addcontentsline{toc}{section}{\numberline {} DANH MỤC BẢNG BIỂU}
@@ -522,10 +524,10 @@
 \appendices
 \renewcommand{\chaptermark}[1]{\markboth{PHỤ LỤC \thechapter.\ #1}{}}
 
-\titleformat{\chapter}[hang]{\centering\bfseries}{ \thechapter.\ }{0pt}{}[]
+\titleformat{\chapter}[hang]{\centering\bfseries}{PHỤ LỤC \thechapter.\ }{0pt}{}[]
 \titlespacing*{\chapter}{0pt}{-20pt}{20pt}
 
-\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{{\bfseries{\scshape} \thecontentslabel.\ }}{}{\titlerule*[0.3pc]{.}\contentspage}
+\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{PHỤ LỤC \thecontentslabel.\ }{}{\titlerule*[0.3pc]{.}\contentspage}
 
 \subfile{Chuong/Phu_luc_A}
 
