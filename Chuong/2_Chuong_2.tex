@@ -1,0 +1,377 @@
+% !TeX root = ../main.tex
+
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{TỔNG QUAN VỀ NHIỆT PHÂN SINH KHỐI, THIẾT BỊ VÀ CHẤT LỎNG NHIỆT PHÂN}
+\label{chuong2}
+
+\section{Nguyên liệu sinh khối}
+
+\subsection{Nguồn mùn cưa, gỗ vụn}
+
+Nhà máy của công ty đặt tại Từ Sơn, cùng khu vực với làng nghề đồ gỗ Đồng Kỵ. Theo khảo sát của Forest Trends công bố năm 2012, khoảng 60\% số hộ tại Đồng Kỵ tham gia sản xuất, kinh doanh sản phẩm gỗ~\cite{ToXuanPhuc2012}. Khu vực này do đó có nguồn mùn cưa, dăm bào và gỗ vụn tại chỗ. Báo cáo chọn mùn cưa, gỗ vụn làm nguyên liệu tính toán vì ba lý do: gần nơi chế tạo và chạy thử, hàm lượng tro thấp hơn nhiều so với trấu và rơm, và có số liệu phân tích của Việt Nam. Khối lượng phế liệu gỗ thực tế thu gom được trong khu vực chưa có số liệu công bố đủ tin cậy nên không được đưa vào tính toán.
+
+\subsection{Tính chất nguyên liệu}
+
+Nguyễn Hồng Nam và cộng sự đã phân tích mười loại phụ phẩm nông, lâm nghiệp ở Việt Nam~\cite{NguyenHongNam2020}. Bảng~\ref{tab:sinh-khoi} trích số liệu của bốn loại liên quan.
+
+\begin{table}[H]
+\centering
+\caption{Tính chất một số loại sinh khối tại Việt Nam \cite{NguyenHongNam2020}}
+\label{tab:sinh-khoi}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \textbf{Ẩm} & \textbf{Chất bốc} & \textbf{Tro} & \textbf{C cố định} & \textbf{HHV} & \textbf{C} & \textbf{H} & \textbf{O} \\
+\textbf{Loại} & \% & \% khô & \% khô & \% khô & MJ/kg khô & \% daf & \% daf & \% daf \\
+\midrule
+Mùn cưa & 33,91 & 77,65 & 3,81 & 18,54 & 15,93 & 51,11 & 6,13 & 42,52 \\
+Dăm gỗ cao su & 32,19 & 80,21 & 1,91 & 17,88 & 16,77 & 51,44 & 6,32 & 41,99 \\
+Trấu & 9,53 & 66,17 & 16,21 & 17,62 & 13,68 & 48,89 & 6,22 & 44,72 \\
+Rơm & 10,01 & 71,02 & 13,51 & 15,47 & 14,27 & 47,56 & 6,55 & 45,72 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\itshape daf: cơ sở khô, không tro.}
+\end{table}
+
+Độ ẩm mùn cưa sau thu gom có thể trên 30\%. Bridgwater khuyến nghị độ ẩm nguyên liệu dưới 10\% vì toàn bộ nước trong nguyên liệu sẽ đi vào sản phẩm lỏng cùng với nước sinh ra do phản ứng~\cite{Bridgwater2018}. Báo cáo lấy độ ẩm vào lò là 10\%, tức giả thiết đã có công đoạn sấy phía trước. Công suất 300\,kg/ngày đêm được hiểu là khối lượng nguyên liệu \textit{sau sấy} đưa vào lò.
+
+\section{Quá trình nhiệt phân}
+
+\subsection{Khái niệm và phân loại}
+
+Nhiệt phân là quá trình phân hủy vật liệu hữu cơ bằng nhiệt trong điều kiện không có oxy. Sinh khối gồm xenlulo, hemixenlulo và lignin; khi bị nung nóng, các thành phần này phân hủy thành than, khí không ngưng và hỗn hợp hơi có thể ngưng tụ. Tỷ lệ ba nhóm sản phẩm phụ thuộc chủ yếu vào nhiệt độ, tốc độ gia nhiệt và thời gian lưu của hơi (Bảng~\ref{tab:che-do}).
+
+\begin{table}[H]
+\centering
+\caption{Phân bố sản phẩm theo chế độ nhiệt phân gỗ \cite{Bridgwater2018}}
+\label{tab:che-do}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xccc@{}}
+\toprule
+\textbf{Chế độ} & \textbf{Điều kiện} & \textbf{Lỏng (\%)} & \textbf{Rắn (\%)} & \textbf{Khí (\%)} \\
+\midrule
+Nhanh & Khoảng 500\doC{}; hơi lưu dưới 2\,s & 75 & 12 & 13 \\
+Trung gian & Khoảng 400\doC{}; hơi lưu 5--20\,s; rắn lưu đến 20 phút & 40 (hai pha) & 40 & 20 \\
+Chậm & Khoảng 400\doC{}; hơi và rắn lưu lâu & 30 (hai pha) & 35 & 35 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, xbar stacked, height=4.6cm, xmin=0, xmax=100, bar width=13pt, grid=none, xlabel={Tỷ lệ khối lượng sản phẩm (\%)},
+ ytick={1,2,3}, yticklabels={Chậm,Trung gian,Nhanh}, ymin=0.4, ymax=3.6, minor tick num=0, legend style={at={(0.5,1.04)},anchor=south,legend columns=3},
+ nodes near coords, every node near coord/.append style={font=\footnotesize\bfseries, text=white}]
+\addplot[fill=mnau, draw=white] coordinates {(30,1) (40,2) (75,3)};
+\addplot[fill=black!65, draw=white] coordinates {(35,1) (40,2) (12,3)};
+\addplot[fill=mcam, draw=white] coordinates {(35,1) (20,2) (13,3)};
+\legend{Lỏng, Rắn, Khí}
+\end{axis}
+\end{tikzpicture}
+\caption{Phân bố sản phẩm theo ba chế độ nhiệt phân, vẽ theo số liệu của \cite{Bridgwater2018}}
+\label{fig:che-do}
+\end{figure}
+
+\subsection{Các giai đoạn và động học phân hủy}
+
+Theo Basu, quá trình nhiệt phân một hạt sinh khối gồm bốn giai đoạn chồng lấn nhau: sấy ở khoảng 100\doC{}, giai đoạn đầu ở 100--300\doC{} (tách nước, giải phóng \ce{CO2}, \ce{CO}), nhiệt phân sơ cấp ở 200--600\doC{} tạo phần lớn hơi ngưng được, và giai đoạn cuối ở trên 300\doC{} với phản ứng cracking thứ cấp~\cite{Basu2013}. Phương trình tổng quát có dạng
+\begin{equation}
+\ce{C_nH_mO_p} \xrightarrow{\ \text{nhiệt}\ } \underbrace{\textstyle\sum \ce{C_xH_yO_z}}_{\text{hơi ngưng được}} + \underbrace{\ce{CO2} + \ce{CO} + \ce{CH4} + \ce{H2} + \ldots}_{\text{khí không ngưng}} + \ce{H2O} + \underbrace{\ce{C}}_{\text{than}}
+\label{eq:np-tong}
+\end{equation}
+
+Báo cáo dùng mô hình ba phản ứng song song bậc nhất, coi sinh khối gồm ba cấu tử giả phân hủy độc lập:
+\begin{align}
+\frac{\mathrm{d}X_j}{\mathrm{d}t} &= k_j\,(1-X_j), \qquad k_j = A_j \exp\!\left(-\frac{E_j}{RT}\right), \qquad j=\text{hemixenlulo, xenlulo, lignin} \label{eq:dong-hoc}\\
+X &= \sum_j \phi_j X_j \label{eq:X-tong}
+\end{align}
+trong đó $X_j$ là độ chuyển hóa của cấu tử $j$, $A_j$ là hệ số trước hàm mũ, $E_j$ là năng lượng hoạt hóa, $\phi_j$ là phần đóng góp của cấu tử vào tổng lượng chất bốc.
+
+\begin{table}[H]
+\centering
+\caption{Thông số động học dùng trong báo cáo}
+\label{tab:dong-hoc}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Cấu tử} & $E_j$ (kJ/mol) & $A_j$ (s$^{-1}$) & $\phi_j$ & \textbf{Nhiệt độ đạt 99\% trong 5 phút} \\
+\midrule
+Hemixenlulo & 123,7 & $1{,}45\times10^{9}$ & 0,30 & \zThH{}\doC{} \\
+Xenlulo & 166,4 & $3{,}9\times10^{11}$ & 0,50 & \zThC{}\doC{} \\
+Lignin & 141,3 & $1{,}2\times10^{8}$ & 0,20 & \zThL{}\doC{} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\itshape $E_j$, $A_j$ theo Basu \cite{Basu2013} (Bảng 5.4); $\phi_j$ là giả thiết của báo cáo cho gỗ cứng; cột cuối là kết quả tính.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, xlabel={Nhiệt độ (\,$^\circ$C)}, ylabel={Tốc độ thoát chất bốc (\%/$^\circ$C)}, xmin=150, xmax=600, ymin=0, legend pos=north east, legend style={font=\scriptsize}]
+\addplot[mla, dashed] table[x=T,y=rh]{Du_lieu/lo_dtg.dat};
+\addplot[mxanh, dashed] table[x=T,y=rc]{Du_lieu/lo_dtg.dat};
+\addplot[mnau, dashed] table[x=T,y=rl]{Du_lieu/lo_dtg.dat};
+\addplot[mdo] table[x=T,y=r]{Du_lieu/lo_dtg.dat};
+\legend{Hemixenlulo,Xenlulo,Lignin,Tổng}
+\end{axis}
+\end{tikzpicture}
+\caption{Tốc độ thoát chất bốc ở 20\doC{}/phút}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[bdonho, xlabel={Thời gian (phút)}, ylabel={Độ chuyển hóa $X$ (\%)}, xmin=0, xmax=20, ymin=0, ymax=105, legend pos=south east, legend style={font=\scriptsize}]
+\addplot[mla] table[x=t,y=a]{Du_lieu/lo_dangnhiet.dat};
+\addplot[mxanh] table[x=t,y=b]{Du_lieu/lo_dangnhiet.dat};
+\addplot[mcam] table[x=t,y=c]{Du_lieu/lo_dangnhiet.dat};
+\addplot[mdo] table[x=t,y=d]{Du_lieu/lo_dangnhiet.dat};
+\legend{350\,$^\circ$C,400\,$^\circ$C,450\,$^\circ$C,500\,$^\circ$C}
+\end{axis}
+\end{tikzpicture}
+\caption{Chuyển hóa đẳng nhiệt}
+\end{subfigure}
+\caption{Kết quả mô hình động học ba cấu tử (tính toán)}
+\label{fig:dong-hoc}
+\end{figure}
+
+Hình~\ref{fig:dong-hoc} cho thấy hemixenlulo phân hủy sớm nhất, xenlulo cho đỉnh nhọn, còn lignin kéo dài tới gần 500\doC{}. Ở 500\doC{}, phản ứng gần như hoàn tất sau vài phút; ở 400\doC{} lignin vẫn chưa phân hủy hết sau 20 phút. Vì vậy giai đoạn truyền nhiệt để đưa liệu tới 500\doC{} quyết định chiều dài lò, còn thời gian giữ ở nhiệt độ cuối chỉ cần ngắn.
+
+Nhóm nghiên cứu của Đại học Đà Nẵng xác định thông số cho nhiệt phân nhanh bột gỗ trong tầng sôi với năng lượng hoạt hóa biểu kiến thấp hơn nhiều, từ 20,8 đến 43,9\,kJ/mol~\cite{PhamDuyVuDongHoc}. Bộ thông số đó gắn với điều kiện gia nhiệt rất nhanh nên không được dùng cho lò vít tải.
+
+\subsection{Chế độ phù hợp với quy mô 300\,kg/ngày đêm}
+
+Nhiệt phân nhanh cho hiệu suất lỏng cao nhất nhưng cần nghiền nguyên liệu xuống cỡ vài milimet, truyền nhiệt rất nhanh và thường cần khí tải. Với công suất \smbm{}\,kg/h và nguyên liệu gỗ vụn không đồng đều, chế độ trung gian thực tế hơn. Báo cáo vì vậy chọn dòng hơi của chế độ trung gian ở khoảng 500\doC{} làm cơ sở thiết kế. Chất lỏng trong chế độ này tách thành hai pha, đây là đặc điểm quyết định cách bố trí hệ thống thu hồi.
+
+\subsection{Số liệu thực nghiệm dùng làm cơ sở}
+
+Bảng~\ref{tab:thuc-nghiem} tập hợp ba nguồn số liệu được dùng trong báo cáo. Số liệu gỗ bulô của van der Wijst và cộng sự~\cite{Wijst2021} được chọn làm phương án cơ sở vì đây là gỗ cứng, chế độ trung gian, cân bằng khối lượng gần khép kín và có đủ thành phần khí lẫn hàm lượng nước. Phương án này cũng có lượng lỏng lớn nhất nên an toàn cho việc chọn diện tích ngưng tụ. Hai nguồn còn lại dùng để kiểm tra thiết bị khi nguyên liệu và chế độ lò thay đổi.
+
+\begin{table}[H]
+\centering
+\caption{Hiệu suất sản phẩm theo các nguồn thực nghiệm và tổng quan}
+\label{tab:thuc-nghiem}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Nguồn} & \textbf{Than} & \textbf{Lỏng} & \textbf{Khí} & \textbf{Cơ sở} \\
+\midrule
+Gỗ bulô, tầng cố định, 400\doC{} \cite{Wijst2021} & 28 & 57 (44 nước + 13 hữu cơ) & 14 & ẩm 6,6\% \\
+Gỗ bulô, tầng cố định, 550\doC{} \cite{Wijst2021} & 23 & 56 (44 nước + 12 hữu cơ) & 21 & ẩm 6,6\% \\
+Gỗ sồi (beech), pilot 3\,kg/h, 600\doC{} \cite{Gracia2026} & 30,5 & 29,9 & 39,6 & ẩm 9,2\% \\
+Trung gian, giá trị điển hình \cite{Bridgwater2018} & 40 & 40 & 20 & không nêu rõ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+{\footnotesize\itshape Đơn vị: \% khối lượng. “Nước”, “hữu cơ” là pha nước và pha hữu cơ sau lắng.}
+\end{table}
+
+\section{Các loại thiết bị nhiệt phân}
+
+\subsection{Lò tầng cố định và lò mẻ}
+
+Nguyên liệu được nạp thành mẻ vào bình kín, gia nhiệt từ ngoài hoặc bằng cách đốt một phần. Kết cấu đơn giản nhất nhưng truyền nhiệt vào lõi lớp liệu chậm, sản phẩm thiên về than, chế độ hơi thay đổi theo thời gian mẻ. Dòng hơi dao động gây khó cho thiết bị ngưng tụ vì phải chọn theo đỉnh tải.
+
+\subsection{Lò quay}
+
+Ống trụ nằm hơi nghiêng quay chậm, liệu được đảo trộn liên tục. Lò quay phù hợp với công suất hàng trăm kilôgam mỗi giờ và nguyên liệu không đồng đều. Điểm khó là làm kín giữa phần quay và phần tĩnh. Hệ số điền đầy thấp, thường 10--15\%, nên ở công suất nhỏ thiết bị cồng kềnh so với lượng liệu xử lý.
+
+\subsection{Lò tầng sôi}
+
+Cát nóng được sôi bằng khí trơ, sinh khối mịn được gia nhiệt rất nhanh. Theo bài giảng Công nghệ biến đổi nhiệt hóa sinh khối, lò tầng sôi bọt cho 70--75\% chất lỏng~\cite{BaiGiangCh4}. Đổi lại, nguyên liệu phải nghiền nhỏ và cần nhiều khí tải. Lượng khí tải làm loãng hơi, tăng tải cho hệ thống ngưng tụ và tăng tổn thất theo khí.
+
+\subsection{Lò vít tải}
+
+Vít quay trong ống cố định được gia nhiệt từ ngoài, đẩy liệu đi dọc trục. Campuzano và cộng sự đánh giá loại lò này có kết cấu tương đối đơn giản, dùng được cho cả nhiệt phân nhanh, trung gian và chậm; lực cơ học của vít tăng cường đảo trộn và truyền nhiệt~\cite{Campuzano2019}. Không cần khí tải, liệu đi liên tục, thời gian lưu chỉnh được bằng tốc độ vít. Nhược điểm là diện tích truyền nhiệt trên một đơn vị thể tích giảm khi tăng công suất, và vít làm việc ở nhiệt độ cao.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\draw[thick, fill=gray!8] (0,0) rectangle (2.4,3);
+\fill[pattern=crosshatch dots, pattern color=mnau] (0.05,0.05) rectangle (2.35,1.9);
+\draw[thick] (-0.35,-0.25) rectangle (2.75,3.2);
+\foreach \y in {0.3,0.9,1.5} {\draw[dkhoi, thick] (-1.1,\y)--(-0.38,\y); \draw[dkhoi, thick] (3.5,\y)--(2.78,\y);}
+\draw[dkhi] (1.2,2.4)--(1.2,3.9) node[right]{hơi, khí};
+\node[fill=white, inner sep=1pt] at (1.2,1.0) {lớp liệu tĩnh};
+\node[mcam] at (-1.0,1.95) {nhiệt};
+\end{tikzpicture}
+\caption{Tầng cố định}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\begin{scope}[rotate=-5]
+\draw[thick, fill=gray!8] (0,0) rectangle (5,1.3);
+\fill[pattern=crosshatch dots, pattern color=mnau] (0.03,0.03) rectangle (4.97,0.33);
+\draw[thick, fill=black!30] (1,-0.12) rectangle (1.25,1.42);
+\draw[thick, fill=black!30] (3.8,-0.12) rectangle (4.05,1.42);
+\end{scope}
+\draw[dran, thick] (-0.9,1.0)--(-0.03,0.75) node[pos=0,above]{liệu};
+\draw[dkhi] (5.1,0.55)--(5.9,1.1) node[above]{hơi};
+\draw[dran, thick] (5.0,-0.35)--(5.0,-1.0) node[right]{than};
+\draw[-{Stealth}, thick] (2.2,1.55) arc (150:390:0.32);
+\foreach \x in {1.7,2.5,3.3} \draw[dkhoi, thick] (\x,-1.15)--(\x,-0.35);
+\node[mcam] at (2.5,-1.35) {nhiệt};
+\end{tikzpicture}
+\caption{Lò quay}
+\end{subfigure}\\[8pt]
+\begin{subfigure}{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\draw[thick, fill=gray!8] (0,0)--(0,3)--(1.9,3)--(1.9,0)--(1.2,-0.6)--(0.7,-0.6)--cycle;
+\foreach \i in {1,...,70} {\pgfmathsetmacro{\xx}{0.12+1.66*rnd}\pgfmathsetmacro{\yy}{0.05+1.55*rnd}\fill[mnau] (\xx,\yy) circle (0.035);}
+\draw[dashed, thick] (0,0)--(1.9,0);
+\draw[dkhoi] (0.95,-1.3)--(0.95,-0.65) node[pos=0,right]{khí tải nóng};
+\draw[dran, thick] (-0.9,0.5)--(-0.05,0.5) node[pos=0,above]{liệu mịn};
+\draw[dkhi] (1.9,2.6)--(3.0,2.6) node[above]{hơi, khí, bụi than};
+\end{tikzpicture}
+\caption{Tầng sôi}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.92, font=\scriptsize]
+\draw[thick, fill=gray!8] (0,0) rectangle (5.2,1.1);
+\fill[pattern=crosshatch dots, pattern color=mnau] (0.03,0.03) rectangle (5.17,0.4);
+\draw[thick, fill=black!35] (-0.4,0.47) rectangle (5.6,0.63);
+\foreach \x in {0.3,0.95,...,4.9} \draw[line width=1.3pt, black!70] (\x,0.06)--(\x+0.28,1.04);
+\draw[thick, fill=white] (0.1,1.1)--(0.1,1.5)--(-0.15,2.0)--(0.85,2.0)--(0.6,1.5)--(0.6,1.1);
+\node at (0.35,2.2) {liệu};
+\draw[dkhi] (4.3,1.1)--(4.3,2.0) node[right]{hơi, khí};
+\draw[dran, thick] (4.95,0)--(4.95,-0.8) node[right]{than};
+\foreach \x in {1.2,2.3,3.4} {\draw[dkhoi, thick] (\x,-0.8)--(\x,-0.04);}
+\node[mcam] at (2.3,-1.0) {nhiệt qua vách};
+\end{tikzpicture}
+\caption{Vít tải}
+\end{subfigure}
+\caption{Nguyên lý bốn loại lò nhiệt phân}
+\label{fig:cac-lo}
+\end{figure}
+
+Nam và cộng sự so sánh ba loại lò trên cùng nguyên liệu rơm ở 500\doC{}: lò tầng sôi cho hiệu suất dầu cao nhất (43\%), lò mẻ cho than cao nhất (48\%), lò vít tải cho hiệu suất dầu tương đương lò mẻ~\cite{Nam2015}. Kết quả này phù hợp với xu hướng ở Hình~\ref{fig:che-do}: gia nhiệt càng nhanh, hơi lưu càng ngắn thì chất lỏng càng nhiều.
+
+\begin{table}[H]
+\centering
+\caption{So sánh các loại lò nhiệt phân ở quy mô nhỏ}
+\label{tab:so-sanh-lo}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Loại lò} & \textbf{Ưu điểm} & \textbf{Nhược điểm} & \textbf{Ảnh hưởng tới cụm tách lỏng} \\
+\midrule
+Tầng cố định & Đơn giản, rẻ & Gián đoạn, gia nhiệt chậm & Tải hơi dao động lớn \\
+Lò quay & Liên tục, dễ tính với nguyên liệu & Khó làm kín, cồng kềnh & Khí lọt làm loãng hơi, nguy cơ cháy \\
+Tầng sôi & Hiệu suất lỏng cao nhất & Cần nghiền mịn, khí tải & Lưu lượng khí lớn, nhiều bụi than \\
+Vít tải & Liên tục, không cần khí tải, dễ điều chỉnh & Vít làm việc ở nhiệt độ cao, giới hạn công suất & Dòng hơi nhỏ, đậm đặc, ổn định \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Nhiệt lượng của quá trình nhiệt phân}
+
+Nhiệt lượng cần để đưa sinh khối khô từ nhiệt độ môi trường tới nhiệt độ nhiệt phân và hoàn thành phản ứng được xác định bằng thực nghiệm. Yang và cộng sự báo cáo 1,1--1,6\,MJ/kg sinh khối khô ở 773--823\,K~\cite{Yang2013}. Atsonios và cộng sự dùng giá trị 1,12\,MJ/kg cho gỗ sồi~\cite{Atsonios2015}. Fonseca và Funke dùng 1,25\,MJ/kg cho rơm khô, và 3,39\,MJ/kg cho nước từ thể lỏng 20\doC{} tới hơi 500\doC{}~\cite{Fonseca2021}. Nhu cầu nhiệt riêng cho 1\,kg liệu có độ ẩm $W$ khi đó là
+\begin{equation}
+q_{np}(W) = (1-W)\,q_{kho} + W\,q_{H_2O}
+\label{eq:qnp}
+\end{equation}
+Báo cáo lấy $q_{kho}=1{,}6$\,MJ/kg, cận trên của dải công bố, để lò không bị thiếu nhiệt. Hình~\ref{fig:am-nhiet} cho thấy ảnh hưởng của độ ẩm: khi độ ẩm tăng từ 10\% lên 34\%, tức độ ẩm mùn cưa chưa sấy, nhu cầu nhiệt của lò tăng khoảng 1,7 lần. Đây là lý do nguyên liệu phải được sấy trước.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, height=5.8cm, xlabel={Độ ẩm nguyên liệu vào lò (\%)}, ylabel={Nhiệt hữu ích của lò (kW)}, xmin=0, xmax=40, ymin=0, legend pos=north west]
+\addplot[mdo] table[x=W,y=Qb]{Du_lieu/lo_am.dat};
+\addplot[mxanh] table[x=W,y=Qa]{Du_lieu/lo_am.dat};
+\addplot[black, dashed, thin, forget plot] coordinates {(10,0) (10,12)};
+\node[font=\scriptsize, anchor=west] at (axis cs:10.4,1.2) {điểm thiết kế 10\%};
+\legend{$q_{kho}=1{,}6$\,MJ/kg, $q_{kho}=1{,}1$\,MJ/kg}
+\end{axis}
+\end{tikzpicture}
+\caption{Nhu cầu nhiệt của lò theo độ ẩm, với cùng lượng chất khô \smkho{}\,kg/h}
+\label{fig:am-nhiet}
+\end{figure}
+
+\section{Chất lỏng nhiệt phân}
+
+\subsection{Thành phần}
+
+Chất lỏng nhiệt phân là hỗn hợp nước và hàng trăm hợp chất chứa oxy: axit cacboxylic (chủ yếu là axit axetic), xeton, andehit, furan, phenol, đường khử nước như levoglucosan và các oligome có nguồn gốc lignin. Trong pha nước của nhiệt phân gỗ sồi ở pilot 3\,kg/h, các chất có tỷ lệ diện tích pic lớn nhất trên sắc ký đồ là axeton, axit axetic, phenol và \textit{p}-cresol~\cite{Gracia2026}. Có thể chia các chất theo khả năng ngưng tụ thành ba nhóm:
+\begin{itemize}
+  \item \textbf{Nhóm nặng:} oligome lignin và levoglucosan. Nhóm này ngưng hoặc tạo sương ngay khi khí nguội xuống dưới khoảng 250--300\doC{}, gây bám dính mạnh.
+  \item \textbf{Nhóm trung gian:} phenol, cresol, guaiacol, furfural, ngưng dần trong khoảng 60--150\doC{} tùy nồng độ.
+  \item \textbf{Nhóm nhẹ:} nước, axit axetic, metanol, ngưng chủ yếu dưới 90\doC{}.
+\end{itemize}
+
+\subsection{Tính chất ảnh hưởng đến thiết kế}
+
+\begin{table}[H]
+\centering
+\caption{Tính chất của chất lỏng nhiệt phân và hệ quả đối với thiết kế}
+\label{tab:tinh-chat}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tính chất} & \textbf{Số liệu tham khảo} & \textbf{Hệ quả thiết kế} \\
+\midrule
+Hàm lượng nước & Pha nước của gỗ bulô: 46,5\% (400\doC{}) và 57,1\% (550\doC{}) \cite{Wijst2021} & Tải nhiệt ẩn lớn; cần tách riêng phần nhiều nước \\
+Tính axit & pH khoảng 2--3 \cite{Mati2021} & Không dùng thép cacbon cho phần tiếp xúc lỏng \\
+Tách pha & Dầu từ rơm tự tách thành lớp hắc ín và lớp nước \cite{Conrad} & Cần thu riêng hoặc lắng, tránh trộn lẫn \\
+Bám dính, tắc nghẽn & Bộ trao đổi nhiệt gián tiếp dễ bị tắc và bám bẩn do hợp phần lignin \cite{Parku2024} & Ống thẳng, đường kính đủ lớn, thông rửa được \\
+Sol khí & Phần đáng kể chất lỏng ở dạng sol khí, thu bằng ESP hoặc lưới tách giọt \cite{Bridgwater2018} & Ngưng tụ đơn thuần không đủ, cần thiết bị tách sương \\
+Ô nhiễm hữu cơ & COD pha nước 556--703\,g/L \cite{Wijst2021} & Không được xả thẳng ra hệ thống thoát nước \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\shade[left color=mdo!75, right color=mxanh!55] (0,0) rectangle (13,0.55);
+\foreach \x/\t in {0/500,2.6/400,5.2/300,7.8/200,10.4/100,13/0} {\draw[thick] (\x,0)--(\x,-0.12); \node[below] at (\x,-0.12) {\t\,$^\circ$C};}
+\draw[thick, mnau, fill=mnau!15] (5.2,0.75) rectangle (7.6,1.55); \node[align=center] at (6.4,1.15) {Oligome,\\levoglucosan};
+\draw[thick, mcam, fill=mcam!15] (9.1,0.75) rectangle (11.35,1.55); \node[align=center] at (10.22,1.15) {Phenol, cresol,\\guaiacol};
+\draw[thick, mxanh, fill=mxanh!12] (10.7,1.75) rectangle (12.7,2.55); \node[align=center] at (11.7,2.15) {Nước, axit,\\metanol};
+\draw[dashed, thick] (9.88,-0.9)--(9.88,2.9) node[above]{cấp 1: 120\,$^\circ$C}; \draw[dashed, thick] (11.96,-0.9)--(11.96,2.9) node[above, xshift=4mm]{cấp 2: 40\,$^\circ$C};
+\node[align=center] at (1.6,1.15) {Hơi chưa ngưng,\\giữ nóng để tránh bám};
+\draw[-{Stealth}, thick] (0,-0.95)--(4.5,-0.95) node[midway, below]{chiều làm nguội};
+\end{tikzpicture}
+\caption{Vùng ngưng tụ gần đúng của các nhóm chất khi làm nguội hơi nhiệt phân}
+\label{fig:vung-ngung}
+\end{figure}
+
+\section{Các phương pháp thu hồi chất lỏng}
+
+\subsection{Ngưng tụ gián tiếp}
+
+Hơi nhiệt phân được làm nguội qua vách bằng nước hoặc dầu. Thiết bị phổ biến là ống chùm, ống xoắn hoặc ống có vỏ áo. Ưu điểm là không trộn môi chất vào sản phẩm và dễ chế tạo. Nhược điểm là hệ số tỏa nhiệt phía khí thấp và bề mặt dễ bám hắc ín. Salvi và cộng sự đã thử nghiệm bộ ngưng ống chùm bằng inox 304 có vỏ tháo được để làm sạch mặt ngoài ống; khi tăng lưu lượng nước làm mát từ 1.000 lên 2.500\,L/h, hiệu suất dầu tăng từ 10,2\% lên 20,8\%, và tăng thêm nữa chỉ mang lại hiệu quả không đáng kể~\cite{Salvi2021}. Kết quả này cho thấy hai yêu cầu thiết kế: đủ năng suất làm mát và phải tiếp cận được bề mặt để vệ sinh.
+
+\subsection{Ngưng tụ trực tiếp}
+
+Hơi tiếp xúc trực tiếp với chất lỏng phun, thường là dầu sinh học tuần hoàn hoặc dung môi hydrocacbon không trộn lẫn. Phương pháp này làm nguội nhanh, giảm bám bẩn vách và thích hợp cho quy mô lớn~\cite{Bridgwater2018,Parku2024}. Đổi lại, hệ thống cần bơm và vòi phun làm việc với chất lỏng axit, nhớt, có hạt than; giai đoạn khởi động cần sẵn một lượng chất lỏng nền.
+
+\subsection{Ngưng tụ phân đoạn}
+
+Nhiều thiết bị ngưng được đặt nối tiếp ở nhiệt độ giảm dần để thu riêng các phần có nhiệt độ sôi khác nhau. Một số kết quả công bố:
+\begin{itemize}
+  \item Mati và cộng sự giữ bộ ngưng thứ nhất ở 100--170\doC{}, bộ thứ hai ở 70\doC{}. Hàm lượng nước của dầu ở hai cấp đầu dưới 7\%, còn phần thu ở cấp cuối chứa trung bình 69,5\% nước~\cite{Mati2021}.
+  \item Parku và cộng sự, với thiết bị 10\,kg/h, xác định cặp nhiệt độ 120\doC{} và 50\doC{} là tối ưu để thu pha nước giàu chất dễ phân hủy sinh học; dưới 80\doC{} ở cấp 1, sản phẩm lỏng dễ tách thành hai pha~\cite{Parku2023}.
+  \item Charis và cộng sự mô phỏng nhiệt phân bụi gỗ thông và đề xuất cấp 1 ở 96--110\doC{} cho dầu chứa 2,4--4,4\% nước~\cite{Charis2021}.
+\end{itemize}
+Các nghiên cứu trên thống nhất ở một điểm: giữ cấp đầu ở khoảng 100--120\doC{} cho phép tách phần dầu nặng ít nước ra khỏi phần lớn nước và axit.
+
+\subsection{Tách sol khí}
+
+Khi hơi nguội nhanh, các chất nặng tạo thành giọt sương cỡ micromet hoặc nhỏ hơn, theo dòng khí đi qua bộ ngưng. ESP là giải pháp được dùng ở nhiều pilot, thường đặt sau bộ ngưng thứ nhất~\cite{Mati2021,Parku2024,Wijst2021}. Mati và cộng sự dùng ESP dạng ống đường kính 62\,mm, dài 440\,mm, điện áp 10\,kV cho thiết bị 1\,kg/h~\cite{Mati2021}. Lưới tách giọt và lớp lọc sợi đơn giản hơn nhưng nhanh tắc khi gặp hắc ín.
+
+\section{Tình hình nghiên cứu trong nước}
+
+Tại Việt Nam, nhóm nghiên cứu của Trường Đại học Bách khoa, Đại học Đà Nẵng đã khảo sát nhiệt phân nhanh bột gỗ trong lò tầng sôi quy mô 500\,g/h và phân tích tính chất dầu sinh học thu được~\cite{PhamDuyVuDongHoc,PhamDuyVuTinhChat}. Các công bố này tập trung vào phản ứng và chất lượng dầu. Trong phạm vi tài liệu đã tra cứu, chưa thấy công bố trong nước trình bày thiết kế chi tiết cả lò vít tải và cụm ngưng tụ -- tách lỏng ở công suất vài trăm kilôgam mỗi ngày. Đây là khoảng trống mà báo cáo hướng tới.
+
+\section{Kết luận chương 2}
+
+Lò vít tải ở chế độ trung gian tạo dòng hơi nhỏ, đậm đặc và ổn định, phù hợp với công suất của đề tài. Dòng hơi này có ba đặc điểm chi phối thiết kế: chứa nhiều nước, chứa chất nặng bám dính ở nhiệt độ cao, và có sol khí không thu được bằng làm nguội đơn thuần. Ngưng tụ phân đoạn với cấp đầu ở khoảng 120\doC{}, kết hợp thiết bị tách sương, là hướng đã được kiểm chứng ở quy mô 1--10\,kg/h, gần với công suất \smbm{}\,kg/h của đề tài.
+\end{document}

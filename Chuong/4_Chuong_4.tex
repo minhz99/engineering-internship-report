@@ -1,0 +1,425 @@
+% !TeX root = ../main.tex
+
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{CÂN BẰNG VẬT CHẤT VÀ NĂNG LƯỢNG}
+\label{chuong4}
+
+\section{Thông số đầu vào}
+
+\begin{table}[H]
+\centering
+\caption{Thông số đầu vào của phép tính cân bằng}
+\label{tab:dau-vao}
+\small
+\begin{tabularx}{\textwidth}{@{}Xccl@{}}
+\toprule
+\textbf{Thông số} & \textbf{Ký hiệu} & \textbf{Giá trị} & \textbf{Cơ sở} \\
+\midrule
+Công suất, nguyên liệu 10\% ẩm & $G$ & 300\,kg/ngày đêm & Đề bài \\
+Độ ẩm vào lò & $W$ & 10\% & \cite{Bridgwater2018} \\
+Độ tro, cơ sở khô & $A^{k}$ & 3,81\% & \cite{NguyenHongNam2020} \\
+Thành phần C / H / O, cơ sở cháy & -- & 51,11 / 6,13 / 42,52\% & \cite{NguyenHongNam2020} \\
+Nhiệt độ nhiệt phân & $T_{np}$ & 500\doC{} & Chương \ref{chuong3} \\
+Nhiệt độ hơi vào E-101 & $T_{v}$ & 450\doC{} & Chương \ref{chuong3} \\
+Nhiệt độ khí ra cấp 1, cấp 2 & $T_1$, $T_2$ & 120; 40\doC{} & Chương \ref{chuong3} \\
+Khí nitơ thổi chèn & $\dot m_{N_2}$ & 0,30\,kg/h & Chọn \\
+Áp suất hệ thống & $P$ & 101,3\,kPa & Áp suất khí quyển \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cân bằng vật chất của lò}
+
+\subsection{Lưu lượng nguyên liệu}
+
+Lưu lượng nguyên liệu, chất khô và ẩm vào lò:
+\begin{align}
+\dot m_{bm} &= \frac{G}{24} = \frac{300}{24} = \smbm{}\ \text{kg/h} \label{eq:mbm}\\
+\dot m_{kho} &= \dot m_{bm}(1-W) = \smbm{}\times(1-0{,}10) = \smkho{}\ \text{kg/h}\\
+\dot m_{am} &= \dot m_{bm}\,W = \smam{}\ \text{kg/h}
+\end{align}
+
+\subsection{Hiệu suất sản phẩm ở 500\,\texorpdfstring{$^\circ$C}{độ C}}
+
+Van der Wijst và cộng sự công bố hiệu suất của gỗ bulô (độ ẩm 6,6\%) tại 400 và 550\doC{}~\cite{Wijst2021}. Giá trị tại 500\doC{} được nội suy tuyến tính:
+\begin{equation}
+y_i(500) = y_i(400) + \frac{500-400}{550-400}\,\bigl[y_i(550)-y_i(400)\bigr], \qquad y_i^{*} = \frac{y_i}{\sum_i y_i}
+\label{eq:noi-suy}
+\end{equation}
+Bước chuẩn hóa thứ hai đưa tổng hiệu suất về 100\% vì số liệu gốc có sai lệch khép kín 1\%. Kết quả là than \sybthan{}\%, pha nước \sybpn{}\%, pha hữu cơ \sybhc{}\% và khí \sybkhi{}\%.
+
+Pha nước chứa $w_{pn}=\swAP{}$\% nước theo nội suy; pha hữu cơ lấy $w_{hc}=12$\% nước. Vì nguyên liệu gốc có ẩm, hiệu suất cần được quy về chất khô trước khi áp dụng cho nguyên liệu 10\% ẩm. Với $W_0 = 6{,}6$\%:
+\begin{align}
+Y_{than} &= \frac{y^{*}_{than}}{1-W_0} = \sYthan{}\%, \qquad Y_{khi} = \frac{y^{*}_{khi}}{1-W_0} = \sYkhi{}\% \label{eq:Y1}\\
+Y_{npu} &= \frac{w_{pn}\,y^{*}_{pn} + w_{hc}\,y^{*}_{hc} - W_0}{1-W_0} = \sYnpu{}\% \label{eq:Y2}\\
+Y_{hc} &= 1 - Y_{than} - Y_{khi} - Y_{npu} = \sYhc{}\% \label{eq:Y3}
+\end{align}
+trong đó $Y_{npu}$ là nước sinh ra do phản ứng, $Y_{hc}$ là chất hữu cơ ngưng được.
+
+\subsection{Lưu lượng các sản phẩm}
+
+\begin{align}
+\dot m_{than} &= Y_{than}\,\dot m_{kho} = \smthan{}\ \text{kg/h}, & \dot m_{khi} &= Y_{khi}\,\dot m_{kho} = \smkhi{}\ \text{kg/h}\\
+\dot m_{npu} &= Y_{npu}\,\dot m_{kho} = \smnpu{}\ \text{kg/h}, & \dot m_{hc} &= Y_{hc}\,\dot m_{kho} = \smhc{}\ \text{kg/h}\\
+\dot m_{nuoc} &= \dot m_{am} + \dot m_{npu} = \smnuoc{}\ \text{kg/h}, & \dot m_{long} &= \dot m_{nuoc}+\dot m_{hc} = \smlong{}\ \text{kg/h}
+\end{align}
+
+\begin{table}[H]
+\centering
+\caption{Cân bằng vật chất của lò nhiệt phân}
+\label{tab:cb-lo}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Dòng} & \textbf{kg/h} & \textbf{kg/ngày} & \textbf{\% nguyên liệu} \\
+\midrule
+\textit{Vào:} sinh khối 10\% ẩm & \smbm{} & 300 & 100 \\
+\midrule
+\textit{Ra:} than & \smthan{} & \sngthan{} & \zgtthan{} \\
+\phantom{\textit{Ra:}} khí không ngưng & \smkhi{} & \sngkhi{} & \zgtkhi{} \\
+\phantom{\textit{Ra:}} nước (ẩm và phản ứng) & \smnuoc{} & \sngnuoc{} & \zgtnuoc{} \\
+\phantom{\textit{Ra:}} chất hữu cơ ngưng được & \smhc{} & \snghc{} & \zgthc{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, x=1cm, y=1cm]
+% ti le: 100% = 4 cm
+\def\a{\giatriptthan*0.04} \def\b{\giatriptkhi*0.04} \def\c{\giatriptnuoc*0.04} \def\d{\giatripthc*0.04}
+\pgfmathsetmacro{\ya}{4-\giatriptkhi*0.04}
+\pgfmathsetmacro{\yb}{\ya-\giatriptnuoc*0.04}
+\pgfmathsetmacro{\yc}{\yb-\giatripthc*0.04}
+\fill[mla!45] (0,0) rectangle (3.2,4);
+\node[align=center] at (1.6,2) {\textbf{Sinh khối}\\\smbm{}\,kg/h\\(100\%)};
+\fill[black!12] (3.2,0) rectangle (4.6,4); \node[rotate=90] at (3.9,2) {\textbf{Lò nhiệt phân}};
+\fill[mcam!55] (4.6,4) .. controls (6,4) and (6.6,5.1) .. (8,5.1) -- (8,{5.1-\giatriptkhi*0.04}) .. controls (6.6,{5.1-\giatriptkhi*0.04}) and (6,\ya) .. (4.6,\ya) -- cycle;
+\fill[mxanh!50] (4.6,\ya) .. controls (6,\ya) and (6.6,3.7) .. (8,3.7) -- (8,{3.7-\giatriptnuoc*0.04}) .. controls (6.6,{3.7-\giatriptnuoc*0.04}) and (6,\yb) .. (4.6,\yb) -- cycle;
+\fill[mnau!55] (4.6,\yb) .. controls (6,\yb) and (6.6,1.9) .. (8,1.9) -- (8,{1.9-\giatripthc*0.04}) .. controls (6.6,{1.9-\giatripthc*0.04}) and (6,\yc) .. (4.6,\yc) -- cycle;
+\fill[black!60] (4.6,\yc) .. controls (6,\yc) and (6.6,0) .. (8,0) -- (8,{0-\giatriptthan*0.04}) .. controls (6.6,{0-\giatriptthan*0.04}) and (6,0) .. (4.6,0) -- cycle;
+\node[right] at (8.1,4.74) {Khí không ngưng: \smkhi{}\,kg/h (\zgtkhi{}\%)};
+\node[right] at (8.1,3.14) {Nước: \smnuoc{}\,kg/h (\zgtnuoc{}\%)};
+\node[right] at (8.1,1.3) {Hữu cơ: \smhc{}\,kg/h (\zgthc{}\%)};
+\node[right] at (8.1,-0.47) {Than: \smthan{}\,kg/h (\zgtthan{}\%)};
+\draw[decorate, decoration={brace, amplitude=5pt}, thick] (13.3,3.7) -- (13.3,0.7) node[midway, right=6pt, align=left]{Lỏng\\\smlong{}\,kg/h};
+\end{tikzpicture}
+\caption{Sơ đồ dòng vật chất của lò nhiệt phân}
+\label{fig:sankey-m}
+\end{figure}
+
+\subsection{Kiểm tra cân bằng cacbon}
+
+Cacbon trong nguyên liệu được đối chiếu với cacbon trong các sản phẩm:
+\begin{equation}
+\dot m_{kho}(1-A^{k})\,C^{ch} = \dot m_{C,than} + \dot m_{C,khi} + \dot m_{C,hc}
+\label{eq:cacbon}
+\end{equation}
+Vế trái bằng \sCsk{}\,kg/h. Với than chứa 80\% cacbon, phần theo than là \sCthan{}\,kg/h; phần theo khí tính từ thành phần khí là \sCkhi{}\,kg/h. Phần còn lại \sChc{}\,kg/h phải nằm trong chất hữu cơ, tương ứng hàm lượng cacbon \sCcan{}\%. Giá trị này nằm trong khoảng hợp lý của dầu nhiệt phân đã loại nước, cho thấy bộ hiệu suất được chọn không mâu thuẫn với thành phần nguyên liệu.
+
+\section{Thành phần khí không ngưng}
+
+Thành phần khí cũng nội suy từ số liệu gỗ bulô~\cite{Wijst2021}. Khối lượng mol trung bình và nhiệt trị thấp của khí:
+\begin{equation}
+M_k = \sum_i x_i M_i = \sMWk{}\ \text{g/mol}, \qquad
+Q_{t}^{k} = \frac{\sum_i x_i\,\Delta H_{c,i}}{M_k} = \sLHVkg{}\ \text{MJ/kg} \;(\sLHVm{}\ \text{MJ/m}^3\text{ ở }25\,^\circ\text{C})
+\label{eq:LHV}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, ybar, height=5.6cm, bar width=20pt, ymin=0, ymax=52, minor tick num=0, ylabel={\% thể tích}, symbolic x coords={CO2,CO,CH4,H2,C2H6,C2H4,C3}, xtick=data,
+ xticklabels={\ce{CO2},\ce{CO},\ce{CH4},\ce{H2},\ce{C2H6},\ce{C2H4},\ce{C3}}, nodes near coords, every node near coord/.append style={font=\footnotesize, /pgf/number format/.cd, use comma, fixed, precision=1}, ymajorgrids, xmajorgrids=false]
+\addplot[fill=mcam!75, draw=mcam!80!black] table[x=k,y=x]{Du_lieu/khi.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Thành phần khí không ngưng ở 500\doC{}, nội suy theo số liệu của \cite{Wijst2021}}
+\label{fig:tp-khi}
+\end{figure}
+
+Hơn 40\% khí là \ce{CO2} nên nhiệt trị chỉ ở mức trung bình. \ce{CO} chiếm \sxCO{}\%, vì vậy độ kín của hệ thống và cảnh báo \ce{CO} là yêu cầu bắt buộc.
+
+\section{Hỗn hợp hơi vào hệ thống tách}
+
+\subsection{Hỗn hợp đại diện cho phần hữu cơ}
+
+Phần hữu cơ của hơi nhiệt phân gồm hàng trăm chất nên phải thay bằng một hỗn hợp đại diện. Fonseca và Funke nhận định việc chọn hỗn hợp đại diện là bước quyết định khi mô hình hóa cân bằng lỏng -- hơi của dầu nhiệt phân, và phần khối lượng phân tử lớn là phần khó biểu diễn nhất~\cite{Fonseca2024}. Báo cáo chọn chín cấu tử phủ dải nhiệt độ sôi từ metanol tới oligome lignin (Bảng~\ref{tab:dai-dien}).
+
+\begin{table}[H]
+\centering
+\caption{Hỗn hợp đại diện cho phần hữu cơ của hơi}
+\label{tab:dai-dien}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Cấu tử} & \textbf{Khối lượng (\%)} & \textbf{Nhóm} & \textbf{Vai trò} \\
+\midrule
+Axit axetic & 20 & Nhẹ & Tính axit \\
+Hydroxyaxeton & 18 & Nhẹ & Xeton, andehit \\
+Metanol & 5 & Nhẹ & Rượu, dễ thất thoát \\
+Furfural & 4 & Trung gian & Furan \\
+Phenol & 4 & Trung gian & Phenol đơn \\
+\textit{m}-Cresol & 4 & Trung gian & Phenol thế \\
+Guaiacol & 8 & Trung gian & Sản phẩm từ lignin \\
+Levoglucosan & 17 & Nặng & Đường khử nước \\
+Oligome lignin (400\,g/mol) & 20 & Nặng & Không bay hơi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lưu lượng thể tích}
+
+Tổng lưu lượng mol của dòng vào là $\dot n = \sum_i \dot m_i/M_i = \sntong{}$\,kmol/h. Coi hỗn hợp là khí lý tưởng:
+\begin{equation}
+\dot V = \frac{\dot n R T}{P}, \qquad \dot V(450\,^\circ\text{C}) = \sVvao{}\ \text{m}^3/\text{h} = \sVvaol{}\ \text{L/s}
+\label{eq:V}
+\end{equation}
+Sau cấp 1 lưu lượng còn \sVesp{}\,m\textsuperscript{3}/h và sau cấp 2 chỉ còn \sVko{}\,m\textsuperscript{3}/h, tức giảm hơn tám lần. Tiết diện đường ống phải chọn theo đầu nóng.
+
+\section{Mô hình ngưng tụ phân đoạn}
+
+\subsection{Cân bằng lỏng -- hơi}
+\label{sec:diem-suong}
+
+Mỗi cấp ngưng tụ được coi là một bậc cân bằng. Với pha khí lý tưởng và pha lỏng tuân theo định luật Raoult:
+\begin{equation}
+y_i P = x_i\,P_i^{s}(T) \quad\Rightarrow\quad K_i = \frac{y_i}{x_i} = \frac{P_i^{s}(T)}{P}
+\label{eq:raoult}
+\end{equation}
+Cân bằng vật chất cho cấu tử $i$ với phần mol hơi $\beta$ dẫn tới phương trình Rachford -- Rice:
+\begin{equation}
+f(\beta) = \sum_i \frac{z_i\,(K_i-1)}{1+\beta\,(K_i-1)} = 0, \qquad 
+x_i = \frac{z_i}{1+\beta(K_i-1)}, \quad y_i = K_i x_i
+\label{eq:RR}
+\end{equation}
+Khí không ngưng được gán $K_i\to\infty$, oligome lignin gán $K_i\to 0$. Phương trình~\eqref{eq:RR} đơn điệu theo $\beta$ nên được giải bằng phương pháp Brent. Áp suất hơi bão hòa lấy từ thư viện tính chất nhiệt động \texttt{thermo}.
+
+Điểm sương $T_s$ của một hỗn hợp là nghiệm của
+\begin{equation}
+\sum_i \frac{y_i P}{P_i^{s}(T_s)} = 1
+\label{eq:suong}
+\end{equation}
+Phép tính cho ba mức đáng chú ý. Chất nặng (levoglucosan) bắt đầu ngưng ở \sTdhc{}\doC{}. Nếu bỏ nhóm nặng, hỗn hợp còn lại có điểm sương \sTdnhe{}\doC{}. Sau cấp 1, điểm sương của nước là \sTdnuoc{}\doC{} do nước chiếm \syW{}\% mol trong khí.
+
+\subsection{Đường cong ngưng tụ}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, xlabel={Nhiệt độ khí (\,$^\circ$C)}, ylabel={Lượng ngưng tích lũy (kg/h)}, xmin=28, xmax=200, ymin=0, ymax=8, x dir=reverse, legend pos=north west]
+\addplot[black] table[x=T,y=tong]{Du_lieu/duong_ngung.dat};
+\addplot[mxanh] table[x=T,y=nuoc]{Du_lieu/duong_ngung.dat};
+\addplot[mnau] table[x=T,y=huuco]{Du_lieu/duong_ngung.dat};
+\addplot[black!60, dashed, thin, forget plot] coordinates {(120,0) (120,8)}; \addplot[black!60, dashed, thin, forget plot] coordinates {(40,0) (40,8)};
+\node[font=\scriptsize, anchor=south west, rotate=90] at (axis cs:118,4.6) {cấp 1};
+\node[font=\scriptsize, anchor=south west, rotate=90] at (axis cs:38,0.3) {cấp 2};
+\legend{Tổng, Nước, Hữu cơ}
+\end{axis}
+\end{tikzpicture}
+\caption{Lượng chất lỏng ngưng tụ khi làm nguội cân bằng dòng hơi}
+\label{fig:duong-ngung}
+\end{figure}
+
+Hình~\ref{fig:duong-ngung} chia quá trình thành hai giai đoạn. Từ nhiệt độ cao xuống khoảng 120\doC{}, lượng ngưng chủ yếu là chất hữu cơ và tăng chậm. Khi khí xuống dưới khoảng 90\doC{}, nước ngưng rất nhanh. Cấp 1 đặt ở 120\doC{} nằm đúng trong vùng chuyển tiếp này.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, xlabel={Nhiệt độ khí ra cấp 1 (\,$^\circ$C)}, ylabel={Hàm lượng nước (\%)}, xmin=70, xmax=170, ymin=0, ymax=80, legend pos=north east]
+\addplot[mnau, mark=*, mark size=1.4pt] table[x=T,y=nuocL1]{Du_lieu/nhiet_do_cap1.dat};
+\addplot[mxanh, mark=square*, mark size=1.4pt] table[x=T,y=nuocL2]{Du_lieu/nhiet_do_cap1.dat};
+\addplot[mdo, dashed, thin] coordinates {(70,10) (170,10)};
+\legend{Dầu nặng (cấp 1), Pha nước (cấp 2), Giới hạn 10\% cho dầu nặng}
+\end{axis}
+\end{tikzpicture}
+\caption{Ảnh hưởng của nhiệt độ cấp 1 tới hàm lượng nước của hai sản phẩm}
+\label{fig:T-cap1}
+\end{figure}
+
+Theo Hình~\ref{fig:T-cap1}, khi khí ra cấp 1 thấp hơn khoảng 90\doC{}, hàm lượng nước trong dầu nặng tăng vọt. Ở 120\doC{}, dầu nặng chứa \swmot{}\% nước. Westerhof và cộng sự cũng dùng nhiệt độ bộ ngưng đầu làm biến điều khiển hàm lượng nước của dầu~\cite{Westerhof2007}; Mati và cộng sự đo được dưới 7\% nước ở các cấp đầu~\cite{Mati2021}, phù hợp với kết quả tính.
+
+\subsection{Bảng dòng}
+
+\begin{table}[H]
+\centering
+\caption{Lưu lượng các cấu tử trong hệ thống tách (kg/h)}
+\label{tab:dong}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \textbf{Hơi vào} & \textbf{Dầu nặng} & \textbf{Khí sau} & \textbf{Pha nước} & \textbf{Khí tới} \\
+\textbf{Cấu tử} & \textbf{E-101} & \textbf{(cấp 1)} & \textbf{cấp 1} & \textbf{(cấp 2)} & \textbf{buồng đốt} \\
+\midrule
+\input{Du_lieu/bang_dong.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mức thu hồi chất lỏng lý thuyết:
+\begin{equation}
+\eta_{th} = \frac{\dot m_{L1}+\dot m_{L2}}{\dot m_{long}} = \frac{\smmot{}+\smhai{}}{\smlong{}} = \setathu{}\%
+\label{eq:eta-th}
+\end{equation}
+Phần mất theo khí gồm \smatnuoc{}\,kg/h hơi nước và \smathc{}\,kg/h hữu cơ nhẹ, đều được đốt trong H-101.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, ybar stacked, height=6.2cm, bar width=34pt, ymin=0, ymax=6, minor tick num=0, ylabel={kg/h}, symbolic x coords={Dầu nặng,Pha nước,Khí tới buồng đốt}, xtick=data, enlarge x limits=0.3, xmajorgrids=false, legend style={at={(0.02,0.97)},anchor=north west}]
+\addplot[fill=mxanh!60] table[x=k,y=nuoc, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mcam!70] table[x=k,y=nhe, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mtim!55] table[x=k,y=tg, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=mnau!80] table[x=k,y=nang, col sep=comma]{Du_lieu/co_cau.csv};
+\addplot[fill=black!25] table[x=k,y=khi, col sep=comma]{Du_lieu/co_cau.csv};
+\legend{Nước, Hữu cơ nhẹ, Nhóm trung gian, Nhóm nặng, Khí không ngưng và \ce{N2}}
+\end{axis}
+\end{tikzpicture}
+\caption{Cơ cấu ba dòng sản phẩm của hệ thống tách}
+\label{fig:co-cau}
+\end{figure}
+
+\subsection{Độ nhạy theo các thông số chọn}
+\label{sec:do-nhay}
+
+Tỷ lệ nhóm nặng trong hỗn hợp đại diện ảnh hưởng mạnh nhất tới lượng dầu nặng. Khi tổng tỷ lệ levoglucosan và oligome thay đổi từ 27\% đến 47\% (giá trị cơ sở 37\%), lượng dầu nặng thay đổi từ \sNhayThap{} đến \sNhayCao{}\,kg/h. Bồn T-101 vì vậy cần dự trữ dung tích.
+
+Nhiệt độ cấp 2 ảnh hưởng tới tổng thu hồi theo Hình~\ref{fig:thu-hoi}. Từ 40 xuống 20\doC{}, mức thu hồi chỉ tăng thêm khoảng một điểm phần trăm, không đủ bù chi phí máy lạnh.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ khí ra cấp 2 (\,$^\circ$C)}, ylabel={Mức thu hồi (\%)}, xmin=20, xmax=70, ymin=80, ymax=100]
+\addplot[mxanh, mark=*, mark size=1.5pt] table[x=T,y=eta]{Du_lieu/thu_hoi.dat};
+\addplot[mdo, dashed, thin] coordinates {(40,80) (40,100)};
+\node[font=\scriptsize, anchor=west] at (axis cs:40.5,83) {điểm thiết kế};
+\end{axis}
+\end{tikzpicture}
+\caption{Mức thu hồi chất lỏng theo nhiệt độ khí ra cấp 2}
+\label{fig:thu-hoi}
+\end{figure}
+
+\section{Tải nhiệt ngưng tụ}
+
+Tải nhiệt của mỗi cấp là hiệu entanpi giữa dòng vào và các dòng ra. Với mốc khí lý tưởng ở 25\doC{}:
+\begin{align}
+\dot H(T) &= \sum_i \dot n_{V,i}\int_{298}^{T} c_{p,i}\,\mathrm{d}T + \sum_i \dot n_{L,i}\left[\int_{298}^{T} c_{p,i}\,\mathrm{d}T - \Delta h_{v,i}(T)\right] \label{eq:H}\\
+\dot Q_1 &= \dot H_0(450) - \dot H_{V1}(120) - \dot H_{L1}(120) = \sQmot{}\ \text{kW}\\
+\dot Q_2 &= \dot H_{V1}(120) - \dot H_{V2}(40) - \dot H_{L2}(40) = \sQhai{}\ \text{kW}
+\end{align}
+
+\begin{table}[H]
+\centering
+\caption{Phân tích tải nhiệt của hai cấp ngưng tụ}
+\label{tab:tai-nhiet}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Thành phần (kW)} & \textbf{Cấp 1} & \textbf{Cấp 2} & \textbf{Tổng} \\
+\midrule
+Làm nguội khí (nhiệt hiện) & \sQmoth{} & \sQhaih{} & \zgtQh{} \\
+Ngưng tụ (nhiệt ẩn và nhiệt hiện của lỏng) & \sQmota{} & \sQhaia{} & \zgtQa{} \\
+\midrule
+Tổng & \sQmot{} & \sQhai{} & \sQtong{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hai cấp có bản chất khác nhau. Cấp 1 chủ yếu làm nguội khí nên bị giới hạn bởi hệ số tỏa nhiệt rất thấp phía khí. Cấp 2 có \styan{}\% tải là nhiệt ẩn. Tổng tải riêng là \sQrieng{}\,kJ/kg chất lỏng. Atsonios và cộng sự tính được 3.909\,kJ/kg cho thiết bị 1\,kg/h có nhiều khí nitơ tải~\cite{Atsonios2015}; lò vít tải không dùng khí tải nên tải nhỏ hơn là hợp lý.
+
+\section{Cân bằng năng lượng toàn hệ thống}
+
+\subsection{Năng lượng hóa học của các dòng}
+
+Nhiệt trị cao của nguyên liệu khô theo tương quan Channiwala -- Parikh~\cite{Channiwala2002}, với thành phần tính theo \% khối lượng khô:
+\begin{equation}
+Q_c^{k} = 0{,}3491\,C + 1{,}1783\,H + 0{,}1005\,S - 0{,}1034\,O - 0{,}0151\,N - 0{,}0211\,A
+\label{eq:HHV}
+\end{equation}
+Bỏ qua S và N, kết quả là \zHHV{}\,MJ/kg khô. Nhiệt trị thấp tương ứng:
+\begin{equation}
+Q_t^{k} = Q_c^{k} - 2{,}442\times 9\times\frac{H}{100} = \zLHVsk{}\ \text{MJ/kg khô}
+\label{eq:LHVsk}
+\end{equation}
+Giá trị này cao hơn nhiệt trị đo bằng bom nhiệt lượng 15,93\,MJ/kg trong \cite{NguyenHongNam2020}. Báo cáo dùng giá trị tính từ thành phần nguyên tố để nhất quán với cân bằng cacbon ở \eqref{eq:cacbon}.
+
+Công suất hóa học của mỗi dòng là $P_i = \dot m_i\,Q_{t,i}$. Than lấy nhiệt trị thấp 30\,MJ/kg, thấp hơn một chút so với 32--33\,MJ/kg đo được ở nhiệt phân gỗ sồi 600\doC{}~\cite{Gracia2026}. Phần năng lượng trong chất lỏng được suy ra từ hiệu số.
+
+\begin{table}[H]
+\centering
+\caption{Phân bố năng lượng hóa học vào các sản phẩm}
+\label{tab:nang-luong}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Dòng} & \textbf{Lưu lượng (kg/h)} & \textbf{Công suất (kW)} & \textbf{Tỷ lệ (\%)} \\
+\midrule
+Sinh khối (chất khô) & \smkho{} & \zPsk{} & 100 \\
+\midrule
+Than & \smthan{} & \zPthan{} & \zptthan{} \\
+Chất hữu cơ trong hai pha lỏng & \smhc{} & \zPlong{} & \zptlong{} \\
+Khí không ngưng & \smkhi{} & \zPkkn{} & \zptkhi{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Than và chất lỏng giữ khoảng 90\% năng lượng của nguyên liệu. Khí không ngưng chỉ chiếm \zptkhi{}\%, và con số này quyết định khả năng tự cấp nhiệt của lò.
+
+\subsection{Cân bằng nhiệt của cụm lò -- buồng đốt}
+
+Nhiệt cần cho lò theo phương trình~\eqref{eq:qnp}:
+\begin{equation}
+\dot Q_{np} = \frac{\dot m_{kho}\,q_{kho} + \dot m_{am}\,q_{H_2O}}{3{,}6} = \frac{\smkho{}\times 1{,}6 + \smam{}\times 3{,}39}{3{,}6} = \zQlt{}\ \text{kW}
+\label{eq:Qnp}
+\end{equation}
+Năng lượng khí không ngưng là \zPkkn{}\,kW. Ngay cả khi đốt và truyền nhiệt không có tổn thất, khí cũng chỉ đáp ứng được \stylenl{}\% nhu cầu. Basu cũng đi tới nhận định chung là lò nhiệt phân thường không tự đủ năng lượng nếu chỉ dựa vào nhiệt phản ứng~\cite{Basu2013}. Khi tính cả tổn thất, công suất đốt thực tế của H-101 là \zPnl{}\,kW (Chương~\ref{chuong5}) và khí không ngưng chiếm \ztykkn{}\%.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\pgfmathsetmacro{\k}{0.30}
+\pgfmathsetmacro{\pA}{\giatriPkkn*\k} \pgfmathsetmacro{\pB}{\giatriPlpg*\k} \pgfmathsetmacro{\pT}{\pA+\pB}
+\pgfmathsetmacro{\qA}{\giatriQhd*\k} \pgfmathsetmacro{\qB}{\giatriQkra*\k} \pgfmathsetmacro{\qC}{\pT-\qA-\qB}
+\fill[mcam!60] (0,\pB) rectangle (3,\pT); \node[align=center] at (1.5,{\pB+\pA/2}) {Khí không ngưng\\\zPkkn{}\,kW};
+\fill[mtim!35] (0,0) rectangle (3,\pB); \node[align=center] at (1.5,{\pB/2}) {Nhiên liệu bù\\\zPlpg{}\,kW};
+\fill[black!12] (3,0) rectangle (4.7,\pT); \node[align=center] at (3.85,{\pT/2}) {\textbf{Buồng đốt}\\\textbf{và áo lò}\\\zPnl{}\,kW};
+\fill[mdo!55] (4.7,\pT) .. controls (6,\pT) and (6.4,4.7) .. (7.7,4.7) -- (7.7,{4.7-\qA}) .. controls (6.4,{4.7-\qA}) and (6,{\pT-\qA}) .. (4.7,{\pT-\qA}) -- cycle;
+\fill[mcam!35] (4.7,{\pT-\qA}) .. controls (6,{\pT-\qA}) and (6.4,1.9) .. (7.7,1.9) -- (7.7,{1.9-\qB}) .. controls (6.4,{1.9-\qB}) and (6,\qC) .. (4.7,\qC) -- cycle;
+\fill[black!35] (4.7,\qC) .. controls (6,\qC) and (6.4,-0.2) .. (7.7,-0.2) -- (7.7,{-0.2-\qC}) .. controls (6.4,{-0.2-\qC}) and (6,0) .. (4.7,0) -- cycle;
+\node[right, align=left] at (7.8,{4.7-\qA/2}) {Nhiệt hữu ích cho lò: \zQhd{}\,kW (\zetalo{}\%)};
+\node[right, align=left] at (7.8,{1.9-\qB/2}) {Nhiệt theo khói ra: \zQkra{}\,kW,\\dùng để sấy nguyên liệu};
+\node[right, align=left] at (7.8,{-0.2-\qC/2}) {Tổn thất qua vỏ lò và buồng đốt: \zgtQtt{}\,kW};
+\end{tikzpicture}
+\caption{Sơ đồ dòng năng lượng của cụm buồng đốt -- lò nhiệt phân}
+\label{fig:sankey-q}
+\end{figure}
+
+\section{Kiểm tra độ tin cậy}
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu kết quả tính với số liệu công bố}
+\label{tab:doi-chieu}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+\textbf{Đại lượng} & \textbf{Kết quả tính} & \textbf{Số liệu công bố} \\
+\midrule
+Hàm lượng nước của dầu nặng & \swmot{}\% & $<7$\% \cite{Mati2021}; 2,4--4,4\% \cite{Charis2021} \\
+Hàm lượng nước của pha nước & \swhai{}\% & 57,1\% ở 550\doC{} \cite{Wijst2021}; 69,5\% \cite{Mati2021} \\
+Hàm lượng cacbon của phần hữu cơ (theo cân bằng) & \sCcan{}\% & -- \\
+Điểm sương của chất nặng & \sTdhc{}\doC{} & 303\doC{} \cite{Atsonios2015} \\
+Nhiệt nhiệt phân dùng để tính & 1,6\,MJ/kg khô & 1,1--1,6 \cite{Yang2013} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Các kết quả chính nằm trong hoặc sát khoảng số liệu thực nghiệm. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102; mô hình cũng không xét sol khí. Hai điểm này được xử lý bằng thiết bị (ESP, dự trữ dung tích) và bằng chương trình chạy thử.
+
+\section{Kết luận chương 4}
+
+Với \smbm{}\,kg/h nguyên liệu, lò tạo ra \smthan{}\,kg/h than, \smkhi{}\,kg/h khí và \smlong{}\,kg/h chất lỏng. Hệ thống tách thu \smmot{}\,kg/h dầu nặng và \smhai{}\,kg/h pha nước với tổng tải nhiệt \sQtong{}\,kW. Khí không ngưng không đủ cấp nhiệt cho lò nên cần nhiên liệu bù. Các số liệu này là đầu vào cho hai chương thiết kế tiếp theo.
+\end{document}
