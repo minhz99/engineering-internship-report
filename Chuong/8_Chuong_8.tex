@@ -127,18 +127,18 @@ LFL = \frac{1}{\sum_i x_i/LFL_i} = \sLFL{}\%\ \text{thể tích}
 \end{equation}
 trong đó tổng lấy trên các cấu tử cháy được và $x_i$ là phần mol trong khí có cả \ce{CO2}. Tuy vậy, ngưỡng độc của \ce{CO} thấp hơn ngưỡng cháy rất nhiều, nên lưu lượng thông gió phải được tính theo \ce{CO}.
 
-Dòng khí không ngưng chứa 0,687\,kg/h \ce{CO}. Khi 5\% lượng khí bị rò ra ngoài, tương ứng $G_{CO}=34$\,g/h, lưu lượng thông gió cần thiết để nồng độ không vượt giới hạn ca làm việc 20\,mg/m\textsuperscript{3}~\cite{QCVN03} là
+Dòng khí không ngưng chứa 0,661\,kg/h \ce{CO}. Khi 5\% lượng khí bị rò ra ngoài, tương ứng $G_{CO}=33$\,g/h, lưu lượng thông gió cần thiết để nồng độ không vượt giới hạn ca làm việc 20\,mg/m\textsuperscript{3}~\cite{QCVN03} là
 \begin{equation}
-L_{tg} = \frac{G_{CO}}{C_{cp}} = \frac{34\times10^3}{20} \approx 1.700\ \text{m}^3/\text{h}
+L_{tg} = \frac{G_{CO}}{C_{cp}} = \frac{33\times10^3}{20} \approx 1.650\ \text{m}^3/\text{h}
 \label{eq:thong-gio}
 \end{equation}
-Với gian đặt máy 400\mkhoi{}, báo cáo chọn 8 lần trao đổi khí mỗi giờ, tức 3.200\mkhoi{}/h, và nồng độ \ce{CO} khi đó vào khoảng 11\,mg/m\textsuperscript{3}. Hình~\ref{fig:CO} biểu diễn nồng độ \ce{CO} ổn định theo tỷ lệ khí rò rỉ ở hai mức thông gió. Nếu toàn bộ khí thoát ra ngoài, nồng độ có thể lên tới khoảng 215\,mg/m\textsuperscript{3}, vì vậy gian máy phải có thiết bị đo \ce{CO} cố định và người vận hành phải mang máy đo cá nhân.
+Với gian đặt máy 400\mkhoi{}, báo cáo chọn 8 lần trao đổi khí mỗi giờ, tức 3.200\mkhoi{}/h, và nồng độ \ce{CO} khi đó vào khoảng 10\,mg/m\textsuperscript{3}. Hình~\ref{fig:CO} biểu diễn nồng độ \ce{CO} ổn định theo tỷ lệ khí rò rỉ ở hai mức thông gió. Nếu toàn bộ khí thoát ra ngoài, nồng độ có thể lên tới khoảng 207\,mg/m\textsuperscript{3}, vì vậy gian máy phải có thiết bị đo \ce{CO} cố định và người vận hành phải mang máy đo cá nhân.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, height=4.2cm, xlabel={Tỷ lệ khí rò rỉ (\%)}, ylabel={\ce{CO} (mg/m$^3$)}, xmin=0, xmax=30, ymin=0, ymax=140, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
-\addplot[mdo, domain=0:30, samples=2] {x/100*687000/1600}; \addplot[mxanh, domain=0:30, samples=2] {x/100*687000/3200};
+\addplot[mdo, domain=0:30, samples=2] {x/100*661000/1600}; \addplot[mxanh, domain=0:30, samples=2] {x/100*661000/3200};
 \addplot[black, dashed, thin] coordinates {(0,20) (30,20)}; \addplot[black, dotted, thick] coordinates {(0,40) (30,40)};
 \legend{4 lần/giờ, 8 lần/giờ, Giới hạn ca 20, Giới hạn ngắn hạn 40}
 \end{axis}
@@ -187,10 +187,10 @@ QCVN 40:2025/BTNMT giới hạn COD ở mức 90\,mg/L đối với cột B và 
 
 Hướng xử lý được ưu tiên là thu hồi axit axetic và phân hủy kỵ khí phần còn lại. Van der Wijst và cộng sự đã khảo sát việc kết hợp nhiệt phân với phân hủy kỵ khí theo hướng này~\cite{Wijst2021}. Lựa chọn này cũng phù hợp với nhận định ở Chương~\ref{chuong7} rằng pha nước còn chứa nhiều năng lượng. Hướng thứ hai là phun đốt pha nước trong buồng đốt nhiệt độ cao. Nhiệt để bay hơi và nung nước tới 850\doC{} được ước tính theo
 \begin{equation}
-\dot Q_{dot} \approx \dot m_{L2}w_{n}(r + c_p\Delta T) = \frac{\smhai{}\times0{,}624\times(2{,}44{+}2{,}15{\times}0{,}825)}{3{,}6} \approx 3{,}9\ \text{kW}
+\dot Q_{dot} \approx \dot m_{L2}w_{n}(r + c_p\Delta T) = \frac{\smhai{}\times0{,}627\times(2{,}44{+}2{,}15{\times}0{,}825)}{3{,}6} \approx 3{,}8\ \text{kW}
 \label{eq:dot-nuoc}
 \end{equation}
-Khoảng 2,0\,kg/h chất hữu cơ trong pha nước cũng tỏa nhiệt khi cháy và đủ bù phần nhiệt này về mặt cân bằng. Phương án phun đốt vì vậy khả thi về năng lượng, song đòi hỏi vòi phun và vật liệu lót chịu axit. Trong giai đoạn chạy thử, khi lượng pha nước còn ít, giải pháp phù hợp nhất là giao cho đơn vị có giấy phép xử lý chất thải nguy hại.
+Khoảng 1,9\,kg/h chất hữu cơ trong pha nước cũng tỏa nhiệt khi cháy và đủ bù phần nhiệt này về mặt cân bằng. Phương án phun đốt vì vậy khả thi về năng lượng, song đòi hỏi vòi phun và vật liệu lót chịu axit. Trong giai đoạn chạy thử, khi lượng pha nước còn ít, giải pháp phù hợp nhất là giao cho đơn vị có giấy phép xử lý chất thải nguy hại.
 
 \section{Kế hoạch chạy thử}
 
@@ -221,7 +221,7 @@ Chất lượng của một lần thử được đánh giá qua độ khép kí
 \frac{\delta Y_L}{Y_L} &= \sqrt{\left(\frac{\delta m_{L1}}{m_{L1}+m_{L2}}\right)^2+\left(\frac{\delta m_{L2}}{m_{L1}+m_{L2}}\right)^2+\left(\frac{\delta m_{bm}}{m_{bm}}\right)^2}
 \label{eq:sai-so}
 \end{align}
-Với cân có sai số 0,5\,kg cho hai bồn lỏng và 1\,kg cho phễu nguyên liệu, một lần thử 24 giờ dùng 300\,kg nguyên liệu và thu khoảng 171\,kg chất lỏng cho sai số tương đối khoảng 0,5\%.
+Với cân có sai số 0,5\,kg cho hai bồn lỏng và 1\,kg cho phễu nguyên liệu, một lần thử 24 giờ dùng 300\,kg nguyên liệu và thu khoảng 166\,kg chất lỏng cho sai số tương đối khoảng 0,5\%.
 
 \FloatBarrier
 \section{Kết luận chương 8}

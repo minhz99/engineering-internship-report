@@ -15,12 +15,12 @@ Chương~\ref{chuong5} đã xác định nhiệt hữu ích của lò và lượ
 Nhiệt hữu ích cấp cho liệu được chia thành bốn phần, gồm nhiệt dùng cho ẩm, nhiệt nung chất khô tới nhiệt độ quy ước của phản ứng $T_{pu}=330$\doC{}, nhiệt của phản ứng cùng quá trình hóa hơi, và nhiệt nung phần than còn lại tới 500\doC{}. Tổng của chúng được viết dưới dạng
 \begin{equation}
 \begin{aligned}
-\dot Q_{np} ={}& {\underbrace{\dot m_{am}\,q_{H_2O}}_{\dot Q_{am}}} + {\underbrace{\dot m_{kho}\,c_{go}(T_{pu}-T_0)}_{\dot Q_{nung}}} + {\underbrace{\dot m_{kho}(1-Y_{than})\,\Delta h_b}_{\dot Q_{pu}}} \\
-&+ {\underbrace{\dot m_{kho}\,Y_{than}\,\bar c_{than}(500-T_{pu})}_{\dot Q_{than}}}
+\dot Q_{np} ={}& {\underbrace{\dot m_{am}\,q_{H_2O}}_{\dot Q_{am}}} + {\underbrace{\dot m_{kho}\,c_{go}(T_{pu}-T_0)}_{\dot Q_{nung}}} + {\underbrace{\dot m_{kho}(1-Y^{k}_{than})\,\Delta h_b}_{\dot Q_{pu}}} \\
+&+ {\underbrace{\dot m_{kho}\,Y^{k}_{than}\,\bar c_{than}(500-T_{pu})}_{\dot Q_{than}}}
 \end{aligned}
 \label{eq:co-cau-nhiet}
 \end{equation}
-Thay số vào \eqref{eq:co-cau-nhiet}, bốn thành phần lần lượt bằng \zQam{}, \zQnung{}, \zQpu{} và \zQnthan{}\,kW, cộng lại thành \zQlt{}\,kW. Tổng này trùng với \eqref{eq:Qnp} vì $\Delta h_b$ đã được xác định từ điều kiện khép kín nhiệt ở Chương~\ref{chuong5}. Hình~\ref{fig:co-cau-nhiet} cho thấy phản ứng và hóa hơi sản phẩm chiếm hơn một nửa nhiệt hữu ích. Phần này gắn với bản chất của nguyên liệu nên không thể cắt giảm bằng giải pháp thiết bị. Ngược lại, nhiệt dành cho ẩm chiếm gần một phần năm dù độ ẩm vào lò chỉ là 10\%, vì vậy khâu sấy trước khi nạp có ảnh hưởng rõ rệt tới tiêu hao nhiên liệu.
+Thay số vào \eqref{eq:co-cau-nhiet}, bốn thành phần lần lượt bằng \zQam{}, \zQnung{}, \zQpu{} và \zQnthan{}\,kW, cộng lại thành khoảng \zQlt{}\,kW. Tổng này trùng với \eqref{eq:Qnp} vì $\Delta h_b$ đã được xác định từ điều kiện khép kín nhiệt ở Chương~\ref{chuong5}. Hình~\ref{fig:co-cau-nhiet} cho thấy phản ứng và hóa hơi sản phẩm chiếm hơn một nửa nhiệt hữu ích. Phần này gắn với bản chất của nguyên liệu nên không thể cắt giảm bằng giải pháp thiết bị. Ngược lại, nhiệt dành cho ẩm chiếm gần một phần năm dù độ ẩm vào lò chỉ là 10\%, vì vậy khâu sấy trước khi nạp có ảnh hưởng rõ rệt tới tiêu hao nhiên liệu.
 
 \begin{figure}[!htb]
 \centering
@@ -219,7 +219,7 @@ Dầu nặng & \zbudau{}\,kg/h & Bằng \zbudautyle{}\% lượng dầu nặng, c
 \end{tabularx}
 \end{table}
 
-LPG được chọn cho giai đoạn chạy thử vì dễ điều chỉnh và cũng là nhiên liệu khởi động. Khi vận hành ổn định, đốt một phần than là phương án đáng xem xét nhất, vì than có sẵn tại chỗ và lượng cần dùng chưa tới một phần ba sản lượng. Nếu áp dụng thêm sơ đồ thu hồi nhiệt ở mục trên, công suất bù giảm còn \zPLopt{}\,kW, tương ứng \zbuthanopt{}\,kg/h hay \zbutyleopt{}\% lượng than. Dầu nặng ít phù hợp hơn do phải tiêu thụ hơn một nửa sản phẩm có giá trị của cụm tách lỏng.
+LPG được chọn cho giai đoạn chạy thử vì dễ điều chỉnh và cũng là nhiên liệu khởi động. Khi vận hành ổn định, đốt một phần than là phương án đáng xem xét nhất, vì than có sẵn tại chỗ và lượng cần dùng chỉ khoảng một phần tư sản lượng. Nếu áp dụng thêm sơ đồ thu hồi nhiệt ở mục trên, công suất bù giảm còn \zPLopt{}\,kW, tương ứng \zbuthanopt{}\,kg/h hay \zbutyleopt{}\% lượng than. Dầu nặng ít phù hợp hơn do phải tiêu thụ khoảng hai phần ba sản lượng.
 
 \section{Phân tích exergy của cụm lò}
 

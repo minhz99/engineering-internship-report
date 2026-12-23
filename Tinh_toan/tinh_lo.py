@@ -272,7 +272,8 @@ Q_say_lt = (1 + MAT_SAY) * (m_w_say * (4.19 * 60 + 2296) + m_kho * 1.5 * 60 + m_
 Q_khoi_dung = (hkhoi(sp, Tra0) - hkhoi(sp, 120 + K0)) / 1000
 eta_can_say = 100 * Q_say_lt / Q_khoi_dung
 # các phương án bù nhiệt
-LHV_THAN = 32.0 * (1 - tt.TRO * tt.m_kho / tt.m_than)     # MJ/kg: Gracia 32, trừ phần tro dồn vào than
+HHV_THAN = tt.THAN_CH['HHV'] * (1 - tt.TRO_THAN)          # MJ/kg: Yang 2014, quy về độ tro của than mùn cưa
+LHV_THAN = HHV_THAN - 2.442 * 9 * tt.THAN_CH['H'] * (1 - tt.TRO_THAN)
 giu = lambda a: sum(a[tt.ten.index(k)] * tt.MW[tt.ten.index(k)] * q for k, q in tt.LHV_CT.items())   # MJ/h
 LHV_DN = giu(tt.L1) / tt.kg(tt.L1) - 2.442 * tt.L1[tt.iW] * .018015 / tt.kg(tt.L1)
 bu_than = P_lpg / 1e6 / LHV_THAN * 3600
@@ -377,7 +378,8 @@ dTlm = (dTa - dTb) / math.log(dTa / dTb)
 D_ng2 = .1023
 A_ng = Q_ng * 1000 / (U_ng * dTlm)
 L_ng = A_ng / (math.pi * D_ng2 * .35)
-L_ngc = 1.8
+L_ngc = 2.0
+assert L_ngc > L_ng
 m_nuoc_ng = Q_ng / (4.18 * 5) * 3600
 V_than_ng = tt.m_than * 24 / RHO_THAN
 # buồng đốt
@@ -410,6 +412,32 @@ P_long = giu(tt.F0) / 3.6                    # kW, tổng theo từng cấu tử
 P_du = P_sk - P_than - tt.P_khi - P_long     # kW, phần chưa khép kín
 P_skdo = tt.m_kho * (HHV_SK - 2.442 * 9 * Hk / 100) / 3.6
 LHV_hc = P_long * 3.6 / tt.m_hc
+# cân bằng nguyên tố C, H, O trên chất khô không tro và nhu cầu oxy lý thuyết
+CTPT = {'carbon dioxide': (1, 0, 2), 'carbon monoxide': (1, 0, 1), 'methane': (1, 4, 0), 'ethylene': (2, 4, 0), 'ethane': (2, 6, 0), 'propane': (3, 8, 0), 'hydrogen': (0, 2, 0),
+        'acetic acid': (2, 4, 2), 'hydroxyacetone': (3, 6, 2), 'methanol': (1, 4, 1), 'furfural': (5, 4, 2), 'phenol': (6, 6, 1), 'm-cresol': (7, 8, 1), 'guaiacol': (7, 8, 2), 'levoglucosan': (6, 10, 5)}
+NT = np.array([12.011, 1.008, 15.999])
+def nguyen_to(k):
+    v = np.array(CTPT[k]) * NT
+    return v / v.sum()
+_g = sum(x * np.array(CTPT[k]) * NT for x, k in zip(tt.xk, tt.KHI)); w_khi = _g / _g.sum()
+w_hco = sum(w * (np.array([.65, .06, .29]) if k == 'oligome' else nguyen_to(k)) for k, w in tt.HC)
+CHO_VAO = tt.m_kho * np.array([Ck, Hk, Ok]) / 100
+CHO = {'than': tt.m_than * (1 - tt.TRO_THAN) * np.array([tt.THAN_CH[k] for k in 'CHO']), 'khi': tt.m_khi * w_khi, 'nuoc': tt.m_npu * np.array([0, 2 * 1.008, 15.999]) / 18.015, 'hc': tt.m_hc * w_hco}
+CHO_RA = sum(CHO.values())
+KHEP = 100 * CHO_RA / CHO_VAO
+nco = lambda e: 32 * (e[0] / 12.011 + e[1] / 4.032 - e[2] / 31.998)      # kg O2/h
+# gỗ bulô: C 48,52; H 5,88; O 45,4% khô không tro (Li 2019)
+BU = np.array([48.52, 5.88, 45.4]) / 100
+m_ch = tt.m_kho * (1 - tt.TRO)
+KHEP_BU = 100 * CHO_RA / (m_ch * BU)
+LHV_BU = (.3491 * 48.52 + 1.1783 * 5.88 - .1034 * 45.4 - 2.442 * 9 * .0588)    # MJ/kg khô không tro
+KHEP_EBU = 100 * (P_sk - P_du) * 3.6 / (m_ch * LHV_BU)
+KHEP_O2 = 100 * nco(CHO_RA) / nco(CHO_VAO)
+ghi('nguyen_to.dat', 'k than khi nuoc hc', [(i + 1, *(100 * CHO[k][i] / CHO_VAO[i] for k in ('than', 'khi', 'nuoc', 'hc'))) for i in range(3)])
+# kiểm tra pha nước với số liệu gỗ bulô
+_o = {k: tt.L2[tt.ten.index(k)] * tt.MW[tt.ten.index(k)] for k, _ in tt.HC}
+_e = sum(m * (np.array([.65, .06, .29]) if k == 'oligome' else nguyen_to(k)) for k, m in _o.items())
+C_PN = 100 * _e[0] / sum(_o.values()); COD_PN = 1000 * nco(_e) / tt.kg(tt.L2)       # % khô; g/kg
 dien = {'vit': .37, 'cap': .18, 'ng': .18, 'quat': .25, 'khoi': .37, 'esp': .15, 'bomdau': .37, 'bomnuoc': .37, 'thap': .18, 'sayong': .80, 'sayesp': .10, 'dk': .20, 'thong': .37, 'maysay': .37, 'bon': .30}
 P_dien_dat = sum(dien.values()); P_dien = P_dien_dat * .6
 
@@ -520,7 +548,7 @@ for a, b, c in [('Qam', Q_am, 2), ('Qnung', Q_nung, 2), ('Qpu', Q_pu, 2), ('Qnth
                 ('Qbdmat', MAT_BD * P_nl / 1000, 2), ('Tkkopt', Topt[0], 0), ('LPGopt', Topt[1], 2), ('etaopt', Topt[2], 0), ('Tksau', Topt[3], 0), ('qkk', Topt[4], 2), ('conopt', Topt[5], 2), ('thAopt', min(Topt[6], Q1k), 2),
                 ('PAk', PA_0, 1), ('PAa', PA_1, 1), ('PAb', PA_2, 1), ('PAc', PA_3, 1), ('PAgiam', 100 * (1 - PA_3 / PA_0), 0), ('thAk', A_kk[0, 6], 2), ('Askk', A_skk, 2), ('Aao', A_ao, 2), ('PLopt', P_LPGopt, 1),
                 ('Exnl', Ex_nl, 1), ('Exv', Ex_v, 2), ('Exr', Ex_r, 2), ('Exhi', Ex_hi, 2), ('Exchay', Ex_chay, 2), ('Extn', Ex_tn, 2), ('exeta', 100 * Ex_hi / Ex_nl, 0), ('exchay', 100 * Ex_chay / Ex_nl, 0), ('extn', 100 * Ex_tn / Ex_nl, 0), ('exr', 100 * Ex_r / Ex_nl, 0),
-                ('Pdn', P_dn, 1), ('Pdu', P_du, 1), ('ptdu', 100 * P_du / P_sk, 0), ('Pskdo', P_skdo, 1), ('Ptongsp', P_sk - P_du, 1), ('LHVthan', LHV_THAN, 1), ('LHVdn', LHV_DN, 1), ('trothan', 100 * tt.TRO * tt.m_kho / tt.m_than, 1), ('Pnt', P_sk + P_lpg / 1000 + P_dien - P_than - P_dn - P_hcn - P_du, 1), ('PAlech', PA_2 - PA_3, 1), ('Extnhai', Ex_n, 2), ('exn', 100 * (Ex_nl - Ex_n) / Ex_nl, 0), ('expl', 100 * (Ex_n - Ex_v) / Ex_nl, 0), ('Phcn', P_hcn, 1), ('etaheLPG', eta_LPG, 0), ('etahethan', eta_than, 0), ('etaheopt', eta_opt, 0), ('etaheoptthan', eta_optthan, 0), ('buthanopt', P_LPGopt / LHV_THAN * 3.6, 2), ('butyleopt', 100 * P_LPGopt / LHV_THAN * 3.6 / tt.m_than, 0),
+                ('Pdn', P_dn, 1), ('Pdu', P_du, 1), ('ptdu', 100 * P_du / P_sk, 0), ('Pskdo', P_skdo, 1), ('Ptongsp', P_sk - P_du, 1), ('LHVthan', LHV_THAN, 1), ('LHVdn', LHV_DN, 1), ('trothan', 100 * tt.TRO_THAN, 1), ('HHVthan', HHV_THAN, 1), ('khepC', KHEP[0], 0), ('khepH', KHEP[1], 0), ('khepO', KHEP[2], 0), ('khepOhai', KHEP_O2, 0), ('CPN', C_PN, 1), ('khepCb', KHEP_BU[0], 0), ('khepHb', KHEP_BU[1], 0), ('khepOb', KHEP_BU[2], 0), ('khepEb', KHEP_EBU, 0), ('LHVbu', LHV_BU, 1), ('LHVch', LHV_CP / (1 - tt.TRO), 1), ('CODPL', COD_PN * 1.03, 0), ('CODPN', COD_PN, 0), ('ptspdo', 100 * (P_sk - P_du) / P_skdo, 0), ('pttong', 100 * (P_sk - P_du) / P_sk, 0), ('Pnt', P_sk + P_lpg / 1000 + P_dien - P_than - P_dn - P_hcn - P_du, 1), ('PAlech', PA_2 - PA_3, 1), ('Extnhai', Ex_n, 2), ('exn', 100 * (Ex_nl - Ex_n) / Ex_nl, 0), ('expl', 100 * (Ex_n - Ex_v) / Ex_nl, 0), ('Phcn', P_hcn, 1), ('etaheLPG', eta_LPG, 0), ('etahethan', eta_than, 0), ('etaheopt', eta_opt, 0), ('etaheoptthan', eta_optthan, 0), ('buthanopt', P_LPGopt / LHV_THAN * 3.6, 2), ('butyleopt', 100 * P_LPGopt / LHV_THAN * 3.6 / tt.m_than, 0),
                 ('eLPG', P_lpg / 1000 * 24 / .3, 0), ('eLPGopt', P_LPGopt * 24 / .3, 0), ('gLPGopt', Topt[1] * 24 / .3, 0),
                 ('Lngan', rL[0][5], 0), ('Ldai', rL[-1][5], 0), ('LnganLPG', rL[0][4], 2), ('LdaiLPG', rL[-1][4], 2), ('LnganTw', rL[0][3], 0), ('LdaiTw', rL[-1][3], 0), ('LnganTra', rL[0][2], 0), ('LdaiTra', rL[-1][2], 0), ('LnganX', rL[0][6], 1), ('Lnganznn', rL[0][7], 2),
                 ('Wnam', rW[0][4], 2), ('Whailam', rW[-1][4], 2), ('WhailamTw', rW[-1][3], 0), ('WhailamQ', rW[-1][2], 1), ('Whailamzsay', rW[-1][6], 2),

@@ -57,6 +57,9 @@ Y_than = y_than / 100 / (1 - am_bulo)
 Y_khi = y_khi / 100 / (1 - am_bulo)
 Y_npu = (nuoc_tong / 100 - am_bulo) / (1 - am_bulo)
 Y_hc = 1 - Y_than - Y_khi - Y_npu
+YCH = (Y_than, Y_khi, Y_npu, Y_hc)     # theo chất khô không tro (gỗ bulô rất ít tro)
+# quy về chất khô của mùn cưa: toàn bộ tro nằm lại trong than
+Y_than, Y_khi, Y_npu, Y_hc = TRO + (1 - TRO) * Y_than, (1 - TRO) * Y_khi, (1 - TRO) * Y_npu, (1 - TRO) * Y_hc
 KB = {'A': (Y_than, Y_khi, Y_npu, Y_hc)}
 
 m_than, m_khi, m_npu, m_hc = [m_kho * v for v in KB['A']]
@@ -155,7 +158,11 @@ iW = nK
 C_sk = m_kho * (1 - TRO) * UC
 nC = np.array([1, 1, 1, 2, 2, 3, 0])
 C_khi = float((m_khi / MWk * xk * nC).sum() * .012011)
-C_than = m_than * .756                 # Yang 2014
+TRO_THAN = TRO * m_kho / m_than       # tro trong than
+# than viên nén mùn cưa thông (Yang 2014): C 75,60; H 3,38; O 10,20; tro 10,60%; HHV 30,1 MJ/kg, quy về cơ sở không tro
+THAN_CH = {'C': .7560 / .894, 'H': .0338 / .894, 'O': .1020 / .894, 'HHV': 30.1 / .894}
+w_Cthan = THAN_CH['C'] * (1 - TRO_THAN)
+C_than = m_than * w_Cthan
 # cacbon và nhiệt trị thấp (MJ/kg) của cấu tử hữu cơ: C, H, O từ công thức phân tử; oligome lấy C65 H6 O29 (% khối lượng)
 _ct = {'acetic acid': (2, 4, 2, 13.1), 'hydroxyacetone': (3, 6, 2, None), 'methanol': (1, 4, 1, 19.9), 'furfural': (5, 4, 2, 23.4), 'phenol': (6, 6, 1, 31.0),
        'm-cresol': (7, 8, 1, 32.6), 'guaiacol': (7, 8, 2, None), 'levoglucosan': (6, 10, 5, None)}
@@ -169,7 +176,7 @@ C_CT['oligome'] = .65
 LHV_CT['oligome'] = .3491 * 65 + 1.1783 * 6 - .1034 * 29 - 2.442 * 9 * 6 / 100
 C_hc = m_hc * sum(w * C_CT[k_] for k_, w in HC)
 put('Cong', C_than + C_khi + C_hc, 2); put('Ckhep', 100 * (C_than + C_khi + C_hc) / C_sk, 0); put('Cvao', 100 * sum(w * C_CT[k_] for k_, w in HC), 0)
-put('Csk', C_sk, 2); put('Ckhi', C_khi, 2); put('Cthan', C_than, 2); put('Chc', C_hc, 2)
+put('mch', (1 - TRO) * m_kho, 2); put('Cthieu', 100 - 100 * (C_than + C_khi + C_hc) / C_sk, 0); put('wCthan', 100 * w_Cthan); put('Csk', C_sk, 2); put('Ckhi', C_khi, 2); put('Cthan', C_than, 2); put('Chc', C_hc, 2)
 
 # ===================== 2. NGƯNG TỤ PHÂN ĐOẠN =====================
 V1, L1 = flash(F0, T_1 + K0)
@@ -447,7 +454,7 @@ G = lambda i, L: L[ten.index(i)] * MW[ten.index(i)]
 put('mbm', m_bm, 2); put('mkho', m_kho, 2); put('mam', m_am, 2); put('mthan', m_than, 2); put('mkhi', m_khi, 2)
 put('mnpu', m_npu, 2); put('mhc', m_hc, 2); put('mnuoc', m_nuoc, 2); put('mlong', m_long, 2)
 put('ngthan', m_than * 24, 0); put('ngkhi', m_khi * 24, 0); put('nglong', m_long * 24, 0); put('ngnuoc', m_nuoc * 24, 0); put('nghc', m_hc * 24, 0)
-put('Ythan', 100 * Y_than); put('Ykhi', 100 * Y_khi); put('Ynpu', 100 * Y_npu); put('Yhc', 100 * Y_hc)
+put('Ythan', 100 * YCH[0]); put('Ykhi', 100 * YCH[1]); put('Ynpu', 100 * YCH[2]); put('Yhc', 100 * YCH[3]); put('mmotba', m1, 3); put('mhaiba', m2, 3); put('mlongba', m_long, 3); put('Ythank', 100 * Y_than); put('Ykhik', 100 * Y_khi); put('Ynpuk', 100 * Y_npu); put('Yhck', 100 * Y_hc)
 put('ybthan', y_than); put('ybpn', y_nuoc_pha); put('ybhc', y_huuco); put('ybkhi', y_khi); put('wAP', 100 * w_AP)
 put('tylelong', 100 * m_long / m_bm)
 for k in YD: put('YD' + k, 100 * YD[k])

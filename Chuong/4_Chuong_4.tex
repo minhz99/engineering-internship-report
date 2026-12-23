@@ -52,7 +52,7 @@ y_i(500) = y_i(400) + \frac{500-400}{550-400}\,\bigl[y_i(550)-y_i(400)\bigr], \q
 \end{equation}
 Bước chuẩn hóa thứ hai đưa tổng hiệu suất về 100\% vì số liệu gốc có sai lệch khép kín 1\%. Kết quả là than \sybthan{}\%, pha nước \sybpn{}\%, pha hữu cơ \sybhc{}\% và khí \sybkhi{}\%.
 
-Theo nội suy, pha nước chứa $w_{pn}=\swAP{}$\% nước, còn hàm lượng nước của pha hữu cơ được chọn bằng $w_{hc}=12$\%. Vì nguyên liệu gốc có ẩm, hiệu suất cần được quy về chất khô trước khi áp dụng cho nguyên liệu 10\% ẩm. Với $W_0 = 6{,}6$\%, các hiệu suất theo chất khô bằng
+Theo nội suy, pha nước chứa $w_{pn}=\swAP{}$\% nước, còn hàm lượng nước của pha hữu cơ được chọn bằng $w_{hc}=12$\%. Vì nguyên liệu gốc có ẩm, hiệu suất cần được quy về chất khô trước khi áp dụng cho nguyên liệu 10\% ẩm. Gỗ bulô chỉ chứa khoảng 0,4\% tro~\cite{Li2019} nên hiệu suất theo chất khô của nó được coi là hiệu suất theo chất khô không tro. Với $W_0 = 6{,}6$\%, các hiệu suất này bằng
 \begin{align}
 Y_{than} &= \frac{y^{*}_{than}}{1-W_0} = \sYthan{}\%, \qquad Y_{khi} = \frac{y^{*}_{khi}}{1-W_0} = \sYkhi{}\% \label{eq:Y1}\\
 Y_{npu} &= \frac{w_{pn}\,y^{*}_{pn} + w_{hc}\,y^{*}_{hc} - W_0}{1-W_0} = \sYnpu{}\% \label{eq:Y2}\\
@@ -62,14 +62,15 @@ trong đó $Y_{npu}$ là nước sinh ra do phản ứng, $Y_{hc}$ là chất h�
 
 \subsection{Lưu lượng các sản phẩm}
 
-Lưu lượng từng sản phẩm được tính bằng cách nhân hiệu suất với lưu lượng chất khô:
+Mùn cưa chứa $A^k=3{,}81$\% tro và lượng tro này gần như nằm lại hoàn toàn trong than. Lưu lượng từng sản phẩm vì vậy được tính trên phần chất khô không tro $\dot m_{ch}=(1-A^k)\,\dot m_{kho}=\smch{}$\,kg/h, riêng than được cộng thêm toàn bộ tro:
 \begin{align}
-\dot m_{than} &= Y_{than}\,\dot m_{kho} = \smthan{}\ \text{kg/h}, & \dot m_{khi} &= Y_{khi}\,\dot m_{kho} = \smkhi{}\ \text{kg/h}\\
-\dot m_{npu} &= Y_{npu}\,\dot m_{kho} = \smnpu{}\ \text{kg/h}, & \dot m_{hc} &= Y_{hc}\,\dot m_{kho} = \smhc{}\ \text{kg/h}\\
-\dot m_{nuoc} &= \dot m_{am} + \dot m_{npu} = \smnuoc{}\ \text{kg/h}, & \dot m_{long} &= \dot m_{nuoc}+\dot m_{hc} = \smlong{}\ \text{kg/h}
+\dot m_{than} &= Y_{than}\,\dot m_{ch} + A^k\dot m_{kho} = \smthan{}\ \text{kg/h}, & \dot m_{khi} &= Y_{khi}\,\dot m_{ch} = \smkhi{}\ \text{kg/h}\\
+\dot m_{npu} &= Y_{npu}\,\dot m_{ch} = \smnpu{}\ \text{kg/h}, & \dot m_{hc} &= Y_{hc}\,\dot m_{ch} = \smhc{}\ \text{kg/h}\\
+\dot m_{nuoc} &= \dot m_{am} + \dot m_{npu} = \smnuoc{}\ \text{kg/h}\\
+\dot m_{long} &= \dot m_{nuoc}+\dot m_{hc} = \smlong{}\ \text{kg/h}
 \end{align}
 
-Bảng~\ref{tab:cb-lo} và Hình~\ref{fig:sankey-m} tổng hợp cân bằng vật chất của lò. Hơn một nửa khối lượng nguyên liệu đi vào phần ngưng tụ được, trong đó nước chiếm gần một nửa, nên tải của cụm tách lỏng phụ thuộc mạnh vào độ ẩm nguyên liệu và lượng nước phản ứng.
+Quy về chất khô của mùn cưa, hiệu suất than bằng $Y^{k}_{than}=\dot m_{than}/\dot m_{kho}=\sYthank{}$\%, còn khí, nước phản ứng và chất hữu cơ lần lượt bằng \sYkhik{}, \sYnpuk{} và \sYhck{}\%. Bảng~\ref{tab:cb-lo} và Hình~\ref{fig:sankey-m} tổng hợp cân bằng vật chất của lò. Hơn một nửa khối lượng nguyên liệu đi vào phần ngưng tụ được, trong đó nước chiếm gần một nửa, nên tải của cụm tách lỏng phụ thuộc mạnh vào độ ẩm nguyên liệu và lượng nước phản ứng.
 
 \begin{table}[!htb]
 \centering
@@ -114,14 +115,32 @@ Bảng~\ref{tab:cb-lo} và Hình~\ref{fig:sankey-m} tổng hợp cân bằng v�
 \label{fig:sankey-m}
 \end{figure}
 
-\subsection{Kiểm tra cân bằng cacbon}
+\subsection{Kiểm tra cân bằng nguyên tố}
 
-Cacbon trong nguyên liệu được đối chiếu với cacbon trong các sản phẩm:
+Khối lượng các sản phẩm đã khép kín theo cách tính, nhưng từng nguyên tố cần được kiểm tra riêng. Với nguyên tố $e$ là C, H hoặc O, mức khép kín được định nghĩa bằng
 \begin{equation}
-\dot m_{kho}(1-A^{k})\,C^{ch} = \dot m_{C,than} + \dot m_{C,khi} + \dot m_{C,hc}
+\kappa_e = \frac{\dot m_{than}\,c_{e,than} + \dot m_{khi}\,c_{e,khi} + \dot m_{npu}\,c_{e,H_2O} + \dot m_{hc}\,c_{e,hc}}{\dot m_{ch}\,c^{ch}_{e}}
 \label{eq:cacbon}
 \end{equation}
-Vế trái của \eqref{eq:cacbon} bằng \sCsk{}\,kg/h. Khi hàm lượng cacbon của than lấy bằng 75,6\% theo số liệu của than từ viên nén mùn cưa~\cite{Yang2014}, phần cacbon theo than là \sCthan{}\,kg/h, còn phần theo khí, tính từ thành phần khí, là \sCkhi{}\,kg/h. Hỗn hợp đại diện của chất hữu cơ ở Bảng~\ref{tab:dai-dien} chứa \sCvao{}\% cacbon, tương ứng \sChc{}\,kg/h. Tổng cacbon trong sản phẩm là \sCong{}\,kg/h, bằng \sCkhep{}\% cacbon trong nguyên liệu. Phần chênh lệch còn lại xuất phát từ việc ghép hiệu suất đo trên gỗ bulô ít tro với thành phần của mùn cưa nhiều tro hơn, và ở mức chấp nhận được đối với thiết kế cơ sở.
+trong đó $c_e$ là phần khối lượng của nguyên tố trong từng dòng. Than từ viên nén mùn cưa thông chứa 75,6\% C, 3,38\% H, 10,2\% O và 10,6\% tro~\cite{Yang2014}. Khi được quy về độ tro \ztrothan{}\% của than mùn cưa, hàm lượng cacbon của than bằng \swCthan{}\%. Thành phần của khí được tính từ số liệu ở Hình~\ref{fig:tp-khi}, còn thành phần của chất hữu cơ được tính từ hỗn hợp đại diện ở Bảng~\ref{tab:dai-dien}, chứa \sCvao{}\% cacbon.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bdo, xbar stacked, height=4.6cm, bar width=11pt, xmin=0, xmax=120, ymin=0.4, ymax=3.6, y dir=reverse, ytick={1,2,3}, yticklabels={Cacbon,Hydro,Oxy}, minor tick num=0, ymajorgrids=false, xlabel={Tỷ lệ so với nguyên tố trong nguyên liệu (\%)}, legend columns=4, legend style={font=\scriptsize, at={(0.5,1.04)}, anchor=south}]
+\addplot[fill=black!60, draw=none] table[x=than,y=k]{Du_lieu/nguyen_to.dat};
+\addplot[fill=mcam!75, draw=none] table[x=khi,y=k]{Du_lieu/nguyen_to.dat};
+\addplot[fill=mxanh!60, draw=none] table[x=nuoc,y=k]{Du_lieu/nguyen_to.dat};
+\addplot[fill=mnau!65, draw=none] table[x=hc,y=k]{Du_lieu/nguyen_to.dat};
+\legend{Than,Khí,Nước phản ứng,Chất hữu cơ}
+\draw[thick, densely dashed, mdo] (axis cs:100,0.4)--(axis cs:100,3.6);
+\end{axis}
+\end{tikzpicture}
+\caption{Phân bố cacbon, hydro và oxy của nguyên liệu vào các sản phẩm}
+\label{fig:nguyen-to}
+\end{figure}
+
+Hình~\ref{fig:nguyen-to} cho thấy các sản phẩm chứa \zkhepC{}\% cacbon, \zkhepH{}\% hydro và \zkhepO{}\% oxy của nguyên liệu. Vì khối lượng đã được chuẩn hóa về 100\%, sự thiếu cacbon đi cùng sự thừa oxy phản ánh khác biệt về thành phần chứ không phản ánh thất thoát. Nguyên nhân có khả năng nhất là loại gỗ. Hiệu suất được đo trên gỗ bulô, trong khi mùn cưa ở Bảng~\ref{tab:dau-vao} chứa 51,1\% C và 42,5\% O. Nguồn của số liệu hiệu suất không công bố thành phần nguyên tố của gỗ, nên báo cáo dùng thành phần của một mẫu bulô khác với 48,5\% C, 5,9\% H và 45,4\% O~\cite{Li2019}, đều tính theo chất khô không tro. Khi các sản phẩm được so với thành phần này, mức khép kín của C, H và O lần lượt là \zkhepCb{}, \zkhepHb{} và \zkhepOb{}\%, trong đó giá trị của cacbon phù hợp với mức thu hồi 96--98\% đo được trong thí nghiệm gốc~\cite{Wijst2021}. Như vậy, phần lớn sai lệch \sCthieu{}\% cacbon đến từ việc áp dụng số liệu gỗ bulô cho mùn cưa. Phần còn lại, khoảng 2\%, nằm trong sai số của thành phần than và của hỗn hợp đại diện.
 
 \section{Thành phần khí không ngưng}
 
@@ -135,7 +154,7 @@ Q_{t}^{khi} &= \frac{\sum_i x_i\,\Delta H_{c,i}}{M_k} = \sLHVkg{}\ \text{MJ/kg} 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, ybar, height=5.6cm, bar width=20pt, ymin=0, ymax=52, minor tick num=0, ylabel={\% thể tích}, symbolic x coords={CO2,CO,CH4,H2,C2H6,C2H4,C3}, xtick=data,
+\begin{axis}[bdo, ybar, height=5.0cm, bar width=20pt, ymin=0, ymax=52, minor tick num=0, ylabel={\% thể tích}, symbolic x coords={CO2,CO,CH4,H2,C2H6,C2H4,C3}, xtick=data,
  xticklabels={\ce{CO2},\ce{CO},\ce{CH4},\ce{H2},\ce{C2H6},\ce{C2H4},\ce{C3H8}}, nodes near coords, every node near coord/.append style={font=\footnotesize, fill=white, inner sep=1pt, yshift=2pt, /pgf/number format/.cd, use comma, fixed, fixed zerofill, precision=1}, ymajorgrids, xmajorgrids=false]
 \addplot[fill=mcam!75, draw=mcam!80!black] table[x=k,y=x]{Du_lieu/khi.dat};
 \end{axis}
@@ -269,7 +288,7 @@ Lưu lượng từng cấu tử trong các dòng được cho ở Bảng~\ref{ta
 
 Mức thu hồi chất lỏng lý thuyết là tỷ số giữa tổng lượng lỏng thu được ở hai cấp và lượng lỏng do lò tạo ra:
 \begin{equation}
-\eta_{th} = \frac{\dot m_{L1}+\dot m_{L2}}{\dot m_{long}} = \frac{\smmot{}+\smhai{}}{\smlong{}} = \setathu{}\%
+\eta_{th} = \frac{\dot m_{L1}+\dot m_{L2}}{\dot m_{long}} = \frac{\smmotba{}+\smhaiba{}}{\smlongba{}} = \setathu{}\%
 \label{eq:eta-th}
 \end{equation}
 Phần mất theo khí gồm \smatnuoc{}\,kg/h hơi nước và \smathc{}\,kg/h hữu cơ nhẹ, đều được đốt trong H-101.
@@ -277,7 +296,7 @@ Phần mất theo khí gồm \smatnuoc{}\,kg/h hơi nước và \smathc{}\,kg/h 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, ybar stacked, height=6.2cm, bar width=34pt, ymin=0, ymax=6, minor tick num=0, ylabel={Lưu lượng (kg/h)}, xticklabel style={text height=1.7ex, text depth=0.5ex}, symbolic x coords={Dầu nặng,Pha nước,Khí tới buồng đốt}, xtick=data, enlarge x limits=0.3, xmajorgrids=false, legend style={at={(0.02,0.97)},anchor=north west}]
+\begin{axis}[bdo, ybar stacked, height=5.2cm, bar width=34pt, ymin=0, ymax=6, minor tick num=0, ylabel={Lưu lượng (kg/h)}, xticklabel style={text height=1.7ex, text depth=0.5ex}, symbolic x coords={Dầu nặng,Pha nước,Khí tới buồng đốt}, xtick=data, enlarge x limits=0.3, xmajorgrids=false, legend columns=5, legend style={font=\scriptsize, at={(0.5,1.04)}, anchor=south}]
 \addplot[fill=mxanh!60, draw=white, line width=0.3pt] table[x=k,y=nuoc, col sep=comma]{Du_lieu/co_cau.csv};
 \addplot[fill=mcam!70, draw=white, line width=0.3pt] table[x=k,y=nhe, col sep=comma]{Du_lieu/co_cau.csv};
 \addplot[fill=mtim!55, draw=white, line width=0.3pt] table[x=k,y=tg, col sep=comma]{Du_lieu/co_cau.csv};
@@ -300,7 +319,7 @@ Nhiệt độ cấp 2 ảnh hưởng tới tổng thu hồi theo Hình~\ref{fig:
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.6cm, xlabel={Nhiệt độ khí ra cấp 2 ($^\circ$C)}, ylabel={Mức thu hồi (\%)}, xmin=20, xmax=70, ymin=80, ymax=100]
+\begin{axis}[bdo, height=4.6cm, xlabel={Nhiệt độ khí ra cấp 2 ($^\circ$C)}, ylabel={Mức thu hồi (\%)}, xmin=20, xmax=70, ymin=80, ymax=100]
 \addplot[mxanh, mark=*, mark size=1.5pt] table[x=T,y=eta]{Du_lieu/thu_hoi.dat};
 \addplot[mdo, dashed, thin] coordinates {(40,80) (40,100)};
 \node[font=\scriptsize, anchor=west] at (axis cs:40.5,83) {điểm thiết kế};
@@ -352,9 +371,9 @@ Bỏ qua S và N, kết quả là \zHHV{}\,MJ/kg khô. Nhiệt trị thấp tư�
 Q_t^{k} = Q_c^{k} - 2{,}442\times 9\times\frac{H}{100} = \zLHVsk{}\ \text{MJ/kg khô}
 \label{eq:LHVsk}
 \end{equation}
-Nhiệt trị cao \zHHV{}\,MJ/kg tính theo tương quan cao hơn giá trị 15,93\,MJ/kg đo bằng bom nhiệt lượng trong~\cite{NguyenHongNam2020}. Báo cáo dùng giá trị tính từ thành phần nguyên tố để nhất quán với cân bằng cacbon ở \eqref{eq:cacbon}.
+Giá trị này cao hơn đáng kể so với nhiệt trị cao 15,93\,MJ/kg đo bằng bom nhiệt lượng trong~\cite{NguyenHongNam2020}. Nếu giá trị đo được dùng làm cơ sở, tổng năng lượng của các sản phẩm sẽ bằng \zptspdo{}\% năng lượng của nguyên liệu, tức vượt khoảng 6,4\,kW, lớn hơn cả \zQhd{}\,kW nhiệt hữu ích cấp cho lò. Điều này không hợp lý vì phần lớn nhiệt hữu ích đã được dùng để sấy, nung nóng và hóa hơi. Báo cáo vì vậy dùng giá trị tính từ thành phần nguyên tố, vốn cũng nhất quán với cân bằng ở \eqref{eq:cacbon}.
 
-Công suất hóa học của mỗi dòng là $P_i = \dot m_i\,Q_{t,i}$. Than từ gỗ dẻ gai ít tro có nhiệt trị 32--33\,MJ/kg~\cite{Gracia2026}. Vì toàn bộ tro của mùn cưa nằm lại trong than và chiếm \ztrothan{}\% khối lượng, nhiệt trị thấp của than được lấy giảm tương ứng còn \zLHVthan{}\,MJ/kg. Nhiệt trị của chất hữu cơ được tính theo từng cấu tử của Bảng~\ref{tab:dai-dien}. Kết quả được trình bày ở Bảng~\ref{tab:nang-luong}.
+Công suất hóa học của mỗi dòng là $P_i = \dot m_i\,Q_{t,i}$. Than từ viên nén mùn cưa có nhiệt trị cao 30,1\,MJ/kg ở độ tro 10,6\%~\cite{Yang2014}, tương ứng nhiệt trị thấp \zLHVthan{}\,MJ/kg ở độ tro \ztrothan{}\% của than mùn cưa. Nhiệt trị của chất hữu cơ được tính theo từng cấu tử của Bảng~\ref{tab:dai-dien}. Kết quả được trình bày ở Bảng~\ref{tab:nang-luong}.
 
 \begin{table}[!htb]
 \centering
@@ -375,7 +394,9 @@ Phần chưa khép kín & -- & \zPdu{} & \zptdu{} \\
 \end{tabular}
 \end{table}
 
-Tổng năng lượng của các sản phẩm là \zPtongsp{}\,kW, nằm giữa mức \zPsk{}\,kW của nguyên liệu tính theo tương quan và mức \zPskdo{}\,kW tính theo nhiệt trị đo. Phần chưa khép kín có hai nguyên nhân: khoảng một nửa ứng với 8\% cacbon chưa khép kín trong \eqref{eq:cacbon}, phần còn lại phản ánh độ bất định của nhiệt trị nguyên liệu. Than và chất hữu cơ giữ khoảng ba phần tư năng lượng của nguyên liệu, trong khi khí không ngưng chỉ chiếm \zptkhi{}\%, và con số này quyết định khả năng tự cấp nhiệt của lò.
+Tổng năng lượng hóa học của các sản phẩm là \zPtongsp{}\,kW, bằng \zpttong{}\% của nguyên liệu. Phần chưa khép kín \zptdu{}\% có cùng nguồn gốc với sai lệch cacbon. Theo cùng tương quan, nhiệt trị thấp của gỗ bulô là \zLHVbu{}\,MJ/kg chất khô không tro, thấp hơn mức \zLHVch{}\,MJ/kg của mùn cưa. Khi các sản phẩm được so với gỗ bulô, mức khép kín năng lượng đạt \zkhepEb{}\%. Vì vậy, khoảng bảy phần mười phần chưa khép kín đến từ khác biệt thành phần giữa hai loại gỗ, phần còn lại nằm trong sai số của cân bằng thí nghiệm và của nhiệt trị than, chất hữu cơ. Nếu thành phần nguyên tố ở Bảng~\ref{tab:dau-vao} đúng với mùn cưa thực tế, than và chất lỏng có thể giàu năng lượng hơn mức tính. Nhận định này cần được kiểm chứng bằng phân tích mẫu, vì nhiệt trị đo trong~\cite{NguyenHongNam2020} lại thấp hơn giá trị tính.
+
+Cân bằng năng lượng của các thí nghiệm nhiệt phân đã công bố cũng không khép kín hoàn toàn. Atsonios và cộng sự thu hồi 86\% entanpi hóa học của gỗ dẻ gai trong dầu, than và khí khi cân bằng khối lượng khép kín 92,5\%~\cite{Atsonios2015}, còn Yang và cộng sự thu hồi 76,5\% năng lượng khi chưa tính pha nước~\cite{Yang2014}. Mức \zpttong{}\% của báo cáo cao hơn vì khối lượng được chuẩn hóa về 100\% và chất hữu cơ trong pha nước được tính đủ. Do cơ sở tính khác nhau, các số này chỉ được so sánh về bậc độ lớn. Than và chất hữu cơ giữ khoảng bốn phần năm năng lượng của nguyên liệu, trong khi khí không ngưng chỉ chiếm \zptkhi{}\%, và con số này quyết định khả năng tự cấp nhiệt của lò.
 
 \subsection{Cân bằng nhiệt của cụm lò -- buồng đốt}
 
@@ -421,12 +442,15 @@ Bảng~\ref{tab:doi-chieu} đối chiếu các kết quả chính với số li�
 \midrule
 Hàm lượng nước của dầu nặng & \swmot{}\% & 2,4--4,4\% ở 96--110\doC{} \cite{Charis2021} \\
 Hàm lượng nước của pha nước & \swhai{}\% & 57,1\% ở 550\doC{} \cite{Wijst2021}; 69,5\% \cite{Mati2021} \\
+Cacbon trong chất khô của pha nước & \zCPN{}\% & 49,6--52,2\% \cite{Wijst2021} \\
+COD của pha nước & \zCODPL{}\,g/L & 556--703\,g/L \cite{Wijst2021} \\
+Năng lượng thu hồi trong sản phẩm & \zpttong{}\% & 86\% (entanpi hóa học) \cite{Atsonios2015} \\
 Điểm sương của chất nặng & \sTdhc{}\doC{} & 303\doC{} \cite{Atsonios2015} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Hàm lượng nước của pha nước nằm trong khoảng số liệu công bố. Hàm lượng nước của dầu nặng ở 120\doC{} xấp xỉ cận trên của số liệu công bố, nhưng trong cùng dải 96--110\doC{} mô hình cho giá trị cao hơn rõ rệt. Điểm sương của chất nặng thấp hơn khoảng 38\,K do hỗn hợp đại diện khác với tài liệu. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102, đồng thời mô hình cũng không xét sol khí. Vì vậy, thiết kế có thêm ESP để thu sol khí và có dự trữ dung tích ở các bồn chứa.
+Hàm lượng nước, hàm lượng cacbon và COD của pha nước nằm trong khoảng số liệu công bố, cho thấy thành phần của phần hữu cơ hòa tan được biểu diễn hợp lý. Pha nước của mô hình loãng hơn số đo vì phần nặng đã được tách ở cấp 1, nên COD tính thấp hơn khoảng 5\% so với giá trị nội suy \sCODkl{}\,g/L dùng ở Chương~\ref{chuong8}. Hàm lượng nước của dầu nặng ở 120\doC{} xấp xỉ cận trên của số liệu công bố, nhưng trong cùng dải 96--110\doC{} mô hình cho giá trị cao hơn rõ rệt. Điểm sương của chất nặng thấp hơn khoảng 38\,K do hỗn hợp đại diện khác với tài liệu. Giới hạn của mô hình là định luật Raoult không xét tương tác giữa nước và chất hữu cơ, nên không dự đoán được sự tách pha trong bồn T-102, đồng thời mô hình cũng không xét sol khí. Vì vậy, thiết kế có thêm ESP để thu sol khí và có dự trữ dung tích ở các bồn chứa.
 
 \FloatBarrier
 \section{Kết luận chương 4}

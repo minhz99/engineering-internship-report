@@ -180,7 +180,7 @@ Công thức \eqref{eq:hausen} cho $h_G=\shgmot{}$\wmk{}. Giá trị rất thấ
 
 Để nhiệt độ dầu tải nhiệt chỉ tăng 5\,K khi đi qua E-101, lưu lượng dầu cần bằng
 \begin{equation}
-\dot m_{d} = \frac{\dot Q_1}{c_{d}\,\Delta T_d} = \frac{\sQmot{}\times3.600}{2{,}1\times5} = \smdau{}\ \text{kg/h}
+\dot m_{d} = \frac{\dot Q_1}{c_{d}\,\Delta T_d} = \frac{\sQmot{}\times3.600}{2{,}1\times5} \approx \smdau{}\ \text{kg/h}
 \label{eq:m-dau}
 \end{equation}
 Hệ số tỏa nhiệt phía vỏ được tính theo phương pháp Kern~\cite{Kern1950}:
@@ -249,7 +249,7 @@ Chiều dày 4\,mm được chọn theo điều kiện gia công, hàn mặt sà
 
 E-102 có cùng kiểu ống chùm đứng và dùng nước tháp giải nhiệt 32/37\doC{} đi ngược chiều với hơi. Lưu lượng nước cần thiết là
 \begin{equation}
-\dot m_{n} = \frac{\dot Q_2}{c_{n}\,\Delta T_{n}} = \frac{\sQhai{}\times3.600}{4{,}18\times5} = \smw{}\ \text{kg/h}
+\dot m_{n} = \frac{\dot Q_2}{c_{n}\,\Delta T_{n}} = \frac{\sQhai{}\times3.600}{4{,}18\times5} \approx \smw{}\ \text{kg/h}
 \label{eq:m-nuoc}
 \end{equation}
 Dòng khí trong ống có $Re=\sRehai{}$ và $h_G=\shghai{}$\wmk{}, còn dòng nước phía vỏ có $Re=\sRenuoc{}$ và $h_o=\shnuoc{}$\wmk{}. Khác với cấp 1, phần lớn tải nhiệt là ẩn nhiệt nên $Z$ nhỏ và $U$ tăng nhanh khi nước bắt đầu ngưng (Hình~\ref{fig:UZ}). Giá trị $U$ lớn nhất đạt \sUhaimax{}\wmk{}, trung bình \sUhai{}\wmk{}.
@@ -424,20 +424,20 @@ Trở lực của từng đoạn gồm trở lực ma sát và trở lực cục
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, ybar, height=5.2cm, bar width=17pt, ymode=log, ymin=0.1, ymax=10000, minor tick num=0, log origin=infty, xticklabel style={text height=1.7ex, text depth=0.5ex}, ylabel={Trở lực (Pa)}, symbolic x coords={Ống,X-101,E-101,B-101,E-102,V-101,V-102,Vòi đốt}, xtick=data, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize}, log ticks with fixed point]
-\addplot[fill=mxanh!65, draw=mxanh] coordinates {(Ống,19)[\sdpong{}] (X-101,260)[\sdpxy{}] (E-101,0.3)[\sdpmot{}] (B-101,20)[20] (E-102,0.7)[\sdphai{}] (V-101,30)[30] (V-102,500)[500] (Vòi đốt,1000)[1.000]};
+\addplot[fill=mxanh!65, draw=mxanh] coordinates {(Ống,15)[\sdpong{}] (X-101,244)[\sdpxy{}] (E-101,0.3)[\sdpmot{}] (B-101,20)[20] (E-102,0.6)[\sdphai{}] (V-101,30)[30] (V-102,500)[500] (Vòi đốt,1000)[1.000]};
 \end{axis}
 \end{tikzpicture}
 \caption{Trở lực của các đoạn khi thiết bị sạch}
 \label{fig:dp}
 \end{figure}
 
-Tổng trở lực khi sạch là \sdpsach{}\,Pa. Khi thiết kế, trở lực các thiết bị tiếp xúc hắc ín được nhân đôi để kể đến bám bẩn, tổng là \sdpquat{}\,Pa. Hai mục lớn nhất, bít thủy lực và vòi đốt, nằm sau quạt. Phía hút của quạt chỉ khoảng 330\,Pa khi sạch, thuận lợi cho việc giữ lò ở 0--50\,Pa.
+Tổng trở lực khi sạch là \sdpsach{}\,Pa. Khi thiết kế, trở lực các thiết bị tiếp xúc hắc ín được nhân đôi để kể đến bám bẩn, tổng là \sdpquat{}\,Pa. Hai mục lớn nhất, bít thủy lực và vòi đốt, nằm sau quạt. Phía hút của quạt chỉ khoảng 310\,Pa khi sạch, thuận lợi cho việc giữ lò ở 0--50\,Pa.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, height=5.2cm, ylabel={Áp suất dư (Pa)}, xmin=0.5, xmax=10.5, ymin=-500, ymax=1700, minor tick num=0, xtick={1,...,10}, xticklabels={Lò,Sau ống,X-101,E-101,B-101,E-102,V-101,K-101,V-102,H-101}, xticklabel style={rotate=30, anchor=east, font=\scriptsize}]
-\addplot[mdo, mark=*, mark size=1.5pt] coordinates {(1,20) (2,1) (3,-259) (4,-259.3) (5,-279.3) (6,-280) (7,-310) (8,1500) (9,1000) (10,0)};
+\addplot[mdo, mark=*, mark size=1.5pt] coordinates {(1,20) (2,5) (3,-239) (4,-239.3) (5,-259.3) (6,-260) (7,-290) (8,1500) (9,1000) (10,0)};
 \addplot[black!60, dashed, thin] coordinates {(0.5,0) (10.5,0)};
 \end{axis}
 \end{tikzpicture}
@@ -458,8 +458,8 @@ Với hệ số dự trữ $k=1{,}5$ và hiệu suất $\eta_q=0{,}30$, công su
 
 Hai bồn chứa được tính cho lượng sản phẩm của 7 ngày với hệ số chứa 0,8:
 \begin{align}
-V_{T1} &= \frac{24\times7\,\dot m_{L1}}{0{,}8\,\rho_{L1}} = \frac{168\times\smmot{}}{0{,}8\times1.200} = \sVdn{}\ \text{L}\label{eq:bon}\\
-V_{T2} &= \frac{24\times7\,\dot m_{L2}}{0{,}8\,\rho_{L2}} = \frac{168\times\smhai{}}{0{,}8\times1.030} = \sVpn{}\ \text{L}
+V_{T1} &= \frac{24\times7\,\dot m_{L1}}{0{,}8\,\rho_{L1}} = \frac{168\times\smmotba{}}{0{,}8\times1.200} = \sVdn{}\ \text{L}\label{eq:bon}\\
+V_{T2} &= \frac{24\times7\,\dot m_{L2}}{0{,}8\,\rho_{L2}} = \frac{168\times\smhaiba{}}{0{,}8\times1.030} = \sVpn{}\ \text{L}
 \end{align}
 Theo kết quả này, bồn T-101 được chọn có dung tích 500\,L và bồn T-102 có dung tích 1.200\,L, cả hai bằng inox 316L dày 3\,mm. Bồn \mbox{T-101} có áo nước nóng giữ 60\doC{} và cánh khuấy chậm để dầu nặng bơm được. Bồn T-102 làm việc ở nhiệt độ thường và có đáy côn để tách phần dầu lắng. Cả hai bồn có đệm \ce{N2} và ống thở qua bộ lọc than hoạt tính.
 
@@ -467,7 +467,7 @@ Theo kết quả này, bồn T-101 được chọn có dung tích 500\,L và b�
 
 Vòng dầu gồm bơm P-101, bộ làm nguội E-103 và bình giãn nở V-103 có điện trở 3\,kW để sấy nóng trước khi khởi động. Bơm P-101 tuần hoàn \sVdau{}\mkhoi{}/h dầu. Với $U=250$\wmk{}, diện tích của bộ làm nguội dầu -- nước E-103 bằng
 \begin{equation}
-A_{E103} = \frac{\dot Q_1}{U\,\Delta T_{lm}} = \frac{\sQmot{}\times10^3}{250\times60{,}5} \approx 0{,}13\ \text{m}^2
+A_{E103} = \frac{\dot Q_1}{U\,\Delta T_{lm}} = \frac{\sQmot{}\times10^3}{250\times60{,}5} \approx 0{,}12\ \text{m}^2
 \label{eq:E103}
 \end{equation}
 Vì vậy, một bộ trao đổi nhiệt dạng tấm hàn 0,3\mvuong{} được chọn cho vị trí này. Môi chất là dầu gốc khoáng có nhiệt độ làm việc tới 280\doC{}, nên vòng dầu vận hành được ở áp suất khí quyển. Nhiệt của vòng dầu cũng là nguồn cấp cho máy sấy nguyên liệu, như phân tích ở Chương~\ref{chuong7}.
@@ -479,7 +479,7 @@ Tháp giải nhiệt CT-101 nhận nhiệt từ E-102, E-103 và vít làm ngu�
 \dot Q_{CT} = \dot Q_2+\dot Q_1+\dot Q_{ng} = \sQhai{}+\sQmot{}+\zQng{} \approx \zQct{}\ \text{kW}
 \label{eq:CT}
 \end{equation}
-Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3.600/(4{,}18\times5)\approx 910$\,kg/h, tức \zmct{}\mkhoi{}/h. Lượng nước bay hơi xấp xỉ $\zQct{}\times3.600/2.430\approx\zmbh{}$\,kg/h. Khi tính thêm lượng xả đáy và lượng cuốn theo gió, tháp cần khoảng 12\,kg/h nước bù. Tháp được chọn có cỡ nhỏ nhất trong dãy sản phẩm thương mại, khoảng 5 tấn lạnh, và đi kèm bơm P-102 lưu lượng 1,5\mkhoi{}/h.
+Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3.600/(4{,}18\times5)\approx 900$\,kg/h, tức \zmct{}\mkhoi{}/h. Lượng nước bay hơi xấp xỉ $\zQct{}\times3.600/2.430\approx\zmbh{}$\,kg/h. Khi tính thêm lượng xả đáy và lượng cuốn theo gió, tháp cần khoảng 12\,kg/h nước bù. Tháp được chọn có cỡ nhỏ nhất trong dãy sản phẩm thương mại, khoảng 5 tấn lạnh, và đi kèm bơm P-102 lưu lượng 1,5\mkhoi{}/h.
 
 \section{Làm việc ở điều kiện khác thiết kế}
 
@@ -487,10 +487,10 @@ Với diện tích đã chọn, nhiệt độ khí ra và lượng lỏng thu đ
 
 Ở trường hợp D, hiệu suất được chuẩn hóa rồi quy về chất khô theo \eqref{eq:Y1}--\eqref{eq:Y3} với $W_0=7$\%. Hàm lượng nước của pha hữu cơ được lấy theo số đo 15,4\%, còn của pha nước được lấy bằng \swAP{}\% như phương án cơ sở:
 \begin{equation}
-Y_{than}=\sYDthan{}\%,\qquad Y_{khi}=\sYDkhi{}\%,\qquad Y_{npu}=\sYDnpu{}\%,\qquad Y_{hc}=\sYDhc{}\%
+Y^{k}_{than}=\sYDthan{}\%,\qquad Y^{k}_{khi}=\sYDkhi{}\%,\qquad Y^{k}_{npu}=\sYDnpu{}\%,\qquad Y^{k}_{hc}=\sYDhc{}\%
 \label{eq:YD}
 \end{equation}
-So với phương án cơ sở, lượng chất hữu cơ gần như bằng nhau (\sYDhc{} so với \sYhc{}\%), nước phản ứng thấp hơn (\sYDnpu{} so với \sYnpu{}\%) và than nhiều hơn (\sYDthan{} so với \sYthan{}\%).
+So với phương án cơ sở quy về cùng chất khô, trường hợp D cho nhiều chất hữu cơ hơn (\sYDhc{} so với \sYhck{}\%), ít nước phản ứng hơn (\sYDnpu{} so với \sYnpuk{}\%) và nhiều than hơn một chút (\sYDthan{} so với \sYthank{}\%).
 
 \begin{table}[!htb]
 \centering
@@ -517,7 +517,7 @@ Trường hợp D & \sKDxTmot{} & \sKDxThai{} & \sKDxmmot{} & \sKDxwmot{} & \sKD
 \centering
 \begin{tikzpicture}
 \begin{axis}[bdo, height=4.9cm, xlabel={Tải (\%)}, ylabel={Nhiệt độ khí ra ($^\circ$C)}, xmin=45, xmax=130, ymin=20, ymax=140, ytick={20,40,...,140}, legend columns=3, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}]
-\addplot[mdo, mark=*, mark size=1.5pt] coordinates {(50,96) (75,103) (100,114) (125,126)};
+\addplot[mdo, mark=*, mark size=1.5pt] coordinates {(50,\sKAnamTmot) (75,\sKAbayTmot) (100,\sKAxTmot) (125,\sKAmuoiTmot)};
 \addplot[mxanh, mark=square*, mark size=1.4pt] coordinates {(50,32) (75,32) (100,32) (125,35)};
 \addplot[black!60, dashed, thin] coordinates {(45,88) (130,88)};
 \legend{Ra E-101, Ra E-102, Điểm sương nước}
@@ -529,7 +529,7 @@ Trường hợp D & \sKDxTmot{} & \sKDxThai{} & \sKDxmmot{} & \sKDxwmot{} & \sKD
 
 Bảng~\ref{tab:off} được tính với nhiệt độ môi chất giữ nguyên như ở chế độ định mức. Ở tải 100\%, khí ra E-101 là \sKAxTmot{}\doC{} chứ không phải 120\doC{}, vì diện tích chọn lớn hơn diện tích cần, do đó lượng dầu nặng và hàm lượng nước đều cao hơn giá trị ở Chương~\ref{chuong4}. Trừ tải 125\% và trường hợp C, khí ra E-102 tiến sát nhiệt độ nước vào 32\doC{} vì diện tích có dư. Mức thu hồi đạt trên 98\% khi thay đổi tải và ở các trường hợp B, D. Riêng trường hợp C chỉ đạt \sKCxeta{}\%, thấp hơn mức 95\% đặt ra, vì lượng khí không ngưng lớn mang theo nhiều hơi.
 
-Trường hợp D gần với nguyên liệu và kiểu lò của báo cáo nhất. Hệ thống thu được \sKDxmmot{}\,kg/h dầu nặng chứa \sKDxwmot{}\% nước và \sKDxmhai{}\,kg/h pha nước, các chỉ tiêu đều đạt mà không cần đổi diện tích hay nhiệt độ môi chất. Tổng lượng lỏng vào là \sKDxvao{}\,kg/h, thấp hơn phương án cơ sở, nên việc chọn diện tích ngưng tụ theo gỗ bulô thiên về an toàn. Riêng lượng dầu nặng lớn hơn mức \sKAxmmot{}\,kg/h của phương án cơ sở ở cùng điều kiện, nhưng thể tích cần chứa trong 7 ngày là \sVdnD{}\,L, vẫn nằm trong dung tích 500\,L của T-101.
+Trường hợp D gần với nguyên liệu và kiểu lò của báo cáo nhất. Hệ thống thu được \sKDxmmot{}\,kg/h dầu nặng chứa \sKDxwmot{}\% nước và \sKDxmhai{}\,kg/h pha nước, các chỉ tiêu đều đạt mà không cần đổi diện tích hay nhiệt độ môi chất. Tổng lượng lỏng vào là \sKDxvao{}\,kg/h, xấp xỉ phương án cơ sở (\sKAxvao{}\,kg/h), nên diện tích ngưng tụ chọn theo số liệu gỗ bulô vẫn đủ cho mùn cưa thông. Riêng lượng dầu nặng lớn hơn mức \sKAxmmot{}\,kg/h của phương án cơ sở ở cùng điều kiện, nhưng thể tích cần chứa trong 7 ngày là \sVdnD{}\,L, vẫn nằm trong dung tích 500\,L của T-101.
 
 Hàm lượng nước của dầu nặng nhạy với tải hơn. Nếu vẫn giữ dầu tải nhiệt ở 95\doC{}, khí ra E-101 nguội xuống \sKAbayTmot{}\doC{} ở tải 75\% và \sKAnamTmot{}\doC{} ở tải 50\%, làm dầu nặng chứa tới \sKAbaywmot{} và \sKAnamwmot{}\% nước, vượt giới hạn 10\%. Để giữ khí ra ở 115\doC{}, nhiệt độ dầu cần nâng lên \sTdbay{}\doC{} ở tải 75\% và \sTdnam{}\doC{} ở tải 50\%, và hàm lượng nước khi đó còn khoảng \sTdbayw{}\%. Vì vậy, nhiệt độ dầu cần được đặt theo tải của lò thay vì giữ cố định.
 
