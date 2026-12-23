@@ -357,8 +357,8 @@ tau_x = M_gh / (2 * W_u(d_truc, d_truc - 2 * day_truc))
 s_td = math.sqrt(s_tr ** 2 + 3 * tau_x ** 2)
 P_dc = M_gh * 2 * math.pi * n_vit / 60 / .55
 ALPHA = 18.5e-6                              # Industeel, 20-800 độC
-dL_ong = ALPHA * (p[:, 2].mean() - 25) * (L_gn + .3) * 1000
-dL_truc = ALPHA * (p[:, 1].mean() - 25) * (L_gn + .3) * 1000
+dL_ong = ALPHA * (p[:, 2].mean() - 25) * (L_gn + .5) * 1000
+dL_truc = ALPHA * (p[:, 1].mean() - 25) * (L_gn + .5) * 1000
 
 # ===================== 6. CẤP LIỆU, THÁO THAN =====================
 D_cl, d_cl, b_cl, n_cl_f = .0825, .034, .060, .45
@@ -392,7 +392,7 @@ dp_k = (.04 * L_xoan / D_h + 5) * khoi((T_KV + K0 + Tra0) / 2)[0] * v_k ** 2 / 2
 T_vo = 30 + qmat((T_KV + K0 + Tra0) / 2) / (HO * 2 * math.pi * (D_vo / 2 + .003 + DAY_CN))
 T_vom = 30 + qmat(T_KV + K0) / (HO * 2 * math.pi * (D_vo / 2 + .003 + DAY_CN))   # tại cửa khói vào
 # khối lượng và khởi động
-kl_ong = q_ong / g * 3.3; kl_vit = q_truc / g * 3.5
+kl_ong = q_ong / g * 3.5; kl_vit = q_truc / g * 3.7
 kl_ao = math.pi * D_vo * .003 * RHO_T * (L_gn + .2) + math.pi / 4 * (D_vo ** 2 - D_ng ** 2) * .003 * RHO_T * L_gn / B_xoan
 kl_lo = kl_ong + kl_vit + kl_ao + 60 + 110 + 90
 E_kd = ((kl_ong + kl_vit + kl_ao) * 560 * 550 + 40 * 1000 * 400) / 3.6e6       # kWh
