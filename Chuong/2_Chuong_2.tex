@@ -9,9 +9,11 @@
 
 \section{Nguyên liệu sinh khối}
 
-\subsection{Nguồn mùn cưa, gỗ vụn}
+\subsection{Nguồn mùn cưa, gỗ vụn và trấu}
 
 Nhà máy của công ty đặt tại Từ Sơn, cùng khu vực với làng nghề đồ gỗ Đồng Kỵ. Theo khảo sát của Forest Trends công bố năm 2012, khoảng 60\% số hộ tại Đồng Kỵ tham gia sản xuất, kinh doanh sản phẩm gỗ~\cite{ToXuanPhuc2012}. Khu vực này do đó có nguồn mùn cưa, dăm bào và gỗ vụn tại chỗ. Báo cáo chọn mùn cưa làm nguyên liệu tính toán vì nguồn cung nằm gần nơi chế tạo và chạy thử. Loại nguyên liệu này còn có hàm lượng tro thấp hơn nhiều so với trấu và rơm, đồng thời đã có số liệu nhiệt phân trong lò vít tải.
+
+Trấu được chọn làm nguyên liệu thứ hai vì đây là phụ phẩm phổ biến ở miền Bắc. Theo Tổng cục Thống kê, riêng vụ đông xuân năm 2024, miền Bắc ước đạt sản lượng 6,86 triệu tấn lúa, trong đó Đồng bằng sông Hồng đạt 3,15 triệu tấn~\cite{TCTK2024}. Với tỷ lệ trấu trên thóc khoảng 0,2~\cite{NguyenVCN2018}, lượng trấu của miền Bắc trong một vụ là khoảng 1,4 triệu tấn. Trấu phát sinh tập trung tại các cơ sở xay xát nên dễ thu gom hơn rơm. Mẫu trấu Việt Nam ở Bảng~\ref{tab:sinh-khoi} có độ ẩm 9,53\%, gần bằng độ ẩm thiết kế 10\%, nên trấu ở độ ẩm này có thể được nạp vào lò mà không cần sấy. Đổi lại, trấu có độ tro cao và khối lượng riêng đổ đống chỉ 117,9\,kg/m\textsuperscript{3}~\cite{NguyenHongNam2020}. Báo cáo thiết kế thiết bị theo mùn cưa gỗ thông, sau đó kiểm tra khả năng chạy bằng trấu ở Mục~\ref{sec:trau}.
 
 \subsection{Tính chất nguyên liệu}
 
@@ -155,11 +157,13 @@ Bảng~\ref{tab:thuc-nghiem} tập hợp các nguồn số liệu được dùng
 
 Số liệu gỗ bulô của van der Wijst và cộng sự~\cite{Wijst2021} có cân bằng khối lượng gần khép kín và có đo hàm lượng nước của pha nước, nhưng thí nghiệm dùng lò tầng cố định và không công bố thành phần nguyên tố của gỗ. Số liệu này được dùng làm trường hợp kiểm tra D ở Chương~\ref{chuong6}. Các nguồn còn lại dùng để kiểm tra thiết bị khi nguyên liệu và chế độ lò thay đổi.
 
+Đối với trấu, báo cáo dùng số liệu của Abu Bakar và Titiloye~\cite{AbuBakar2013}. Hai tác giả nhiệt phân trung gian trấu có độ ẩm 8,43\% ở 450\doC{}, thu được 41,92\% than, 39,61\% chất lỏng chứa 52,6\% nước và 18,47\% khí. Nghiên cứu này được chọn vì có cả hiệu suất, hàm lượng nước và thành phần khí ở đúng nhiệt độ thiết kế, dù thí nghiệm dùng lò tầng cố định. Trong lò vít quy mô phòng thí nghiệm, Yu và cộng sự cũng thu được lượng than từ trấu cao hơn từ thân cây ngô, và lượng lỏng đạt cực đại 51\% ở 500\doC{} với trấu ẩm 16,7\%~\cite{Yu2016}.
+
 Với mùn cưa gỗ keo của ngành đồ gỗ, Ahmed và cộng sự thu được 29,4--45,1\% dầu, 29,7--51,9\% than và 16,7--38,5\% khí trong lò vít ở 400--600\doC{}~\cite{Ahmed2020}. Rego và cộng sự thử rơm lúa mì trong lò vít liên tục và thấy lượng lỏng đạt cực đại 46,8\% ở 500\doC{}, còn thời gian lưu 3--10 phút hầu như không ảnh hưởng tới hiệu suất~\cite{Rego2021}. Nhiệt độ thiết kế 450\doC{} thấp hơn mức này một chút, nhưng trùng với điều kiện đã đo hiệu suất trên mùn cưa gỗ thông.
 
 \begin{table}[!htb]
 \centering
-\caption{Hiệu suất sản phẩm nhiệt phân gỗ đã công bố (\% khối lượng)}
+\caption{Hiệu suất sản phẩm nhiệt phân gỗ và trấu đã công bố (\% khối lượng)}
 \label{tab:thuc-nghiem}
 \small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
@@ -169,6 +173,7 @@ Với mùn cưa gỗ keo của ngành đồ gỗ, Ahmed và cộng sự thu đư
 Gỗ bulô, tầng cố định, 400\doC{} \cite{Wijst2021} & 28 & 57 (44 nước + 13 hữu cơ) & 14 & ẩm 6,6\% \\
 Gỗ bulô, tầng cố định, 550\doC{} \cite{Wijst2021} & 23 & 56 (44 nước + 12 hữu cơ) & 21 & ẩm 6,6\% \\
 Viên nén mùn cưa thông, lò vít 6\,kg/h, 450\doC{} \cite{Yang2014} & 28,5 & 54,3 (35,8 nước + 18,5 hữu cơ) & 17,7 & ẩm 7,0\% \\
+Trấu, tầng cố định, 450\doC{} \cite{AbuBakar2013} & 41,9 & 39,6 (20,8 nước + 18,8 hữu cơ) & 18,5 & ẩm 8,4\% \\
 Gỗ dẻ gai (beech), pilot 3\,kg/h, 600\doC{} \cite{Gracia2026} & 30,5 & 29,9 & 39,6 & ẩm 9,2\% \\
 Trung gian, giá trị điển hình \cite{Bridgwater2018} & 40 & 40 & 20 & -- \\
 \bottomrule

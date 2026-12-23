@@ -378,7 +378,7 @@ dTlm = (dTa - dTb) / math.log(dTa / dTb)
 D_ng2 = .1023
 A_ng = Q_ng * 1000 / (U_ng * dTlm)
 L_ng = A_ng / (math.pi * D_ng2 * .35)
-L_ngc = 2.0
+L_ngc = 3.0
 assert L_ngc > L_ng
 m_nuoc_ng = Q_ng / (4.18 * 5) * 3600
 V_than_ng = tt.m_than * 24 / RHO_THAN
@@ -399,6 +399,35 @@ kl_ao = math.pi * D_vo * .003 * RHO_T * (L_gn + .2) + math.pi / 4 * (D_vo ** 2 -
 kl_lo = kl_ong + kl_vit + kl_ao + 60 + 110 + 90
 E_kd = ((kl_ong + kl_vit + kl_ao) * 560 * 550 + 40 * 1000 * 400) / 3.6e6       # kWh
 t_kd = E_kd / 5.0
+
+# ===================== 6b. LÒ CHẠY BẰNG TRẤU =====================
+RHO_TRAU = 117.9                             # kg/m3, trấu 9,53% ẩm (Nguyễn Hồng Nam 2020)
+giu_lai = RHO_SK, Y_c, u_r, t_cx, H_BOC
+RHO_SK, Y_c = RHO_TRAU, tt.YE['than']
+u_r = tt.m_bm / RHO_TRAU / (F_tt * FILL)
+nE = u_r / 60 / ((buoc - day_canh) * ETA_VT); t_cx = 60 / nE
+H_BOC = (Q_NP - (CP_GO * (T_PU - T0) + Y_c * cp_than(690) * (T_LO - T_PU))) / (1 - Y_c)
+profE = []; GE = giai(T_KV, luu=profE)
+tauE = L_gn / u_r * 60
+RHO_SK, Y_c, u_r, t_cx, H_BOC = giu_lai
+TwE = max(x[2] for x in profE)
+mE_khi = tt.KBS['E'][0]
+_xE = dict(zip(tt.KHI, tt.xkE)); _nE = mE_khi / tt.MWkE / 3600
+giu_khi = o2_k, co2_k, h2o_k, n2_k, P_kkn
+P_kE = _nE * sum(_xE[k] * tt.LHV.get(k, 0) for k in tt.KHI) * 1000           # W
+o2_k = _nE * sum(_xE.get(k, 0) * v for k, v in O2.items()); co2_k = _nE * sum(_xE.get(k, 0) * v for k, v in CO2sp.items())
+h2o_k = _nE * sum(_xE.get(k, 0) * v for k, v in H2Osp.items()) + tt.V2E[tt.iW] / 3600; P_kkn = P_kE
+m_kknE = (mE_khi + tt.N2 + tt.V2E[tt.iW] * .018015) / 3600
+_f = lambda ml: hkhoi(san_pham(ml, GE['m'] - m_kknE - ml), T_KV + K0) - (1 - MAT_BD) * (P_kkn + ml * LHV_LPG)
+mlE = brentq(_f, -1e-4, 2e-3)
+o2_k, co2_k, h2o_k, n2_k, P_kkn = giu_khi
+m_thanE = tt.YE['than'] * tt.m_kho
+Q_ngE = m_thanE / 3600 * CP_THAN * (T_LO - T_tr)
+L_ngE = Q_ngE * 1000 / (U_ng * dTlm) / (math.pi * D_ng2 * .35)
+assert L_ngc > L_ngE and GE['X'] > .98
+tb_trau = dict(nE=nE, tauE=tauE, XE=100 * GE['X'], TwE=TwE, QE=GE['Q'] / 1000, PkE=P_kE / 1000, LPGE=mlE * 3600, PLE=mlE * LHV_LPG / 1000,
+               QngE=Q_ngE, LngE=L_ngE, ptE=100 * mlE * LHV_LPG * 3.6e-3 / (m_thanE * 17.2), LHVE=P_kE * 3.6 / 1000 / mE_khi, pheuE=8 * RHO_TRAU / RHO_SK,
+               troE=100 * .1483 / tt.YE['than'])
 
 # ===================== 7. CÂN BẰNG NĂNG LƯỢNG TOÀN HỆ =====================
 HHV_SK = 18.2 / (1 - tt.AM_VN)                # MJ/kg khô (đo, Yang 2014)
@@ -570,6 +599,8 @@ for a, b, c in [('rho', RHO_SK, 0), ('rhothan', RHO_THAN, 0), ('Vsk', V_sk * 100
                 ('ptthan', 100 * P_than / P_sk, 0), ('ptlong', 100 * P_long / P_sk, 0), ('ptkhi', 100 * tt.P_khi / P_sk, 0)]:
     put(a, b, c)
 put('Ldu', L_gn - z99, 2); put('tylpg', 100 * P_lpg / P_nl, 0); put('gtthan', 100 * tt.m_than / tt.m_bm); put('gtkhi', 100 * tt.m_khi / tt.m_bm); put('gtnuoc', 100 * tt.m_nuoc / tt.m_bm); put('gthc', 100 * tt.m_hc / tt.m_bm)
+for a, n in [('nE', 1), ('tauE', 1), ('XE', 1), ('TwE', 0), ('QE', 2), ('PkE', 1), ('LPGE', 2), ('PLE', 1), ('QngE', 2), ('LngE', 2), ('ptE', 0), ('LHVE', 1), ('pheuE', 1), ('troE', 0)]:
+    put(a, tb_trau[a], n)
 for a, b in [('etalob', eta_lo), ('qkhoib', q_khoi), ('qvob', q_vo), ('qbdb', q_bd), ('tykknb', 100 * P_kkn / P_nl), ('tylpgb', 100 * P_lpg / P_nl)]:
     put(a, b, 1)
 put('gtQh', (tt.Q1h + tt.Q2h) / 1000, 2); put('gtQa', (tt.Q1 + tt.Q2 - tt.Q1h - tt.Q2h) / 1000, 2); put('gtQtt', P_nl / 1000 - Q_hd / 1000 - Q_khoira, 1)

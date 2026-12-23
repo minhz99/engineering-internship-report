@@ -483,7 +483,7 @@ Lưu lượng nước tuần hoàn khoảng $\zQct{}\times3.600/(4{,}18\times5)\
 
 \section{Làm việc ở điều kiện khác thiết kế}
 
-Với diện tích đã chọn, nhiệt độ khí ra và lượng lỏng thu được ở Bảng~\ref{tab:off} và Hình~\ref{fig:off} được tính lại khi tải và cơ cấu sản phẩm thay đổi. Trường hợp B dùng hiệu suất than, lỏng và khí bằng 40, 40 và 20\% của nhiệt phân trung gian theo Bridgwater~\cite{Bridgwater2018}, trong đó phần lỏng được chia đều cho nước phản ứng và chất hữu cơ. Trường hợp C dùng cơ cấu nhiều khí của Gracia-Monforte và cộng sự~\cite{Gracia2026} với lượng nước phản ứng chọn bằng 10\% nguyên liệu, còn trường hợp D dùng số liệu gỗ bulô, một loại gỗ cứng, trong lò tầng cố định của van der Wijst và cộng sự~\cite{Wijst2021}.
+Với diện tích đã chọn, nhiệt độ khí ra và lượng lỏng thu được ở Bảng~\ref{tab:off} và Hình~\ref{fig:off} được tính lại khi tải và cơ cấu sản phẩm thay đổi. Trường hợp B dùng hiệu suất than, lỏng và khí bằng 40, 40 và 20\% của nhiệt phân trung gian theo Bridgwater~\cite{Bridgwater2018}, trong đó phần lỏng được chia đều cho nước phản ứng và chất hữu cơ. Trường hợp C dùng cơ cấu nhiều khí của Gracia-Monforte và cộng sự~\cite{Gracia2026} với lượng nước phản ứng chọn bằng 10\% nguyên liệu, còn trường hợp D dùng số liệu gỗ bulô, một loại gỗ cứng, trong lò tầng cố định của van der Wijst và cộng sự~\cite{Wijst2021}. Trường hợp E dùng số liệu trấu của Abu Bakar và Titiloye~\cite{AbuBakar2013}.
 
 Ở trường hợp D, hiệu suất tại 500\doC{} được nội suy tuyến tính giữa hai mức đo 400 và 550\doC{}, chuẩn hóa rồi quy về chất khô theo \eqref{eq:Y1}--\eqref{eq:Y3} với $W_0=6{,}6$\%. Pha nước chứa \swAPD{}\% nước theo nội suy, còn hàm lượng nước của pha hữu cơ được chọn bằng 12\%:
 \begin{equation}
@@ -491,6 +491,13 @@ Y_{than}=\sYDthan{}\%,\qquad Y_{khi}=\sYDkhi{}\%,\qquad Y_{npu}=\sYDnpu{}\%,\qqu
 \label{eq:YD}
 \end{equation}
 So với phương án cơ sở, trường hợp D cho ít chất hữu cơ hơn (\sYDhc{} so với \sYhc{}\%), nhiều nước phản ứng hơn (\sYDnpu{} so với \sYnpu{}\%) và ít than hơn (\sYDthan{} so với \sYthan{}\%).
+
+Hiệu suất của trường hợp E được quy về chất khô theo cùng cách với $W_0=8{,}43$\%, trong đó hàm lượng nước 52,6\% được đo trên toàn bộ chất lỏng:
+\begin{equation}
+Y_{than}=\sYEthan{}\%,\qquad Y_{khi}=\sYEkhi{}\%,\qquad Y_{npu}=\sYEnpu{}\%,\qquad Y_{hc}=\sYEhc{}\%
+\label{eq:YE}
+\end{equation}
+Hiệu suất than của trấu cao hơn nhiều so với mùn cưa vì toàn bộ tro nằm lại trong than. Khí của trấu gồm chủ yếu \ce{CO2}, với tỷ lệ \sxECOhai{}\% \ce{CO2}, \sxECO{}\% \ce{CO} và \sxECHbon{}\% \ce{CH4} sau khi chuẩn hóa ba khí được đo, vốn chiếm 86,6\% thể tích. Phần chất hữu cơ được biểu diễn bằng cùng hỗn hợp đại diện như với mùn cưa.
 
 \begin{table}[!htb]
 \centering
@@ -509,6 +516,7 @@ Tải 125\% & \sKAmuoiTmot{} & \sKAmuoiThai{} & \sKAmuoimmot{} & \sKAmuoiwmot{} 
 Trường hợp B & \sKBxTmot{} & \sKBxThai{} & \sKBxmmot{} & \sKBxwmot{} & \sKBxmhai{} & \sKBxvao{} & \sKBxeta{} \\
 Trường hợp C & \sKCxTmot{} & \sKCxThai{} & \sKCxmmot{} & \sKCxwmot{} & \sKCxmhai{} & \sKCxvao{} & \sKCxeta{} \\
 Trường hợp D & \sKDxTmot{} & \sKDxThai{} & \sKDxmmot{} & \sKDxwmot{} & \sKDxmhai{} & \sKDxvao{} & \sKDxeta{} \\
+Trường hợp E & \sKExTmot{} & \sKExThai{} & \sKExmmot{} & \sKExwmot{} & \sKExmhai{} & \sKExvao{} & \sKExeta{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -527,11 +535,13 @@ Trường hợp D & \sKDxTmot{} & \sKDxThai{} & \sKDxmmot{} & \sKDxwmot{} & \sKD
 \label{fig:off}
 \end{figure}
 
-Bảng~\ref{tab:off} được tính với nhiệt độ môi chất giữ nguyên như ở chế độ định mức. Ở tải 100\%, khí ra E-101 là \sKAxTmot{}\doC{} chứ không phải 120\doC{}, vì diện tích chọn lớn hơn diện tích cần, do đó lượng dầu nặng và hàm lượng nước đều cao hơn giá trị ở Chương~\ref{chuong4}. Trừ tải 125\% và trường hợp C, khí ra E-102 tiến sát nhiệt độ nước vào 32\doC{} vì diện tích có dư. Mức thu hồi đạt trên 98\% khi thay đổi tải và ở các trường hợp B, D. Riêng trường hợp C chỉ đạt \sKCxeta{}\%, thấp hơn mức 95\% đặt ra, vì lượng khí không ngưng lớn mang theo nhiều hơi.
+Bảng~\ref{tab:off} được tính với nhiệt độ môi chất giữ nguyên như ở chế độ định mức. Ở tải 100\%, khí ra E-101 là \sKAxTmot{}\doC{} chứ không phải 120\doC{}, vì diện tích chọn lớn hơn diện tích cần, do đó lượng dầu nặng và hàm lượng nước đều cao hơn giá trị ở Chương~\ref{chuong4}. Trừ tải 125\% và trường hợp C, khí ra E-102 tiến sát nhiệt độ nước vào 32\doC{} vì diện tích có dư. Mức thu hồi đạt trên 98\% khi thay đổi tải và ở các trường hợp B, D, E. Riêng trường hợp C chỉ đạt \sKCxeta{}\%, thấp hơn mức 95\% đặt ra, vì lượng khí không ngưng lớn mang theo nhiều hơi.
 
 Ở trường hợp D, hệ thống thu được \sKDxmmot{}\,kg/h dầu nặng chứa \sKDxwmot{}\% nước và \sKDxmhai{}\,kg/h pha nước, các chỉ tiêu đều đạt mà không cần đổi diện tích hay nhiệt độ môi chất. Tổng lượng lỏng vào là \sKDxvao{}\,kg/h, lớn hơn phương án cơ sở (\sKAxvao{}\,kg/h) do có nhiều nước hơn, nên diện tích ngưng tụ chọn theo mùn cưa thông vẫn đủ cho gỗ cứng. Lượng dầu nặng cần chứa trong 7 ngày là \sVdnD{}\,L ở trường hợp D và \sVdnA{}\,L ở phương án cơ sở với diện tích đã chọn, đều nằm trong dung tích 500\,L của T-101. Ở phương án cơ sở, phần dự trữ còn lại nhỏ nên bồn cần được xuất dầu trước khi đủ 7 ngày nếu tỷ lệ nhóm nặng cao hơn dự kiến.
 
-Hàm lượng nước của dầu nặng nhạy với tải hơn. Nếu vẫn giữ dầu tải nhiệt ở 95\doC{}, khí ra E-101 nguội xuống \sKAbayTmot{}\doC{} ở tải 75\% và \sKAnamTmot{}\doC{} ở tải 50\%, làm dầu nặng chứa tới \sKAbaywmot{} và \sKAnamwmot{}\% nước, vượt giới hạn 10\%. Trường hợp B cũng vượt nhẹ giới hạn này, ở mức \sKBxwmot{}\%, do lượng hơi ít hơn nên khí ra nguội hơn. Để giữ khí ra ở 115\doC{}, nhiệt độ dầu cần nâng lên \sTdbay{}\doC{} ở tải 75\% và \sTdnam{}\doC{} ở tải 50\%, và hàm lượng nước khi đó còn khoảng \sTdbayw{}\%. Vì vậy, nhiệt độ dầu cần được đặt theo tải của lò thay vì giữ cố định.
+Ở trường hợp E, lượng lỏng vào chỉ bằng \sKExvao{}\,kg/h nên cả hai bộ ngưng đều dư diện tích. Khí ra E-101 vì vậy nguội xuống \sKExTmot{}\doC{} và dầu nặng chứa \sKExwmot{}\% nước, vượt giới hạn 10\%. Khi dầu tải nhiệt được nâng lên \sTdE{}\doC{} để giữ khí ra ở 115\doC{}, hàm lượng nước giảm còn \sTdEw{}\%. Cụm tách lỏng do đó dùng được cho trấu mà không cần đổi thiết bị, chỉ cần đặt lại nhiệt độ dầu.
+
+So với mức thu hồi, hàm lượng nước của dầu nặng nhạy với tải hơn. Nếu vẫn giữ dầu tải nhiệt ở 95\doC{}, khí ra E-101 nguội xuống \sKAbayTmot{}\doC{} ở tải 75\% và \sKAnamTmot{}\doC{} ở tải 50\%, làm dầu nặng chứa tới \sKAbaywmot{} và \sKAnamwmot{}\% nước, vượt giới hạn 10\%. Trường hợp B cũng vượt nhẹ giới hạn này, ở mức \sKBxwmot{}\%, do lượng hơi ít hơn nên khí ra nguội hơn. Để giữ khí ra ở 115\doC{}, nhiệt độ dầu cần nâng lên \sTdbay{}\doC{} ở tải 75\% và \sTdnam{}\doC{} ở tải 50\%, và hàm lượng nước khi đó còn khoảng \sTdbayw{}\%. Vì vậy, nhiệt độ dầu cần được đặt theo tải của lò thay vì giữ cố định.
 
 \section{Tổng hợp thiết bị}
 

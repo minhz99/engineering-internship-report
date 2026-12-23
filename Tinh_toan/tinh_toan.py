@@ -420,13 +420,28 @@ nuoc_D = yD[1] * w_APD + yD[2] * .12
 YD = {'than': yD[0] / (1 - W_D), 'khi': yD[3] / (1 - W_D), 'npu': (nuoc_D - W_D) / (1 - W_D)}
 YD['hc'] = 1 - sum(YD.values())
 KBS['D'] = (YD['khi'] * m_kho, m_am + YD['npu'] * m_kho, YD['hc'] * m_kho)
+# E: trấu, nhiệt phân trung gian 450 độC (Abu Bakar & Titiloye 2013): than, lỏng, khí; nước trong chất lỏng; ẩm nguyên liệu
+W_E, w_LE = .0843, .526
+yE = np.array([41.92, 39.61, 18.47]) / 100
+YE = {'than': yE[0] / (1 - W_E), 'khi': yE[2] / (1 - W_E), 'npu': (yE[1] * w_LE - W_E) / (1 - W_E)}
+YE['hc'] = 1 - sum(YE.values())
+KBS['E'] = (YE['khi'] * m_kho, m_am + YE['npu'] * m_kho, YE['hc'] * m_kho)
+xkE = np.array([75.40, 9.14, 2.06, 0.]); xkE /= xkE.sum()
+MWkE = (xkE * MW[:len(KHI)]).sum()
 rows = []
-for k, nm in (('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D')):
+for k in 'ABCDE':
+    goc_khi = xk, MWk
+    if k == 'E':
+        xk, MWk = xkE, MWkE
     r = phuong_an(*KBS[k]); rows.append((k, 100, *r))
+    if k == 'E':
+        _V1 = flash(dong(*KBS['E']), r[0] + K0)[0]
+        V2E = flash(_V1, r[1] + K0)[0]                     # khí tới buồng đốt khi chạy trấu
+    xk, MWk = goc_khi
 for t in (.5, .75, 1.25):
     rows.append(('A', 100 * t, *phuong_an(*KBS['A'], tai=t)))
 for r in rows:
-    k = {'A': 'KA', 'B': 'KB', 'C': 'KC', 'D': 'KD'}[r[0]] + {100: 'x', 50: 'nam', 75: 'bay', 125: 'muoi'}[int(r[1])]
+    k = {'A': 'KA', 'B': 'KB', 'C': 'KC', 'D': 'KD', 'E': 'KE'}[r[0]] + {100: 'x', 50: 'nam', 75: 'bay', 125: 'muoi'}[int(r[1])]
     put(k + 'Tmot', r[2], 0); put(k + 'Thai', '$<$33' if r[3] < TW1 + .5 else vn(r[3], 0)); put(k + 'wmot', r[7], 1); put(k + 'mmot', r[4], 2); put(k + 'mhai', r[5], 2)
     put(k + 'vao', r[6], 2); put(k + 'eta', 100 * (r[4] + r[5]) / r[6], 1)
 put('VdnA', rows[0][4] * 24 * ngay / 1200 / .8 * 1000, 0)
@@ -437,6 +452,10 @@ for t, nm in ((.5, 'nam'), (.75, 'bay')):
     Td = brentq(lambda x: phuong_an(*KBS['A'], tai=t, T_DAU=x)[0] - 115., 95., 125., xtol=.1)
     r = phuong_an(*KBS['A'], tai=t, T_DAU=Td)
     put('Td' + nm, Td, 0); put('Td' + nm + 'w', r[5], 1)
+_g = xk, MWk; xk, MWk = xkE, MWkE
+Td = brentq(lambda x: phuong_an(*KBS['E'], T_DAU=x)[0] - 115., 95., 125., xtol=.1)
+put('TdE', Td, 0); put('TdEw', phuong_an(*KBS['E'], T_DAU=Td)[5], 1)
+xk, MWk = _g
 with open(os.path.join(OUT, 'Du_lieu', 'thu_hoi.dat'), 'w') as fo:
     fo.write('T eta matnuoc\n')
     for T in range(20, 71, 5):
@@ -466,6 +485,9 @@ put('ybthan', y_than); put('ybpn', y_nuoc_pha); put('ybhc', y_huuco); put('ybkhi
 put('tylelong', 100 * m_long / m_bm)
 for k in YD: put('YD' + k, 100 * YD[k])
 put('mDthan', YD['than'] * m_kho, 2)
+for k in YE: put('YE' + k, 100 * YE[k])
+put('mEthan', YE['than'] * m_kho, 2); put('mEkhi', YE['khi'] * m_kho, 2)
+for k, nm in zip(xkE, ('COhai', 'CO', 'CHbon')): put('xE' + nm, 100 * k)
 for i, nme in enumerate(['xCOhai', 'xCO', 'xCHbon', 'xHhai']): put(nme, 100 * xk[i])
 put('MWk', MWk * 1000); put('mtong', kg(F0), 2); put('ntong', F0.sum() / 1000, 3)
 put('Vvao', Vdot(F0, T_VAO + K0) * 3600); put('Vvaol', Vdot(F0, T_VAO + K0) * 1000); put('Vesp', V_esp * 3600); put('Vko', V_ko * 3600, 2); put('Vkol', V_ko * 1000, 2)
