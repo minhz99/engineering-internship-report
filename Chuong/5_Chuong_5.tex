@@ -227,12 +227,12 @@ Tỷ lệ đóng góp của hai cơ chế được xác định bằng cách chi
 
 \subsection{Hệ số truyền nhiệt phía khói}
 
-Khói chảy trong kênh hình khuyên cao 40\,mm có tấm dẫn xoắn bước 150\,mm, ứng với đường kính thủy lực \zDh{}\,mm. Ở nhiệt độ trung bình, vận tốc khói vùng A là \zvk{}\,m/s và $Re=\zRek{}$. Vì dòng ở vùng chuyển tiếp, số Nusselt được nội suy giữa chế độ tầng ($Nu=4{,}36$) và giá trị của công thức Dittus -- Boelter cho lưu chất bị làm nguội~\cite{Incropera2007} tại $Re=4.000$, rồi nhân hệ số kênh cong. Công thức Dittus -- Boelter vốn áp dụng cho $Re\ge10.000$ nên đây là phép ngoại suy gần đúng:
+Khói chảy trong kênh hình khuyên cao 40\,mm có tấm dẫn xoắn bước 150\,mm, ứng với đường kính thủy lực \zDh{}\,mm. Ở nhiệt độ trung bình, vận tốc khói vùng A là \zvk{}\,m/s và $Re=\zRek{}$. Vì dòng ở vùng chuyển tiếp, số Nusselt được nội suy giữa chế độ tầng ($Nu=4{,}36$) và giá trị của công thức dạng Dittus -- Boelter~\cite{Lienhard2024} tại $Re=4.000$ rồi nhân hệ số kênh cong. Công thức này vốn áp dụng cho $Re\ge10.000$ nên đây là phép ngoại suy gần đúng. Số mũ của $Pr$ được chọn bằng 0,3 cho lưu chất bị làm nguội:
 \begin{equation}
 Nu = \left[4{,}36 + \left(0{,}023\,Re_0^{0,8}Pr^{0,3}-4{,}36\right)\frac{Re-1.000}{3.000}\right]\left(1+3{,}5\frac{D_h}{D_{tb}}\right)
 \label{eq:Nu-k}
 \end{equation}
-với $Re_0=4.000$. Hệ số tỏa nhiệt tương đương phía khói $h_k$ gồm ba phần, lần lượt do đối lưu, bức xạ của khí và phản xạ từ vách ngoài của kênh, trong đó độ đen của khói được chọn bằng 0,10:
+với $Re_0=4.000$. Để kiểm tra, giá trị tại $Re_0$ được thay bằng công thức Gnielinski, vốn áp dụng từ $Re=2.300$~\cite{Lienhard2024}. Lưu lượng khói khi đó tăng từ \zmk{} lên \zGnmk{}\,kg/h, lượng LPG tăng từ \zLPG{} lên \zGnLPG{}\,kg/h và nhiệt độ vách là \zGnTw{}\doC{}, nên phép ngoại suy không làm thay đổi kết luận thiết kế. Hệ số tỏa nhiệt tương đương phía khói $h_k$ gồm ba phần, lần lượt do đối lưu, bức xạ của khí và phản xạ từ vách ngoài của kênh, trong đó độ đen của khói được chọn bằng 0,10:
 \begin{equation}
 h_k = h_c + h_{bx} + \frac{D_{vo}}{D_{ng}}\cdot\frac{h_c\,h_v}{h_c+h_v}
 \label{eq:hk}
@@ -465,6 +465,7 @@ Vách ống lớn nhất (\textdegree C) & \zTnamTw{} & \zTbayTw{} & \zTw{} & \z
 Lò đáp ứng được dải 50--125\% với nhiệt độ vách không vượt 750\doC{}. Ở 125\% tải, thời gian lưu còn \zTmuoitau{} phút và độ chuyển hóa giảm còn \zTmuoiX{}\%, hơi thấp hơn mức 99\%. Mức này được khôi phục khi nhiệt độ liệu ra được nâng thêm khoảng 10\doC{}.
 
 \subsection{Độ nhạy theo hệ số truyền nhiệt}
+\label{sec:nhay-lo}
 
 Hệ số truyền nhiệt vách -- liệu là đại lượng kém chắc chắn nhất của mô hình. Khi giá trị này giảm 30\%, lưu lượng khói phải tăng từ \zmk{} lên \znhaythapmk{}\,kg/h, vách ống lên \znhaythapTw{}\doC{} và LPG bù lên \znhaythapLPG{}\,kg/h. Khi tăng 30\%, các giá trị tương ứng là \znhaycaomk{}\,kg/h, \znhaycaoTw{}\doC{} và \znhaycaoLPG{}\,kg/h. Như vậy sai số của mô hình có thể bù bằng cách chỉnh lưu lượng khói. Trong trường hợp bất lợi, vách vượt giới hạn khoảng 11\doC{} và nhiệt độ khói vào cần được hạ bớt khoảng 20\doC{}.
 
@@ -488,7 +489,9 @@ Tổn thất của buồng đốt (\%) & 5 & 3 -- 10 & \zNBaTw{} -- \zNBbTw{} & 
 \end{tabular}
 \end{table}
 
-Khi từng thông số thay đổi riêng ở tải định mức, lượng LPG bù chỉ thay đổi từ \zNKbLPG{} đến \zNFaLPG{}\,kg/h quanh giá trị cơ sở \zLPG{}\,kg/h, còn nhiệt độ vách cao nhất là \zNFaTw{}\doC{}, sát giới hạn 750\doC{}. Hệ số che khuất của cánh vít và độ đen của khói ảnh hưởng mạnh nhất. Nếu cả hai cùng bất lợi, vách lên tới \zNXTw{}\doC{} và nhiệt độ khói vào phải được hạ bớt. Vì vậy, nhiệt độ vách là đại lượng cần đo trước tiên khi chạy thử.
+Khi từng thông số thay đổi riêng ở tải định mức, lượng LPG bù chỉ thay đổi từ \zNKbLPG{} đến \zNFaLPG{}\,kg/h quanh giá trị cơ sở \zLPG{}\,kg/h, còn nhiệt độ vách cao nhất là \zNFaTw{}\doC{}, sát giới hạn 750\doC{}. Hệ số che khuất của cánh vít và độ đen của khói ảnh hưởng mạnh nhất. Nếu cả hai cùng bất lợi, vách lên tới \zNXTw{}\doC{} khi khói vào vẫn ở 850\doC{}.
+
+Trường hợp này được xử lý bằng cách pha loãng thêm khói để hạ nhiệt độ khói vào, còn kết cấu lò được giữ nguyên. Với khói vào 820\doC{}, nhiệt độ vách cao nhất trở về \zNYTw{}\doC{}, trong khi lưu lượng khói là \zNYmk{}\,kg/h và lượng LPG là \zNYLPG{}\,kg/h. Khi dẫn nhiệt của lớp liệu và độ đen của vách cũng lấy giá trị thấp nhất trong Bảng~\ref{tab:nhay-lo}, khói vào cần được hạ xuống 800\doC{} để vách ở \zNZTw{}\doC{}, ứng với \zNZmk{}\,kg/h khói và \zNZLPG{}\,kg/h LPG. Nếu hệ số truyền nhiệt vách -- liệu còn thấp hơn 30\% như đã xét ở trên, khói vào cần ở 780\doC{} và tải giảm còn 80\% để không vượt công suất tối đa 18\,kW của buồng đốt. Vách khi đó ở \zNWTw{}\doC{}, lưu lượng khói là \zNWmk{}\,kg/h và LPG là \zNWLPG{}\,kg/h. Trở lực của kênh xoắn vùng A, tăng gần theo bình phương lưu lượng, ở trường hợp này khoảng \zNWdp{}\,Pa và vẫn nhỏ so với khả năng của quạt khói. Vì vậy, lò được chạy thử có liệu với khói vào 820\doC{}. Nếu các hệ số đúng như giá trị cơ sở, vách khi đó chỉ ở \zNCTw{}\doC{} và lượng LPG là \zNCLPG{}\,kg/h. Nhiệt độ khói chỉ được nâng dần lên 850\doC{} khi nhiệt độ vách đo tại cửa khói vào còn dưới 740\doC{}, và được hạ từng nấc 20\doC{} khi vách vượt mức này. Tải được giảm nếu buồng đốt đã đạt công suất tối đa.
 
 \section{Buồng đốt H-101}
 

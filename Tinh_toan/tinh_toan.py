@@ -460,6 +460,8 @@ xk, MWk = _g
 # tỷ lệ nước phản ứng / chất hữu cơ lấy như trường hợp E
 r_nE = YE['npu'] / (YE['npu'] + YE['hc'])
 YTV = {'Yu': (39. / (100 - 16.7), 12.5 / (100 - 16.7)), 'Bh': (.42, .31)}
+X_TRAU = .86                                 # độ chuyển hóa theo động học viên trấu (Wibowo 2025), kiểm tra lại trong tinh_lo.py
+YTV['Th'] = (1 - X_TRAU * (1 - YE['than']), X_TRAU * YE['khi'])
 _g = xk, MWk; xk, MWk = xkE, MWkE
 for k, (yc, yg) in YTV.items():
     yl = 1 - yc - yg

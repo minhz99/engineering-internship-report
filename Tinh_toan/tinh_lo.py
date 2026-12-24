@@ -101,10 +101,20 @@ def khoi(T):
     return 353 / T, 1.716e-5 * (T / 273.15) ** 1.5 * 384 / (T + 111), .0241 * (T / 273.15) ** .82, 1016 + .247 * (T - 273)
 
 
+NU_GN = False                                # True: lấy số Nusselt tại Re = 4000 theo Gnielinski (để đối chiếu)
+
+
+def nu_4000(Pr):
+    if not NU_GN:
+        return .023 * 4000 ** .8 * Pr ** .3                    # khói bị làm nguội: Pr^0,3
+    f = (1.82 * math.log10(4000) - 1.64) ** -2
+    return f / 8 * 3000 * Pr / (1 + 12.7 * math.sqrt(f / 8) * (Pr ** (2 / 3) - 1))
+
+
 def h_khoi(m, Tg, Tw):
     rho, mu, k, cp = khoi(Tg)
     Re = m / A_k * D_h / mu; Pr = mu * cp / k
-    Nu = max(4.36, .023 * Re ** .8 * Pr ** .3 if Re > 4000 else 4.36 + (0.023 * 4000 ** .8 * Pr ** .3 - 4.36) * max(0, (Re - 1000) / 3000))   # khói bị làm nguội: Pr^0,3
+    Nu = max(4.36, .023 * Re ** .8 * Pr ** .3 if Re > 4000 else 4.36 + (nu_4000(Pr) - 4.36) * max(0, (Re - 1000) / 3000))
     Nu *= 1 + 3.5 * D_h / ((D_vo + D_ng) / 2)
     hc = Nu * k / D_h
     hg = EPS_K * SB * (Tg ** 2 + Tw ** 2) * (Tg + Tw)
@@ -302,9 +312,24 @@ for ten_, nm, thap_, cao_ in (('K_LIEU', 'K', .08, .20), ('EPS', 'E', .70, .90),
         pr = []; r = giai(T_KV, luu=pr)
         put('N' + nm + h_ + 'Tw', max(x[2] for x in pr), 0); put('N' + nm + h_ + 'mk', r['m'] * 3600, 0); put('N' + nm + h_ + 'LPG', dot(r['m'], T_KV)[0] * 3600, 2)
     globals()[ten_] = goc_
-F_CHE, EPS_K = .50, .20                      # hai thông số ảnh hưởng mạnh nhất cùng bất lợi
-pr = []; giai(T_KV, luu=pr); put('NXTw', max(x[2] for x in pr), 0)
-F_CHE, EPS_K = .70, .10
+# các thông số cùng bất lợi: cần hạ nhiệt độ khói vào để vách không vượt 750 độC
+goc_ = F_CHE, EPS_K, K_LIEU, EPS
+for nm, bo_, Tv_ in (('NX', (.50, .20, .12, .80), T_KV), ('NY', (.50, .20, .12, .80), 820.), ('NZ', (.50, .20, .08, .70), 800.)):
+    F_CHE, EPS_K, K_LIEU, EPS = bo_
+    pr = []; r = giai(Tv_, luu=pr); Tw_ = max(x[2] for x in pr)
+    put(nm + 'Tw', Tw_, 0); put(nm + 'mk', r['m'] * 3600, 0); put(nm + 'LPG', dot(r['m'], Tv_)[0] * 3600, 2)
+    assert nm == 'NX' or Tw_ < 750
+F_CHE, EPS_K, K_LIEU, EPS = goc_
+HS_H = .7; F_CHE, EPS_K, K_LIEU, EPS = .50, .20, .08, .70   # thêm sai số -30% của hệ số vách - liệu
+pr = []; r = giai(780., tai=.8, luu=pr); Tw_ = max(x[2] for x in pr); mk_xau = r['m']
+put('NWTw', Tw_, 0); put('NWmk', r['m'] * 3600, 0); ml_ = .8 * dot(r['m'] / .8, 780.)[0]; put('NWLPG', ml_ * 3600, 2); put('NWP', (.8 * P_kkn + ml_ * LHV_LPG) / 1000, 0)
+assert Tw_ < 750 and .8 * P_kkn + ml_ * LHV_LPG < 18e3
+HS_H = 1.0; F_CHE, EPS_K, K_LIEU, EPS = goc_
+pr = []; r = giai(820., luu=pr); put('NCTw', max(x[2] for x in pr), 0); put('NCLPG', dot(r['m'], 820.)[0] * 3600, 2)     # thông số cơ sở, khói vào 820 độC
+# đối chiếu đối lưu phía khói với công thức Gnielinski tại Re = 4000
+NU_GN = True
+pr = []; r = giai(T_KV, luu=pr); put('GnTw', max(x[2] for x in pr), 0); put('Gnmk', r['m'] * 3600, 1); put('GnLPG', dot(r['m'], T_KV)[0] * 3600, 2)
+NU_GN = False
 # tải thay đổi, tốc độ vít tỷ lệ với tải, lưu lượng khói chỉnh để than ra 450 độC
 rt = []
 for t in (1.25, 1.125, 1.0, .875, .75, .625, .5):
@@ -402,6 +427,7 @@ qv_bd = P_nl / V_bd / 1000
 v_k = G0['mA'] / khoi((T_KV + Tra0 - K0) / 2 + K0)[0] / A_k
 Rek = h_khoi(G0['mA'], (T_KV + K0 + Tra0) / 2, 900)
 dp_k = (.04 * L_xoan / D_h + 5) * khoi((T_KV + K0 + Tra0) / 2)[0] * v_k ** 2 / 2
+put('NWdp', dp_k * (mk_xau / mk0) ** 2, 0)                      # Pa, trở lực vùng A khi lưu lượng khói lớn nhất
 T_vo = 30 + qmat((T_KV + K0 + Tra0) / 2) / (HO * 2 * math.pi * (D_vo / 2 + .003 + DAY_CN))
 T_vom = 30 + qmat(T_KV + K0) / (HO * 2 * math.pi * (D_vo / 2 + .003 + DAY_CN))   # tại cửa khói vào
 # khối lượng và khởi động
@@ -447,16 +473,37 @@ for k_, a_ in (('Yu', (*tt.YTV['Yu'],)), ('Bh', (*tt.YTV['Bh'],)), ('Oat', (tt.Y
     put('Tr' + k_ + 'Q', r_['Q'] / 1000, 2); put('Tr' + k_ + 'P', P_ / 1000, 2); put('Tr' + k_ + 'LPG', ml_ * 3600, 2)
 # kiểm tra bằng động học của viên trấu (Wibowo 2025): c, A (1/phút), E (J/mol), bậc phản ứng; bộ thông số khớp ở chế độ gia nhiệt chậm
 DHT = {'h': (.15, 8.10e19, 201.1e3, 1.1), 'c': (.20, 3.47e19, 204.1e3, 2.0), 'l': (.17, 6.63e2, 47.9e3, 2.0)}
-aT = {k: 1. for k in DHT}
 u_rE = tt.m_bm / RHO_TRAU / (F_tt * FILL)
-for a_, b_ in zip(profE, profE[1:]):
-    dt_ = (b_[0] - a_[0]) / u_rE * 60
-    for k, (c_, A_, E_, n_) in DHT.items():
-        kt_ = A_ * math.exp(-E_ / (R * (a_[1] + K0))) * dt_
-        aT[k] = (aT[k] ** (1 - n_) + (n_ - 1) * kt_) ** (1 / (1 - n_))
+
+
+def x_trau(prof):
+    """Độ chuyển hóa (%) từng cấu tử và tổng chất bốc của trấu dọc theo phân bố nhiệt độ prof, điền đầy 0,30."""
+    aT = {k: 1. for k in DHT}
+    for a_, b_ in zip(prof, prof[1:]):
+        dt_ = (b_[0] - a_[0]) / u_rE * 60
+        for k, (c_, A_, E_, n_) in DHT.items():
+            kt_ = A_ * math.exp(-E_ / (R * (a_[1] + K0))) * dt_
+            aT[k] = (aT[k] ** (1 - n_) + (n_ - 1) * kt_) ** (1 / (1 - n_))
+    return {k: 100 * (1 - aT[k]) for k in DHT}, 100 * sum(c_[0] * (1 - aT[k]) for k, c_ in DHT.items()) / .52
+
+
+xk_, X_TR = x_trau(profE)
 for k in DHT:
-    put('Xt' + k, 100 * (1 - aT[k]), 0)
-put('Xt', 100 * sum(c_[0] * (1 - aT[k]) for k, c_ in DHT.items()) / .52, 0)
+    put('Xt' + k, xk_[k], 0)
+put('Xt', X_TR, 0)
+assert round(X_TR) == 100 * tt.X_TRAU
+# nâng nhiệt độ liệu ra lên 500 độC
+goc_ = T_A, T_LO
+T_A, T_LO = 490., 500.
+pr = []; r_, _, _, _, ml_ = lo_trau(tt.YE['than'], tt.YE['khi'], luu=pr)
+put('TnX', x_trau(pr)[1], 0); put('TnTw', max(x[2] for x in pr), 0); put('TnLPG', ml_ * 3600, 2)
+T_A, T_LO = goc_
+# trường hợp bất lợi: lượng chất bốc thoát ra chỉ bằng X_TRAU lần mức đo
+r_, _, _, P_, ml_ = lo_trau(*tt.YTV['Th'])
+m_thanT = tt.YTV['Th'][0] * tt.m_kho
+put('TtQ', r_['Q'] / 1000, 2); put('TtLPG', ml_ * 3600, 2); put('Ttbocdo', 100 * (1 - tt.YE['than']), 1); put('Tttyle', 100 * (1 - tt.YE['than']) / .6825, 0)
+t_ra = lambda m, U: 32 + (T_LO - 32) * math.exp(-U * math.pi * D_ng2 * .35 * L_ngc / (m / 3600 * CP_THAN * 1000))
+put('TtTng', t_ra(m_thanT, 20), 0); put('Tttai', 100 * brentq(lambda x: t_ra(x * m_thanT, 20) - T_tr, .5, 1.2), 0); put('Ttthua', 100 * (tt.YTV['Th'][0] / tt.YE['than'] - 1), 0)
 m_thanE = tt.YE['than'] * tt.m_kho
 Q_ngE = m_thanE / 3600 * CP_THAN * (T_LO - T_tr)
 L_ngE = Q_ngE * 1000 / (U_ng * dTlm) / (math.pi * D_ng2 * .35)

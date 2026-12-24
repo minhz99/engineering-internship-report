@@ -40,17 +40,17 @@ Do lưu lượng khí nhỏ, lượng nhiệt mất chỉ vài trăm watt cũng 
 
 \subsection{Xyclon}
 
-Xyclon kiểu Stairmand hiệu suất cao~\cite{Stairmand1951,Brar2015} có các kích thước tỷ lệ với đường kính thân $D_x$ (Hình~\ref{fig:xyclon}). Với $D_x=\sDxy{}$\,mm và lưu lượng \sVxy{}\,L/s ở 450\doC{}, vận tốc khí tại cửa vào bằng
+Xyclon kiểu Stairmand hiệu suất cao~\cite{Utikar2010,Brar2015} có các kích thước tỷ lệ với đường kính thân $D_x$ (Hình~\ref{fig:xyclon}). Với $D_x=\sDxy{}$\,mm và lưu lượng \sVxy{}\,L/s ở 450\doC{}, vận tốc khí tại cửa vào bằng
 \begin{equation}
 v_i = \frac{\dot V_G}{a\,b} = \frac{\sVxy{}\times10^{-3}}{0{,}0325\times0{,}0130} = \svxy{}\ \text{m/s}
 \label{eq:vi}
 \end{equation}
-Theo mô hình Lapple, cỡ hạt tách được 50\% và hiệu suất tách theo cỡ hạt được tính như sau~\cite{Perry2019}:
+Theo mô hình Lapple, cỡ hạt tách được 50\% và hiệu suất tách theo cỡ hạt được tính như sau~\cite{Bieldt2009}:
 \begin{align}
 d_{50} &= \sqrt{\frac{9\,\mu_G\,b}{2\pi N_e v_i(\rho_p-\rho_G)}} = \sdnam{}\ \text{µm} \label{eq:d50}\\
 \eta_j &= \frac{1}{1+(d_{50}/d_j)^2} \label{eq:eta-xy}
 \end{align}
-với số vòng xoáy hữu hiệu $N_e=6$ và $\rho_p=1.200$\,kg/m\textsuperscript{3}. Với hệ số trở lực $\xi=6{,}4$ của kiểu Stairmand, tổn thất áp suất qua xyclon là
+với số vòng xoáy hữu hiệu $N_e=6$ và $\rho_p=1.200$\,kg/m\textsuperscript{3}. Với xyclon thu bụi nông nghiệp, mô hình này cho hiệu suất thấp hơn thực tế~\cite{WangParnell2002}. Với hệ số trở lực $\xi=6{,}4$ của kiểu Stairmand, tổn thất áp suất qua xyclon là
 \begin{equation}
 \Delta p_x = \xi\,\frac{\rho_G v_i^2}{2} = \sdpxy{}\ \text{Pa}
 \label{eq:dp-xy}
@@ -136,7 +136,7 @@ E-101 là thiết bị ống chùm đặt đứng, hơi đi từ trên xuống t
 
 \subsection{Phương pháp tính bộ ngưng có khí không ngưng}
 
-Khi hơi ngưng tụ lẫn nhiều khí không ngưng, nhiệt trở chính nằm ở màng khí (Hình~\ref{fig:mang-khi}). Báo cáo dùng phương pháp Silver~\cite{Silver1947}, được Bell và Ghaly phát triển cho hỗn hợp nhiều cấu tử~\cite{BellGhaly1973}. Webb và cộng sự đã phân tích quan hệ giữa phương pháp này với phương pháp Colburn~\cite{Webb1996}, còn Bandyopadhyay và cộng sự đã áp dụng phương pháp Silver để thiết kế bộ ngưng ống chùm đứng, ngưng tụ phía vỏ, cho hỗn hợp hydrocacbon~\cite{Bandyopadhyay2007}. Theo phương pháp này, hệ số truyền nhiệt tại mỗi điểm, quy về mặt trong ống, có dạng
+Khi hơi ngưng tụ lẫn nhiều khí không ngưng, nhiệt trở chính nằm ở màng khí (Hình~\ref{fig:mang-khi}). Báo cáo dùng phương pháp Silver, sau được Bell và Ghaly phát triển, là phương pháp phổ biến nhất trong thiết kế nhiệt của bộ ngưng~\cite{Bartleman2001}. Webb và cộng sự đã phân tích quan hệ của nó với phương pháp Colburn~\cite{Webb1996}, còn Bandyopadhyay và cộng sự đã áp dụng phương pháp Silver để thiết kế bộ ngưng ống chùm đứng, ngưng tụ phía vỏ, cho hỗn hợp hydrocacbon~\cite{Bandyopadhyay2007}. Theo phương pháp này, hệ số truyền nhiệt tại mỗi điểm, quy về mặt trong ống, có dạng
 \begin{equation}
 \frac{1}{U} = \frac{Z}{h_G} + \frac{1}{h_m} + R_{f,G} + \frac{d_i\ln(d_o/d_i)}{2\lambda_t} + \left(R_{f,m}+\frac{1}{h_o}\right)\frac{d_i}{d_o}
 \label{eq:silver}
@@ -169,12 +169,12 @@ A = \int_0^{\dot Q}\frac{\mathrm{d}\dot Q}{U\,(T_G-T_m)}
 
 \subsection{Hệ số tỏa nhiệt trong ống}
 
-Vận tốc khí trung bình trong ống là \svmot{}\,m/s, ứng với $Re=\sRemot{}$, nên dòng chảy là chảy tầng. Số Nusselt khi đó được tính theo công thức Hausen~\cite{Incropera2007}:
+Vận tốc khí trung bình trong ống là \svmot{}\,m/s, ứng với $Re=\sRemot{}$, nên dòng chảy là chảy tầng. Số Nusselt khi đó được tính theo công thức Hausen cho ống có nhiệt độ vách không đổi:
 \begin{equation}
 Nu = 3{,}66 + \frac{0{,}0668\,Gz}{1+0{,}04\,Gz^{2/3}}, \qquad Gz = Re\,Pr\,\frac{d_i}{L}
 \label{eq:hausen}
 \end{equation}
-Công thức \eqref{eq:hausen} cho $h_G=\shgmot{}$\wmk{}. Giá trị rất thấp này quyết định kích thước của E-101. Bức xạ của \ce{CO2} và hơi nước trong ống nhỏ được bỏ qua, nên kết quả thiên về an toàn.
+Với $Gz$ từ 0,5 đến 80, công thức này sai khác không quá 2,5\% so với biểu thức khớp nghiệm chính xác~\cite{Lienhard2024} và cho $h_G=\shgmot{}$\wmk{}. Giá trị rất thấp này quyết định kích thước của E-101. Bức xạ của \ce{CO2} và hơi nước trong ống nhỏ được bỏ qua, nên kết quả thiên về an toàn.
 
 \subsection{Hệ số tỏa nhiệt phía dầu}
 
@@ -183,7 +183,7 @@ Công thức \eqref{eq:hausen} cho $h_G=\shgmot{}$\wmk{}. Giá trị rất thấ
 \dot m_{d} = \frac{\dot Q_1}{c_{d}\,\Delta T_d} = \frac{\sQmot{}\times3.600}{2{,}1\times5} \approx \smdau{}\ \text{kg/h}
 \label{eq:m-dau}
 \end{equation}
-Hệ số tỏa nhiệt phía vỏ được tính theo phương pháp Kern~\cite{Kern1950}:
+Hệ số tỏa nhiệt phía vỏ được tính theo phương pháp Kern~\cite{Kharaji2022}:
 \begin{equation}
 D_{td} = \frac{3{,}464\,P_t^2}{\pi d_o}-d_o,\qquad \frac{h_oD_{td}}{\lambda} = 0{,}36\,Re^{0{,}55}Pr^{1/3}
 \label{eq:kern}
@@ -351,7 +351,7 @@ Các giọt sương dầu có kích thước quá nhỏ để xyclon và lưới
 
 \subsection{Điện áp và hiệu suất}
 
-Cường độ trường bắt đầu phóng điện vầng quang trên dây được tính theo công thức Peek, từ đó suy ra điện áp tương ứng cho cấu hình dây -- ống~\cite{White1963,Turner1999}:
+Cường độ trường bắt đầu phóng điện vầng quang trên dây được tính theo công thức Peek, từ đó suy ra điện áp tương ứng cho cấu hình dây -- ống~\cite{Turner1999}:
 \begin{align}
 E_c &= 3{,}126\times10^6\,m\,\delta\left(1+\frac{0{,}0301}{\sqrt{\delta\,r_d}}\right) = \sEc{}\ \text{MV/m} \label{eq:peek}\\
 V_c &= r_d\,E_c\ln\frac{r_o}{r_d} = \sVc{}\ \text{kV} \label{eq:Vc}
@@ -373,7 +373,7 @@ Phóng điện trong khí cháy chỉ an toàn khi không có oxy. Vì vậy, ng
 
 \subsection{Bình tách giọt}
 
-Vận tốc khí cho phép trong bình được tính theo Souders và Brown~\cite{SoudersBrown1934}. Ở áp suất khí quyển, hệ số $K_s$ bằng 0,107\,m/s đối với bình có lưới và bằng một nửa giá trị này đối với bình không lưới~\cite{Beer2016}. Dù V-101 có lưới tách, báo cáo vẫn chọn $K_s=0{,}0535$\,m/s để thiên về an toàn:
+Vận tốc khí cho phép trong bình được tính theo công thức Souders -- Brown~\cite{Beer2016}. Ở áp suất khí quyển, hệ số $K_s$ bằng 0,107\,m/s đối với bình có lưới và bằng một nửa giá trị này đối với bình không lưới. Dù V-101 có lưới tách, báo cáo vẫn chọn $K_s=0{,}0535$\,m/s để thiên về an toàn:
 \begin{equation}
 v_{max} = K_s\sqrt{\frac{\rho_L-\rho_G}{\rho_G}} = 0{,}0535\sqrt{\frac{1.000-\srhoG{}}{\srhoG{}}} = \svko{}\ \text{m/s}
 \label{eq:souders}

@@ -45,13 +45,13 @@ Theo \eqref{eq:thoi}, nồng độ oxy xuống tới 1\% sau hơn ba lần thay 
 
 \subsection{Khởi động và dừng máy}
 
-Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn thời gian dành cho nâng nhiệt (Hình~\ref{fig:khoi-dong}). Trước hết, hệ thống được cô lập trước V-102 và tại ống thở của các bồn để thử kín ở áp suất 2\,kPa. Khi đã đạt độ kín, các vị trí cô lập được mở lại và hệ thống được thổi khí nitơ đủ năm lần thể tích. Sau đó buồng đốt được mồi bằng LPG và lò được nâng nhiệt với tốc độ dưới 100\doC{}/giờ để hạn chế ứng suất nhiệt, trong khi vít quay chậm ở 0,6\,vòng/phút để trục không bị cong do nóng lệch. Cùng lúc đó, vòng dầu được sấy tới 95\doC{} và đoạn ống nóng cùng xyclon được gia nhiệt tới 450\doC{}, nhờ vậy hắc ín không đông trên vách lạnh khi hơi đầu tiên đi qua.
+Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn thời gian dành cho nâng nhiệt (Hình~\ref{fig:khoi-dong}). Trước hết, hệ thống được cô lập trước V-102 và tại ống thở của các bồn để thử kín ở áp suất 2\,kPa. Khi đã đạt độ kín, các vị trí cô lập được mở lại và hệ thống được thổi khí nitơ đủ năm lần thể tích. Sau đó buồng đốt được mồi bằng LPG và lò được nâng nhiệt với tốc độ dưới 100\doC{}/giờ để hạn chế ứng suất nhiệt, trong khi vít quay chậm ở 0,6\,vòng/phút để trục không bị cong do nóng lệch. Cùng lúc đó, vòng dầu được sấy tới 95\doC{} và đoạn ống nóng cùng xyclon được gia nhiệt tới 450\doC{}, nhờ vậy hắc ín không đông trên vách lạnh khi hơi đầu tiên đi qua. Trước khi cấp liệu, vách lò nóng gần bằng khói nên khói vào được giữ không quá 740\doC{}.
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[bdo, height=5.0cm, xlabel={Thời gian (giờ)}, ylabel={Nhiệt độ ($^\circ$C)}, xmin=0, xmax=10, ymin=0, ymax=900, legend style={at={(0.5,1.03)},anchor=south,legend columns=3}]
-\addplot[mcam] coordinates {(0,30) (0.5,30) (1,200) (6.5,750) (7.5,800) (8.5,850) (10,850)};
+\begin{axis}[bdo, height=4.4cm, xlabel={Thời gian (giờ)}, ylabel={Nhiệt độ ($^\circ$C)}, xmin=0, xmax=10, ymin=0, ymax=900, legend style={at={(0.5,1.03)},anchor=south,legend columns=3}]
+\addplot[mcam] coordinates {(0,30) (0.5,30) (1,200) (6.5,740) (7,740) (7.5,780) (8.5,850) (10,850)};
 \addplot[mdo] coordinates {(0,30) (0.7,30) (1.5,90) (6.5,440) (7,450) (10,450)};
 \addplot[mla] coordinates {(0,30) (0.5,30) (2.5,95) (10,95)};
 \fill[mxanh, opacity=0.10] (axis cs:0,0) rectangle (axis cs:0.5,900); \fill[mla, opacity=0.10] (axis cs:7,0) rectangle (axis cs:8.5,900);
@@ -63,7 +63,7 @@ Quá trình khởi động nguội kéo dài khoảng 8,5 giờ và phần lớn
 \label{fig:khoi-dong}
 \end{figure}
 
-Khi lòng lò đạt 450\doC{}, liệu được cấp ở mức 25\% tải và khí của giai đoạn đầu được dẫn ra đuốc. Sau khi nồng độ oxy trong khí ổn định dưới 2\%, thiết bị lọc tĩnh điện được đóng điện và khí không ngưng được đưa về buồng đốt. Tải tăng dần tới 100\% trong khoảng 1,5 giờ, đồng thời lượng LPG được giảm tương ứng với lượng khí không ngưng sinh ra.
+Khi lòng lò đạt 450\doC{}, liệu được cấp ở mức 25\% tải và khí của giai đoạn đầu được dẫn ra đuốc. Sau khi nồng độ oxy trong khí ổn định dưới 2\%, thiết bị lọc tĩnh điện được đóng điện và khí không ngưng được đưa về buồng đốt. Tải tăng dần tới 100\% trong khoảng 1,5 giờ, đồng thời lượng LPG được giảm tương ứng với lượng khí không ngưng sinh ra. Trong giai đoạn chạy thử, khói vào chỉ được nâng tới 820\doC{} theo quy tắc ở Mục~\ref{sec:nhay-lo}.
 
 Khi dừng máy, việc cấp liệu được ngừng trước, còn lò vẫn giữ nhiệt và vít tiếp tục quay thêm 30 phút, dài gần gấp đôi thời gian lưu \ztau{}\,phút, để đẩy hết liệu ra ngoài. Tiếp đó, nguồn cao áp được ngắt, khí nitơ được thổi vào để thay khí cháy và buồng đốt được tắt để lò nguội tự nhiên. Vít chỉ dừng khi nhiệt độ lò xuống dưới 200\doC{}, và lò chỉ được mở khi nhiệt độ đã dưới 60\doC{}.
 
@@ -206,11 +206,12 @@ Các bước chạy thử được sắp xếp từ nguội tới nóng và từ
 \textbf{Bước} & \textbf{Nội dung} & \textbf{Tiêu chí} \\
 \midrule
 1 & Thử kín nguội ở 2\,kPa & Giảm dưới 10\% trong 30 phút \\
-2 & Chạy vít với mùn cưa, lò nguội & Lưu lượng sai lệch dưới 5\%; xác định $\eta_v$ thực \\
-3 & Chạy nóng không liệu & Vách lò dưới 750\doC{}, vỏ dưới 60\doC{} \\
-4 & Cấp liệu 25, 50, 75, 100\% tải & Áp suất lò 0--50\,Pa; oxy dưới 2\% \\
+2 & Chạy vít với mùn cưa, lò nguội & Lưu lượng lệch dưới 5\%; xác định $\eta_v$ \\
+3 & Chạy không liệu, khói vào tới 740\doC{} & Vách lò dưới 750\doC{}, vỏ dưới 60\doC{} \\
+4 & Tải 25--100\%, khói vào tới 820\doC{} & Vách dưới 740\doC{}; 0--50\,Pa; oxy dưới 2\% \\
 5 & Cân bằng vật chất 24 giờ & Độ khép kín 95--105\% \\
-6 & Đổi nhiệt độ ra E-101: 100, 110, 120, 130\doC{} & Nước trong dầu nặng dưới 10\% \\
+6 & Khí ra E-101 ở 100, 110, 120, 130\doC{} & Nước trong dầu nặng dưới 10\% \\
+7 & Chạy trấu, liệu ra 450, 475, 500\doC{} & Than ra dưới 60\doC{}; đo chất bốc trong than \\
 \bottomrule
 \end{tabularx}
 \end{table}
