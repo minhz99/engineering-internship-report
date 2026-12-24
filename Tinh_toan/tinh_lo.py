@@ -461,6 +461,23 @@ m_thanE = tt.YE['than'] * tt.m_kho
 Q_ngE = m_thanE / 3600 * CP_THAN * (T_LO - T_tr)
 L_ngE = Q_ngE * 1000 / (U_ng * dTlm) / (math.pi * D_ng2 * .35)
 assert L_ngc > L_ngE and GE['X'] > .98
+
+
+def u_nguoi(m_t, rho_t):
+    """Hệ số truyền nhiệt vách-than trong S-102 theo mô hình Schlünder: khe khí nối tiếp xuyên nhiệt trong một vòng quay (bước 80 mm, điền đầy 0,30)."""
+    n_ = m_t / rho_t / 60 / (math.pi / 4 * (D_ng2 ** 2 - .034 ** 2) * .30 * .080 * ETA_VT)
+    Tm = (T_LO + T_tr) / 4 + 17 + K0                          # K, trung bình của than và vách nước
+    kg_ = .026 * (Tm / 300) ** .8
+    h1 = 4 * kg_ / D_HAT + 2 * SB * EPS * Tm ** 3
+    h2 = 2 * math.sqrt(K_LIEU * rho_t * CP_THAN * 1000 * n_ / (math.pi * 60))
+    return 1 / (1 / h1 + 1 / h2)
+
+
+U_tA = u_nguoi(tt.m_than, RHO_THAN); U_tE = u_nguoi(m_thanE, RHO_TRAU * tt.YE['than'] / .80)
+put('Ungmc', U_tA, 0); put('Ungtr', U_tE, 0)
+T_nE = 32 + (T_LO - 32) * math.exp(-15 * math.pi * D_ng2 * .35 * L_ngc / (m_thanE / 3600 * CP_THAN * 1000))   # than trấu ra khi U chỉ đạt 15
+T_nA = 32 + (T_LO - 32) * math.exp(-15 * math.pi * D_ng2 * .35 * L_ngc / (tt.m_than / 3600 * CP_THAN * 1000))
+put('TngE', T_nE, 0); put('TngA', T_nA, 0)
 tb_trau = dict(nE=nE, tauE=tauE, XE=100 * GE['X'], TwE=TwE, QE=GE['Q'] / 1000, PkE=P_kE / 1000, LPGE=mlE * 3600, PLE=mlE * LHV_LPG / 1000,
                QngE=Q_ngE, LngE=L_ngE, ptE=100 * mlE * LHV_LPG * 3.6e-3 / (m_thanE * 17.2), LHVE=P_kE * 3.6 / 1000 / mE_khi, pheuE=8 * RHO_TRAU / RHO_SK,
                troE=100 * .1483 / tt.YE['than'])
