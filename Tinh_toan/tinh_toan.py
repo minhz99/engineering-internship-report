@@ -456,6 +456,44 @@ _g = xk, MWk; xk, MWk = xkE, MWkE
 Td = brentq(lambda x: phuong_an(*KBS['E'], T_DAU=x)[0] - 115., 95., 125., xtol=.1)
 put('TdE', Td, 0); put('TdEw', phuong_an(*KBS['E'], T_DAU=Td)[5], 1)
 xk, MWk = _g
+# F, G: trấu trong lò vít 450 độC (Yu 2016, đọc trên biểu đồ, nguyên liệu 16,7% ẩm; Bhurse & Chaurasia 2025, nguyên liệu sấy khô);
+# tỷ lệ nước phản ứng / chất hữu cơ lấy như trường hợp E
+r_nE = YE['npu'] / (YE['npu'] + YE['hc'])
+YTV = {'Yu': (39. / (100 - 16.7), 12.5 / (100 - 16.7)), 'Bh': (.42, .31)}
+_g = xk, MWk; xk, MWk = xkE, MWkE
+for k, (yc, yg) in YTV.items():
+    yl = 1 - yc - yg
+    r = phuong_an(yg * m_kho, m_am + yl * r_nE * m_kho, yl * (1 - r_nE) * m_kho, T_DAU=Td)
+    put('T' + k + 'than', 100 * yc, 0); put('T' + k + 'khi', 100 * yg, 0); put('T' + k + 'long', 100 * yl, 0)
+    put('T' + k + 'mmot', r[2], 2); put('T' + k + 'mhai', r[3], 2); put('T' + k + 'w', r[5], 1); put('T' + k + 'mthan', yc * m_kho, 2)
+r = phuong_an(*KBS['E'], T_DAU=Td); put('TAbmmot', r[2], 2); put('TAbmhai', r[3], 2)
+xk, MWk = _g
+# khoảng nước phản ứng đo được của gỗ thông: 500 độC, tầng sôi (Iisa 2016) và lò vít (Kim 2014)
+NPU_TS = (66.8 * .211 - 2.9) / (100 - 2.9)
+NPU_TV = (59.8 * .38 - 7.5) / (100 - 7.5)
+put('Ntso', 100 * NPU_TS); put('Ntvit', 100 * NPU_TV)
+for nm, v in (('so', NPU_TS), ('vit', NPU_TV)):
+    F_ = (m_khi, m_am + v * m_kho, (Y_npu + Y_hc - v) * m_kho)
+    r = phuong_an(*F_); put('N' + nm + 'mmot', r[2], 2); put('N' + nm + 'mhai', r[3], 2); put('N' + nm + 'w', r[5], 1)
+    F_ = dong(*F_)
+    a1, q_, _, _ = ngung(F_, T_VAO, T_1, lambda s: T_DAU + 2.5 - 5 * s, h_dau, .18e-3, di1, do1, Lg1, n1, 300.)
+    v1_ = flash(F_, T_1 + K0)[0]
+    a2, q2_, _, _ = ngung(v1_, T_1, T_2, lambda s: TW2 - (TW2 - TW1) * s, h_nuoc, RF_N, di2, do2, Lg2, n2, 1500.)
+    put('N' + nm + 'Amot', a1, 2); put('N' + nm + 'Ahai', a2, 2)
+    # cacbon mà chất hữu cơ phải chứa để cân bằng cacbon khép kín
+    hc_ = (Y_npu + Y_hc - v) * m_kho
+    put('N' + nm + 'C', 100 * (C_sk - C_than - C_khi) / hc_, 0)
+# độ nhạy của diện tích ngưng tụ theo nhiệt trở bám bẩn và hệ số tỏa nhiệt màng lỏng
+def _A(rf, hm1, hm2):
+    global RF_HAC
+    g_, RF_HAC = RF_HAC, rf
+    a = ngung(F0, T_VAO, T_1, lambda s: T_DAU + 2.5 - 5 * s, h_dau, .18e-3, di1, do1, Lg1, n1, hm1)[0]
+    b = ngung(V1, T_1, T_2, lambda s: TW2 - (TW2 - TW1) * s, h_nuoc, RF_N, di2, do2, Lg2, n2, hm2)[0]
+    RF_HAC = g_
+    return a, b
+a, b = _A(4e-3, 150., 750.)                               # bất lợi: bám bẩn gấp đôi, màng lỏng còn một nửa
+put('AXaumot', a, 2); put('AXauhai', b, 2)
+put('etaEa', 100 * (1 - math.exp(-.032 * A_esp / V_esp)), 1)
 with open(os.path.join(OUT, 'Du_lieu', 'thu_hoi.dat'), 'w') as fo:
     fo.write('T eta matnuoc\n')
     for T in range(20, 71, 5):

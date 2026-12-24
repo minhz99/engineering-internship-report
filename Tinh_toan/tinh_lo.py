@@ -294,6 +294,17 @@ for HS_H, nm in ((.7, 'thap'), (1.3, 'cao')):
     put('nhay' + nm + 'mk', r['m'] * 3600, 0); put('nhay' + nm + 'Tw', max(x[2] for x in pr), 0); put('nhay' + nm + 'Tra', r['Tra'] - K0, 0)
     put('nhay' + nm + 'LPG', dot(r['m'], T_KV)[0] * 3600, 2)
 HS_H = 1.0
+# độ nhạy theo các thông số chọn của lò: tên biến, giá trị thấp, giá trị cao
+for ten_, nm, thap_, cao_ in (('K_LIEU', 'K', .08, .20), ('EPS', 'E', .70, .90), ('F_CHE', 'F', .50, .90), ('EPS_K', 'G', .05, .20), ('MAT_BD', 'B', .03, .10)):
+    goc_ = globals()[ten_]
+    for v_, h_ in ((thap_, 'a'), (cao_, 'b')):
+        globals()[ten_] = v_
+        pr = []; r = giai(T_KV, luu=pr)
+        put('N' + nm + h_ + 'Tw', max(x[2] for x in pr), 0); put('N' + nm + h_ + 'mk', r['m'] * 3600, 0); put('N' + nm + h_ + 'LPG', dot(r['m'], T_KV)[0] * 3600, 2)
+    globals()[ten_] = goc_
+F_CHE, EPS_K = .50, .20                      # hai thông số ảnh hưởng mạnh nhất cùng bất lợi
+pr = []; giai(T_KV, luu=pr); put('NXTw', max(x[2] for x in pr), 0)
+F_CHE, EPS_K = .70, .10
 # tải thay đổi, tốc độ vít tỷ lệ với tải, lưu lượng khói chỉnh để than ra 450 độC
 rt = []
 for t in (1.25, 1.125, 1.0, .875, .75, .625, .5):
@@ -402,25 +413,50 @@ t_kd = E_kd / 5.0
 
 # ===================== 6b. LÒ CHẠY BẰNG TRẤU =====================
 RHO_TRAU = 117.9                             # kg/m3, trấu 9,53% ẩm (Nguyễn Hồng Nam 2020)
-giu_lai = RHO_SK, Y_c, u_r, t_cx, H_BOC
-RHO_SK, Y_c = RHO_TRAU, tt.YE['than']
-u_r = tt.m_bm / RHO_TRAU / (F_tt * FILL)
-nE = u_r / 60 / ((buoc - day_canh) * ETA_VT); t_cx = 60 / nE
-H_BOC = (Q_NP - (CP_GO * (T_PU - T0) + Y_c * cp_than(690) * (T_LO - T_PU))) / (1 - Y_c)
-profE = []; GE = giai(T_KV, luu=profE)
-tauE = L_gn / u_r * 60
-RHO_SK, Y_c, u_r, t_cx, H_BOC = giu_lai
+Q_YEN_MACH = .78e6                           # J/kg khô, nhiệt nhiệt phân của vỏ yến mạch ở 500 độC (Daugaard & Brown 2003)
+_xE = dict(zip(tt.KHI, tt.xkE))
+
+
+def lo_trau(Yc, Yg, qnp=Q_NP, luu=None):
+    """Lò chạy bằng trấu với hiệu suất than Yc, khí Yg (chất khô) và nhiệt nhiệt phân qnp; trả về kết quả lò, vít, công suất khí, LPG (kg/s)."""
+    global RHO_SK, Y_c, u_r, t_cx, H_BOC, o2_k, co2_k, h2o_k, n2_k, P_kkn
+    giu_lai = RHO_SK, Y_c, u_r, t_cx, H_BOC, o2_k, co2_k, h2o_k, n2_k, P_kkn
+    RHO_SK, Y_c = RHO_TRAU, Yc
+    u_r = tt.m_bm / RHO_TRAU / (F_tt * FILL)
+    n_ = u_r / 60 / ((buoc - day_canh) * ETA_VT); t_cx = 60 / n_
+    H_BOC = (qnp - (CP_GO * (T_PU - T0) + Y_c * cp_than(690) * (T_LO - T_PU))) / (1 - Y_c)
+    r = giai(T_KV, luu=luu); tau_ = L_gn / u_r * 60
+    nk = Yg * m_kho / tt.MWkE / 3600; h_ = tt.V2E[tt.iW]
+    P_kkn = nk * sum(_xE[k] * tt.LHV.get(k, 0) for k in tt.KHI) * 1000           # W
+    o2_k = nk * sum(_xE.get(k, 0) * v for k, v in O2.items()); co2_k = nk * sum(_xE.get(k, 0) * v for k, v in CO2sp.items())
+    h2o_k = nk * sum(_xE.get(k, 0) * v for k, v in H2Osp.items()) + h_ / 3600
+    mk_ = (Yg * m_kho + tt.N2 + h_ * .018015) / 3600
+    ml = brentq(lambda ml: hkhoi(san_pham(ml, r['m'] - mk_ - ml), T_KV + K0) - (1 - MAT_BD) * (P_kkn + ml * LHV_LPG), -1e-4, 2e-3)
+    P_ = P_kkn
+    RHO_SK, Y_c, u_r, t_cx, H_BOC, o2_k, co2_k, h2o_k, n2_k, P_kkn = giu_lai
+    return r, n_, tau_, P_, ml
+
+
+profE = []
+GE, nE, tauE, P_kE, mlE = lo_trau(tt.YE['than'], tt.YE['khi'], luu=profE)
 TwE = max(x[2] for x in profE)
 mE_khi = tt.KBS['E'][0]
-_xE = dict(zip(tt.KHI, tt.xkE)); _nE = mE_khi / tt.MWkE / 3600
-giu_khi = o2_k, co2_k, h2o_k, n2_k, P_kkn
-P_kE = _nE * sum(_xE[k] * tt.LHV.get(k, 0) for k in tt.KHI) * 1000           # W
-o2_k = _nE * sum(_xE.get(k, 0) * v for k, v in O2.items()); co2_k = _nE * sum(_xE.get(k, 0) * v for k, v in CO2sp.items())
-h2o_k = _nE * sum(_xE.get(k, 0) * v for k, v in H2Osp.items()) + tt.V2E[tt.iW] / 3600; P_kkn = P_kE
-m_kknE = (mE_khi + tt.N2 + tt.V2E[tt.iW] * .018015) / 3600
-_f = lambda ml: hkhoi(san_pham(ml, GE['m'] - m_kknE - ml), T_KV + K0) - (1 - MAT_BD) * (P_kkn + ml * LHV_LPG)
-mlE = brentq(_f, -1e-4, 2e-3)
-o2_k, co2_k, h2o_k, n2_k, P_kkn = giu_khi
+# hiệu suất của hai lò vít và nhiệt nhiệt phân thấp của vỏ hạt
+for k_, a_ in (('Yu', (*tt.YTV['Yu'],)), ('Bh', (*tt.YTV['Bh'],)), ('Oat', (tt.YE['than'], tt.YE['khi'], Q_YEN_MACH))):
+    r_, _, _, P_, ml_ = lo_trau(*a_)
+    put('Tr' + k_ + 'Q', r_['Q'] / 1000, 2); put('Tr' + k_ + 'P', P_ / 1000, 2); put('Tr' + k_ + 'LPG', ml_ * 3600, 2)
+# kiểm tra bằng động học của viên trấu (Wibowo 2025): c, A (1/phút), E (J/mol), bậc phản ứng; bộ thông số khớp ở chế độ gia nhiệt chậm
+DHT = {'h': (.15, 8.10e19, 201.1e3, 1.1), 'c': (.20, 3.47e19, 204.1e3, 2.0), 'l': (.17, 6.63e2, 47.9e3, 2.0)}
+aT = {k: 1. for k in DHT}
+u_rE = tt.m_bm / RHO_TRAU / (F_tt * FILL)
+for a_, b_ in zip(profE, profE[1:]):
+    dt_ = (b_[0] - a_[0]) / u_rE * 60
+    for k, (c_, A_, E_, n_) in DHT.items():
+        kt_ = A_ * math.exp(-E_ / (R * (a_[1] + K0))) * dt_
+        aT[k] = (aT[k] ** (1 - n_) + (n_ - 1) * kt_) ** (1 / (1 - n_))
+for k in DHT:
+    put('Xt' + k, 100 * (1 - aT[k]), 0)
+put('Xt', 100 * sum(c_[0] * (1 - aT[k]) for k, c_ in DHT.items()) / .52, 0)
 m_thanE = tt.YE['than'] * tt.m_kho
 Q_ngE = m_thanE / 3600 * CP_THAN * (T_LO - T_tr)
 L_ngE = Q_ngE * 1000 / (U_ng * dTlm) / (math.pi * D_ng2 * .35)
@@ -552,7 +588,7 @@ A_ao = (Topt[6] - Topt[7]) * 1000 / (U_AO * (95 - T_BM))
 PA_0 = P_lpg / 1000 + Q_say_lt / ETA_LK
 PA_1, PA_2, PA_3 = A_kk[0, 8], A_kk[0, 9], Topt[9]
 # 8.5 exergy của cụm lò
-PHI = 1.04
+PHI = 1.04                                   # tính từ exergy hóa học chuẩn: 0,994 (khí không ngưng), 1,053 (LPG)
 Ex_nl = PHI * P_nl / 1000
 Ex_v, Ex_r = exk(sp, T_KV + K0) / 1000, exk(sp, Tra0) / 1000
 Ex_hi = np.trapezoid(p[:, 6] * (1 - TE / (p[:, 1] + K0)), p[:, 0])

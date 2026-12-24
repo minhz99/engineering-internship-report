@@ -468,6 +468,28 @@ Lò đáp ứng được dải 50--125\% với nhiệt độ vách không vượ
 
 Hệ số truyền nhiệt vách -- liệu là đại lượng kém chắc chắn nhất của mô hình. Khi giá trị này giảm 30\%, lưu lượng khói phải tăng từ \zmk{} lên \znhaythapmk{}\,kg/h, vách ống lên \znhaythapTw{}\doC{} và LPG bù lên \znhaythapLPG{}\,kg/h. Khi tăng 30\%, các giá trị tương ứng là \znhaycaomk{}\,kg/h, \znhaycaoTw{}\doC{} và \znhaycaoLPG{}\,kg/h. Như vậy sai số của mô hình có thể bù bằng cách chỉnh lưu lượng khói. Trong trường hợp bất lợi, vách vượt giới hạn khoảng 11\doC{} và nhiệt độ khói vào cần được hạ bớt khoảng 20\doC{}.
 
+Các thông số được chọn của mô hình truyền nhiệt cũng được khảo sát riêng từng thông số, và kết quả được cho ở Bảng~\ref{tab:nhay-lo}, trong đó nhiệt độ vách là giá trị cao nhất.
+
+\begin{table}[!htb]
+\centering
+\caption{Ảnh hưởng của các thông số được chọn tới lò và nhu cầu LPG}
+\label{tab:nhay-lo}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Thông số} & \textbf{Cơ sở} & \textbf{Khoảng} & \textbf{Vách (\doC{})} & \textbf{LPG (kg/h)} \\
+\midrule
+Dẫn nhiệt của lớp liệu (W/(m\,K)) & 0,12 & 0,08 -- 0,20 & \zNKaTw{} -- \zNKbTw{} & \zNKaLPG{} -- \zNKbLPG{} \\
+Độ đen của vách & 0,80 & 0,70 -- 0,90 & \zNEaTw{} -- \zNEbTw{} & \zNEaLPG{} -- \zNEbLPG{} \\
+Hệ số che khuất của cánh vít & 0,70 & 0,50 -- 0,90 & \zNFaTw{} -- \zNFbTw{} & \zNFaLPG{} -- \zNFbLPG{} \\
+Độ đen của khói & 0,10 & 0,05 -- 0,20 & \zNGaTw{} -- \zNGbTw{} & \zNGaLPG{} -- \zNGbLPG{} \\
+Tổn thất của buồng đốt (\%) & 5 & 3 -- 10 & \zNBaTw{} -- \zNBbTw{} & \zNBaLPG{} -- \zNBbLPG{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi từng thông số thay đổi riêng ở tải định mức, lượng LPG bù chỉ thay đổi từ \zNKbLPG{} đến \zNFaLPG{}\,kg/h quanh giá trị cơ sở \zLPG{}\,kg/h, còn nhiệt độ vách cao nhất là \zNFaTw{}\doC{}, sát giới hạn 750\doC{}. Hệ số che khuất của cánh vít và độ đen của khói ảnh hưởng mạnh nhất. Nếu cả hai cùng bất lợi, vách lên tới \zNXTw{}\doC{} và nhiệt độ khói vào phải được hạ bớt. Vì vậy, nhiệt độ vách là đại lượng cần đo trước tiên khi chạy thử.
+
 \section{Buồng đốt H-101}
 
 \subsection{Tính cháy}

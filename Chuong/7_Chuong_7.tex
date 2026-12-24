@@ -224,7 +224,7 @@ LPG được chọn cho giai đoạn chạy thử vì dễ điều chỉnh và c
 \section{Khả năng vận hành với trấu}
 \label{sec:trau}
 
-Lò và buồng đốt được tính lại cho 300\,kg trấu/ngày đêm, độ ẩm 10\%, với cơ cấu sản phẩm ở \eqref{eq:YE}. Nhiệt nhiệt phân 1,6\,MJ/kg và các thông số động học được giữ như với mùn cưa. Trấu có khối lượng riêng đổ đống 117,9\,kg/m\textsuperscript{3}, nhẹ hơn mức 143\,kg/m\textsuperscript{3} của mùn cưa, nên vít phải quay nhanh hơn để giữ hệ số điền đầy 0,30, tốc độ và thời gian lưu khi đó bằng
+Lò và buồng đốt được tính lại cho 300\,kg trấu/ngày đêm, độ ẩm 10\%, với cơ cấu sản phẩm ở \eqref{eq:YE}. Nhiệt nhiệt phân 1,6\,MJ/kg được giữ như với mùn cưa. Giá trị này có thể thiên về an toàn, vì vỏ yến mạch, cũng là một loại vỏ hạt, chỉ cần $0{,}78\pm0{,}20$\,MJ/kg~\cite{Daugaard2003}. Các thông số động học của gỗ được dùng gần đúng cho trấu, vì năng lượng hoạt hóa trung bình đo cho trấu Việt Nam là 157,2\,kJ/mol, gần bằng 158,4\,kJ/mol của gỗ keo~\cite{DinhQuocViet2017}. Trấu có khối lượng riêng đổ đống 117,9\,kg/m\textsuperscript{3}, nhẹ hơn mức 143\,kg/m\textsuperscript{3} của mùn cưa, nên vít phải quay nhanh hơn để giữ hệ số điền đầy 0,30, tốc độ và thời gian lưu khi đó bằng
 \begin{equation}
 n_{tr} = \zn{}\times\frac{143}{117{,}9} = \znE{}\ \text{vòng/phút},\qquad \tau_{tr} = \ztau{}\times\frac{117{,}9}{143} = \ztauE{}\ \text{phút}
 \label{eq:n-trau}
@@ -254,9 +254,32 @@ Tải nhiệt làm nguội than (kW) & \zQng{} & \zQngE{} \\
 \end{tabular}
 \end{table}
 
-Do nhiệt nhiệt phân và độ ẩm được giữ nguyên, nhiệt hữu ích của lò hầu như không đổi. Với động học đã chọn, chất bốc vẫn phân hủy trên 99\%. Khác biệt lớn nhất nằm ở khí không ngưng. Khí của trấu có nhiệt trị rất thấp nên chỉ cung cấp \zPkE{}\,kW, khiến lượng LPG bù tăng lên \zLPGE{}\,kg/h. Khí này khó tự duy trì ngọn lửa và phải được đốt kèm nhiên liệu bù. Bù lại, trấu có độ ẩm khoảng 10\% không cần sấy, nên tổng nhiên liệu mua ngoài là \zPLE{}\,kW, thấp hơn mức \zPAk{}\,kW của mùn cưa ẩm khi không thu hồi nhiệt. Nếu than được dùng thay LPG và lấy nhiệt trị cao 17,2\,MJ/kg, mức thấp nhất mà Yu và cộng sự đo được cho than trấu ở 350--600\doC{}~\cite{Yu2016}, lò tiêu thụ khoảng \zptE{}\% lượng than.
+Do nhiệt nhiệt phân và độ ẩm được giữ nguyên, nhiệt hữu ích của lò hầu như không đổi. Với động học đã chọn, chất bốc vẫn phân hủy trên 99\%. Khi phân bố nhiệt độ này được áp dụng cho bộ động học ba cấu tử của viên trấu do Wibowo và cộng sự công bố~\cite{Wibowo2025}, hemixenlulo và xenlulo phân hủy hoàn toàn, còn lignin đạt \zXtl{}\%, tương ứng \zXt{}\% tổng chất bốc sinh ra tới 600\doC{}. Bộ thông số này được khớp ở tốc độ gia nhiệt 10\,K/phút nên chỉ có giá trị tham khảo, nhưng cho thấy độ chuyển hóa thực của trấu có thể thấp hơn mức ở Bảng~\ref{tab:trau} và cần được kiểm tra qua chất bốc còn lại trong than. Khác biệt lớn nhất nằm ở khí không ngưng. Khí của trấu có nhiệt trị rất thấp nên chỉ cung cấp \zPkE{}\,kW, khiến lượng LPG bù tăng lên \zLPGE{}\,kg/h. Khí này khó tự duy trì ngọn lửa và phải được đốt kèm nhiên liệu bù. Bù lại, trấu có độ ẩm khoảng 10\% không cần sấy, nên tổng nhiên liệu mua ngoài là \zPLE{}\,kW, thấp hơn mức \zPAk{}\,kW của mùn cưa ẩm khi không thu hồi nhiệt. Nếu than được dùng thay LPG và lấy nhiệt trị cao 17,2\,MJ/kg, mức thấp nhất mà Yu và cộng sự đo được cho than trấu ở 350--600\doC{}~\cite{Yu2016}, lò tiêu thụ khoảng \zptE{}\% lượng than.
 
-Than trấu có khối lượng gấp 1,5 lần than mùn cưa và chứa khoảng \ztroE{}\% tro. Tải làm nguội vì vậy tăng lên \zQngE{}\,kW, và vít S-102 cần dài \zLngE{}\,m, đây là lý do chiều dài \zLngc{}\,m được chọn ở Chương~\ref{chuong5}. Tro trấu giàu silic nên làm mòn cánh vít nhanh hơn, do đó chu kỳ đo mòn cánh cần được rút ngắn khi chạy trấu. Phễu nạp dự trữ được khoảng \zpheuE{}\,giờ thay cho 8\,giờ, ngăn đệm đủ cho khoảng 25\,phút, còn vít cấp liệu phải quay khoảng 14,8\,vòng/phút. Với các điều chỉnh này, hệ thống dùng được cho cả hai loại nguyên liệu ở cùng công suất. Số liệu hiệu suất của trấu lấy từ lò tầng cố định, nên cơ cấu sản phẩm trong lò vít cần được kiểm chứng khi chạy thử.
+Than trấu có khối lượng gấp 1,5 lần than mùn cưa và chứa khoảng \ztroE{}\% tro. Tải làm nguội vì vậy tăng lên \zQngE{}\,kW, và vít S-102 cần dài \zLngE{}\,m, đây là lý do chiều dài \zLngc{}\,m được chọn ở Chương~\ref{chuong5}. Tro trấu giàu silic nên làm mòn cánh vít nhanh hơn, do đó chu kỳ đo mòn cánh cần được rút ngắn khi chạy trấu. Phễu nạp dự trữ được khoảng \zpheuE{}\,giờ thay cho 8\,giờ, ngăn đệm đủ cho khoảng 25\,phút, còn vít cấp liệu phải quay khoảng 14,8\,vòng/phút. Với các điều chỉnh này, hệ thống dùng được cho cả hai loại nguyên liệu ở cùng công suất. 
+
+Do số liệu cơ sở của trấu lấy từ lò tầng cố định, kết quả được tính lại với hiệu suất đo trong hai lò vít ở Bảng~\ref{tab:thuc-nghiem}. Hai nghiên cứu này không cho biết hàm lượng nước của chất lỏng ở 450\doC{}, nên tỷ lệ giữa nước phản ứng và chất hữu cơ được giữ như ở \eqref{eq:YE}. Trường hợp cuối giữ hiệu suất cơ sở nhưng dùng nhiệt nhiệt phân của vỏ yến mạch.
+
+\begin{table}[!htb]
+\centering
+\caption{Kết quả vận hành với trấu theo các bộ số liệu khác nhau, dầu tải nhiệt \sTdE{}\doC{}}
+\label{tab:trau-bien}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Đại lượng} & \textbf{Cơ sở \cite{AbuBakar2013}} & \textbf{Lò vít \cite{Yu2016}} & \textbf{Lò vít \cite{Bhurse2025}} & \textbf{0,78\,MJ/kg \cite{Daugaard2003}} \\
+\midrule
+Than / khí (\% chất khô) & \sYEthan{} / \sYEkhi{} & \sTYuthan{} / \sTYukhi{} & \sTBhthan{} / \sTBhkhi{} & \sYEthan{} / \sYEkhi{} \\
+Than (kg/h) & \smEthan{} & \sTYumthan{} & \sTBhmthan{} & \smEthan{} \\
+Dầu nặng (kg/h) & \sTAbmmot{} & \sTYummot{} & \sTBhmmot{} & \sTAbmmot{} \\
+Pha nước (kg/h) & \sTAbmhai{} & \sTYumhai{} & \sTBhmhai{} & \sTAbmhai{} \\
+Nhiệt hữu ích (kW) & \zQE{} & \zTrYuQ{} & \zTrBhQ{} & \zTrOatQ{} \\
+LPG bù (kg/h) & \zLPGE{} & \zTrYuLPG{} & \zTrBhLPG{} & \zTrOatLPG{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theo Bảng~\ref{tab:trau-bien}, lượng than, và do đó tải của vít S-102, chỉ thay đổi từ $-8$ đến $+2$\% giữa các bộ số liệu. Lượng LPG bù chỉ thay đổi trong khoảng \zTrBhLPG{}--\zTrYuLPG{}\,kg/h khi hiệu suất thay đổi, và có thể giảm tới \zTrOatLPG{}\,kg/h nếu nhiệt nhiệt phân của trấu thấp như của vỏ yến mạch. Sản lượng dầu nặng thay đổi nhiều hơn, từ \sTBhmmot{} đến \sTYummot{}\,kg/h, một phần vì hiệu suất khí ứng với số liệu của Bhurse và Chaurasia được tính theo hiệu nên bao gồm cả hơi không thu được. Các thiết bị đã chọn đáp ứng được cả bốn trường hợp, còn sản lượng dầu nặng cần được xác định khi chạy thử.
 
 \section{Phân tích exergy của cụm lò}
 
@@ -265,7 +288,7 @@ Cân bằng nhiệt chỉ cho biết số lượng của các dòng năng lượ
 \dot E_x(T) &= \sum_j \dot n_j \int_{T_0}^{T} c_{p,j}\left(1-\frac{T_0}{T}\right)\mathrm{d}T \label{eq:ex-khoi}\\
 \dot E_{x,hi} &= \int_0^{L} q'(z)\left(1-\frac{T_0}{T_s(z)}\right)\mathrm{d}z \label{eq:ex-hi}
 \end{align}
-với $T_0=298$\,K. Exergy hóa học của nhiên liệu khí được lấy bằng 1,04 lần nhiệt trị thấp. Tích phân \eqref{eq:ex-hi} được tính trên phân bố nhiệt độ liệu và dòng nhiệt của Hình~\ref{fig:T-z} và Hình~\ref{fig:X-z}.
+với $T_0=298$\,K. Exergy hóa học của nhiên liệu được tính từ năng lượng Gibbs của phản ứng cháy và áp suất riêng phần của \ce{O2}, \ce{CO2}, \ce{H2O} trong khí quyển. Tỷ số giữa exergy và nhiệt trị thấp là 0,99 với khí không ngưng, không kể phần của \ce{CO2} có sẵn trong khí, và 1,05 với LPG, nên giá trị trung bình theo công suất bằng 1,04. Tích phân \eqref{eq:ex-hi} được tính trên phân bố nhiệt độ liệu và dòng nhiệt của Hình~\ref{fig:T-z} và Hình~\ref{fig:X-z}.
 
 \begin{figure}[!htb]
 \centering
